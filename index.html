@@ -1908,6 +1908,142 @@ select.inline-sel { padding: 4px 8px; font-size: 12px; }
   .tx-search { width: 100%; }
 }
 
+
+/* =========================================================================
+   🌊 今日泸沽湖专属环湖 Tab 样式
+   ========================================================================= */
+.nav-tab.today-special {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(16, 185, 129, 0.16));
+  border-color: rgba(0, 212, 255, 0.45);
+  color: var(--cyan);
+  font-weight: 800;
+}
+.nav-tab.today-special.active {
+  background: linear-gradient(135deg, #0284c7, #0d9488);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 16px -4px rgba(0, 212, 255, 0.55);
+}
+.lugu-hero {
+  border-radius: var(--r-lg);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(0, 212, 255, 0.42);
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.16) 0%, rgba(13, 23, 42, 0.94) 55%, rgba(245, 158, 11, 0.12) 100%);
+  box-shadow: var(--shadow-panel);
+}
+.lugu-mode-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.lugu-mode-btn {
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 13px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.lugu-mode-btn:hover { border-color: var(--border-glow); }
+.lugu-mode-btn.active {
+  border-color: var(--cyan);
+  background: rgba(0, 212, 255, 0.13);
+  box-shadow: 0 0 18px -6px rgba(0, 212, 255, 0.45);
+}
+.lugu-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+#lugu-map {
+  width: 100%;
+  height: 440px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+.lugu-stop-card {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px;
+  border-radius: 15px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-panel);
+  margin-bottom: 11px;
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+.lugu-stop-card.done {
+  border-color: rgba(16, 185, 129, 0.42);
+  opacity: 0.78;
+}
+.lugu-num-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0284c7, #06b6d4);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 14px -4px rgba(0, 212, 255, 0.45);
+  user-select: none;
+}
+.lugu-stop-card.done .lugu-num-badge {
+  background: linear-gradient(135deg, #059669, #10b981);
+}
+.lugu-tip-grid {
+  display: grid;
+  gap: 6px;
+  margin-top: 9px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.lugu-tip-pill {
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+}
+.lugu-map-pin {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: linear-gradient(135deg, #0284c7, #00d4ff);
+  color: #fff; font-weight: 900; font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+.lugu-map-pin.hotel { background: linear-gradient(135deg, #f43f5e, #fb7185); }
+.lugu-map-pin.done { background: linear-gradient(135deg, #059669, #10b981); }
+
+[data-theme="light"] .lugu-hero {
+  background: linear-gradient(135deg, #e0f2fe 0%, #ffffff 58%, #fef3c7 100%);
+  border-color: rgba(2, 132, 199, 0.35);
+}
+[data-theme="light"] .lugu-mode-btn { background: #f8fafc; }
+[data-theme="light"] .lugu-mode-btn.active { background: #e0f2fe; }
+[data-theme="light"] .lugu-tip-pill { background: #f8fafc; }
+
+@media (max-width: 1020px) {
+  .lugu-layout { grid-template-columns: 1fr; }
+  #lugu-map { height: 320px; }
+}
+@media (max-width: 700px) {
+  .lugu-mode-row { grid-template-columns: 1fr; }
+  .lugu-stop-card { grid-template-columns: 36px minmax(0, 1fr); gap: 9px; padding: 11px; }
+  .lugu-num-badge { width: 34px; height: 34px; font-size: 14px; }
+}
+
 </style>
   <script>/**
 * vue v3.5.13
@@ -1992,7 +2128,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       </div>
 
       <nav class="hud-nav">
-        <button v-for="t in TABS" :key="t.id" class="nav-tab" :class="{ active: tab === t.id }" @click="setTab(t.id)">
+        <button v-for="t in TABS" :key="t.id" class="nav-tab" :class="{ active: tab === t.id, 'today-special': t.special }" @click="setTab(t.id)">
           <span>{{ t.icon }}</span>
           <span>{{ t.label }}</span>
         </button>
@@ -2000,12 +2136,13 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 
       <div class="hud-status">
         <button class="btn sm" @click="toggleTheme" title="户外强光下可切日间高对比模式">
-          {{ state.settings.theme === 'light' ? '🌃 暗夜座舱' : '☀️ 日间高对比' }}
+          {{ state.settings.theme === 'light' ? '🌃 暗夜' : '☀️ 日间' }}
         </button>
+        <button class="btn sm" :class="{ cyan: tab === 'sys' }" @click="setTab('sys')" title="高德校准 / 参数设置 / 导出备份">⚙️ 设置</button>
         <span class="led" :class="backendMode === 'online' ? 'online' : 'offline'">
           <i></i>
-          <span v-if="backendMode === 'online'">后端已同步{{ lastSavedAt ? ' ' + lastSavedAt : '' }}</span>
-          <span v-else>单文件离线可用</span>
+          <span v-if="backendMode === 'online'">已同步{{ lastSavedAt ? ' ' + lastSavedAt : '' }}</span>
+          <span v-else>离线可用</span>
         </span>
       </div>
     </div>
@@ -2027,6 +2164,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
             <p class="hero-desc" style="margin:6px 0 0">{{ todayRow.d.notes }}</p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <button class="btn sm cyan" @click="setTab('lugu')">🌊 今日环湖路线 & 打卡 →</button>
             <a v-for="(s, si) in (todayRow.d.stops || [])" :key="si" class="amap-link" :href="navUrl(s.name, s.kw, s.city)" target="_blank" rel="noopener">
               🧭 {{ s.name }}
             </a>
@@ -2267,6 +2405,118 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
               <div>
                 <span v-if="state.tpl === k" class="tag emerald">✅ 当前使用中</span>
                 <button v-else class="btn sm cyan" @click="switchTemplate(k, false)">切换至此节奏</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1.5: 🌊 今日泸沽湖专属环湖路线 ==================== -->
+    <section v-if="tab === 'lugu'">
+      <div class="lugu-hero">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+          <div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px">
+              <span class="live-pill"><i></i> {{ LUGU_TODAY.dateLabel }}</span>
+              <span class="tag amber">🌅 今日日落约 {{ LUGU_TODAY.sunsetTime }}（黄金光线 {{ LUGU_TODAY.goldenHour }}）</span>
+              <span class="tag emerald mono">已打卡 {{ luguDoneCount }} / {{ luguStops.length }} 站</span>
+            </div>
+            <h2 style="margin:0;font-size:20px;font-weight:800">🌊 泸沽湖顺时针自驾环湖 · 今日游玩方案</h2>
+            <p style="margin:5px 0 0;font-size:12.5px;color:var(--ink-secondary)">
+              {{ LUGU_TODAY.direction }} · 全程约 <b>{{ LUGU_TODAY.totalKm }} km</b>（问界 M7 昨晚已满电，今天 100% 纯电 0 油耗！）
+            </p>
+          </div>
+          <a class="amap-link live" :href="navUrl(LUGU_TODAY.startHotel.name, LUGU_TODAY.startHotel.kw, LUGU_TODAY.startHotel.city)" target="_blank" rel="noopener">
+            🏠 导航回酒店：岚·俯瞰泸沽
+          </a>
+        </div>
+
+        <!-- 完整 1 日 vs 老婆轻松半日 切换 -->
+        <div class="lugu-mode-row">
+          <button v-for="m in LUGU_TODAY.modes" :key="m.id" class="lugu-mode-btn" :class="{ active: luguMode === m.id }" @click="luguMode = m.id">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
+              <b style="font-size:13.5px">{{ m.label }}</b>
+              <span class="tag" :class="luguMode === m.id ? 'cyan' : ''">{{ m.badge }}</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--ink-secondary);line-height:1.45">{{ m.summary }}</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="lugu-layout">
+        <!-- 左侧：逐站顺时针核心打卡时间轴 -->
+        <div>
+          <div v-for="(s, idx) in luguStops" :key="s.id" class="lugu-stop-card" :class="{ done: state.luguDone?.[s.id] }">
+            <div class="lugu-num-badge" @click="toggleLuguStop(s.id, s.name)" :title="state.luguDone?.[s.id] ? '点击取消打卡' : '点击标记已打卡'">
+              {{ state.luguDone?.[s.id] ? '✓' : (idx + 1) }}
+            </div>
+            <div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px">
+                <div>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px">
+                    <span class="tag cyan mono">⏰ {{ s.time }}</span>
+                    <span class="tag amber">{{ s.tag }}</span>
+                    <span style="font-size:11.5px;color:var(--ink-muted)">{{ s.driveFromPrev }}</span>
+                  </div>
+                  <h3 style="margin:0;font-size:15.5px;font-weight:800;cursor:pointer" @click="focusLuguStop(s)">{{ s.name }}</h3>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <button class="btn sm" :class="{ cyan: !state.luguDone?.[s.id] }" @click="toggleLuguStop(s.id, s.name)">
+                    {{ state.luguDone?.[s.id] ? '✅ 已打卡' : '打卡打勾' }}
+                  </button>
+                  <a class="amap-link live" :href="navUrl(s.name, s.kw, s.city)" target="_blank" rel="noopener">🧭 高德导航</a>
+                </div>
+              </div>
+
+              <p style="margin:8px 0 0;font-size:13px;color:var(--ink-primary);line-height:1.6">{{ s.highlight }}</p>
+
+              <div class="lugu-tip-grid">
+                <div class="lugu-tip-pill">🚗 <b>行车与停车</b>：{{ s.carTip }}</div>
+                <div class="lugu-tip-pill" style="border-color:rgba(167,139,250,0.3)">{{ s.shotTip }}</div>
+                <div class="lugu-tip-pill" style="border-color:rgba(251,113,133,0.3)">🌸 <b>经期保暖贴士</b>：{{ s.careTip }}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 顺路小彩蛋 -->
+          <div class="panel">
+            <div class="panel-hd" style="margin-bottom:8px">
+              <div>
+                <h3 class="panel-title">✨ 顺路可选小彩蛋（精力足就停，累了直接略过）</h3>
+              </div>
+            </div>
+            <div style="display:grid;gap:8px">
+              <div v-for="b in LUGU_TODAY.bonuses" :key="b.name" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle)">
+                <div>
+                  <b style="font-size:13px">{{ b.name }}</b>
+                  <span style="font-size:12px;color:var(--ink-secondary);margin-left:6px">{{ b.desc }}</span>
+                </div>
+                <a class="amap-link" :href="navUrl(b.name, b.kw, b.city)" target="_blank" rel="noopener">🧭 导航</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧：专属带编号环湖小地图 + 今日护航贴士 -->
+        <div style="display:grid;gap:14px">
+          <div class="panel" style="padding:12px">
+            <div class="panel-hd" style="margin-bottom:8px">
+              <div>
+                <h3 class="panel-title">🗺️ 顺时针环湖路线图（点圆点一键导航）</h3>
+                <p class="panel-sub">红标「宿」= 起点/终点 · 蓝标 ①–⑤ = 顺时针顺序 · 绿标 ✓ = 已打卡</p>
+              </div>
+            </div>
+            <div id="lugu-map"></div>
+          </div>
+
+          <div class="panel" style="border-color:rgba(251,113,133,0.35)">
+            <div class="panel-hd" style="margin-bottom:8px">
+              <h3 class="panel-title">🌸 今日出发前 4 条核心护航提醒</h3>
+            </div>
+            <div style="display:grid;gap:8px">
+              <div v-for="(tip, ti) in LUGU_TODAY.careChecklist" :key="ti" class="lugu-tip-pill" style="font-size:12.5px;color:var(--ink-primary)">
+                {{ tip }}
               </div>
             </div>
           </div>
@@ -3577,6 +3827,146 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   'use strict';
   W.COCKPIT = W.COCKPIT || {};
 
+  // 2026-12-12（今天）泸沽湖专属环湖路线与打卡方案（起点：云南侧大落水/竹地片区 · 岚｜俯瞰泸沽）
+  W.COCKPIT.LUGU_TODAY = {
+    dateLabel: '2026-12-12 周六 · 旅途 D6',
+    sunsetTime: '18:22',
+    goldenHour: '17:45 – 18:25',
+    totalKm: 68,
+    direction: '顺时针环湖（强烈推荐 · 全程靠湖车道安全无遮挡）',
+    startHotel: {
+      name: '岚｜俯瞰泸沽·Moment 湖景度假（大落水/竹地段）',
+      kw: '泸沽湖大落水村',
+      city: '丽江',
+      lat: 27.7025,
+      lng: 100.7525
+    },
+    modes: [
+      {
+        id: 'full',
+        label: '🚗 经典 1 日完整环湖（5 大核心站）',
+        badge: '推荐 · 68km 全程纯电',
+        summary: '10:45 出发 → 18:50 返酒店，一圈顺时针不走回头路：上午里格心形湾顺光 → 中午热汤午餐 → 下午草海金芦苇 → 傍晚 17:45 压轴女神湾 18:22 封神日落！'
+      },
+      {
+        id: 'easy',
+        label: '🌸 老婆轻松半日版（今天西岸 · 明天东岸）',
+        badge: '经期 D3 零疲劳',
+        summary: '既然泸沽湖连住 3 晚，如果今天老婆不太想坐车太久：今天午后只慢逛【里格半岛 + 尼塞情人树喂海鸥】早早回湖景房晒太阳；明天下午再顺路直奔【草海走婚桥 + 女神湾日落】！'
+      }
+    ],
+    // 5 大核心打卡点 + 午餐节点（按顺时针精准排序）
+    stops: [
+      {
+        id: 'lg_1',
+        no: 1,
+        mode: ['full', 'easy'],
+        time: '11:00 – 11:50',
+        driveFromPrev: '距酒店约 20 分钟（13 km）',
+        name: '里格半岛观景台 & 里格湾',
+        short: '① 里格半岛',
+        tag: '⭐ 必去 No.1 · 心形湾',
+        kw: '里格观景台',
+        city: '丽江',
+        lat: 27.7560,
+        lng: 100.7425,
+        highlight: '泸沽湖最经典的明信片机位！上午正顺光，湖水呈通透蓝宝石色，从高处观景台拍标志性「心形湾」；可顺路下到湖边码头拍猪槽船与红嘴鸥。',
+        carTip: '观景台路边有专用观景停车带，靠湖侧直接停；下到里格村路较窄，问界 M7 建议停村口停车场步行 3 分钟。',
+        shotTip: '🎬 Pocket 3：高处慢摇全景 4K 60fps + 湖边红嘴鸥贴水面慢动作。',
+        careTip: '观景台风口偏凉，下车拍 10 分钟就戴帽披外套，拍完立刻回车暖手。'
+      },
+      {
+        id: 'lg_2',
+        no: 2,
+        mode: ['full', 'easy'],
+        time: '12:00 – 12:35',
+        driveFromPrev: '距里格约 10 分钟（5 km）',
+        name: '尼塞村 · 情人树 & 红嘴鸥岸边',
+        short: '② 尼塞情人树',
+        tag: '🕊️ 人少清静 · 喂海鸥',
+        kw: '尼塞村情人树',
+        city: '丽江',
+        lat: 27.7685,
+        lng: 100.7615,
+        highlight: '相比大落水安静太多！湖畔双生「情人树」相依而立，12 月岸边成群西伯利亚红嘴鸥不怕人，零距离互动拍照极出片。',
+        carTip: '进村道路平缓，湖边空地好停，注意避开低矮树枝。',
+        shotTip: '🎬 Pocket 3：两人站在双生情人树下背影牵手，留给婚礼开场片当温柔过渡镜。',
+        careTip: '备一点小面包碎就能引来海鸥，尽量站在避风暖阳处。'
+      },
+      {
+        id: 'lg_lunch',
+        no: 3,
+        mode: ['full'],
+        time: '12:50 – 14:15',
+        driveFromPrev: '距尼塞约 18 分钟（11 km）',
+        name: '达祖村 / 四川情人滩（热乎午餐 + 浅滩漫步）',
+        short: '③ 午餐·情人滩',
+        tag: '🍲 暖胃午餐 + 碎钻湖面',
+        kw: '泸沽湖情人滩(四川)',
+        city: '凉山',
+        lat: 27.7375,
+        lng: 100.8185,
+        highlight: '顺路进入四川段，在达祖或情人滩附近吃顿热乎乎的【蒸汽石锅鱼 / 摩梭土鸡菌汤锅】！饭后漫步开阔的四川情人滩，下午阳光照在枯水期浅滩与枯树上波光粼粼。',
+        carTip: '四川段环湖路更宽敞好开，情人滩有大片正规停车场（通常免费或 ¥5-10）。',
+        shotTip: '🎬 Pocket 3：逆光拍湖面波光碎钻 + 两人沿着浅滩并肩走。',
+        careTip: '🌸 经期 D3 午餐首选热汤锅，切忌喝冰饮，吃完在车里闭目小憩 15 分钟再走！'
+      },
+      {
+        id: 'lg_4',
+        no: 4,
+        mode: ['full'],
+        time: '14:40 – 15:55',
+        driveFromPrev: '距情人滩约 20 分钟（14 km）',
+        name: '草海 & 走婚桥（12 月金色芦苇限定）',
+        short: '④ 草海走婚桥',
+        tag: '🌾 冬季限定 · 金色芦苇',
+        kw: '走婚桥',
+        city: '凉山',
+        lat: 27.6745,
+        lng: 100.8240,
+        highlight: '12 月冬季王炸景观！15,000 亩草海化作一片温暖金黄色芦苇海洋，300 米木质走婚桥穿行其间，15:00 左右柔光拍人像氛围感直接拉满！',
+        carTip: '走婚桥停车场宽敞好停，停妥后步行 2 分钟即达木桥入口。',
+        shotTip: '🎬 Pocket 3：木桥上跟随老婆回眸慢动作（4K 60fps），风吹金芦苇电影感炸裂！',
+        careTip: '不需要硬走完整个桥来回 600 米，走到中段视野最开阔处拍完大片就折返省体力。'
+      },
+      {
+        id: 'lg_5',
+        no: 5,
+        mode: ['full'],
+        time: '16:40 – 18:25',
+        driveFromPrev: '距走婚桥约 22 分钟（11 km）',
+        name: '女神湾（赵家湾）· 18:22 封神日落压轴！',
+        short: '⑤ 女神湾日落',
+        tag: '🌅 全湖第一日落 · 18:22',
+        kw: '女神湾',
+        city: '凉山',
+        lat: 27.6655,
+        lng: 100.7935,
+        highlight: '泸沽湖观赏日落的「封神机位」！今天日落约 18:22，17:45 起夕阳把整片湖面和对面格姆女神山染成熔金与晚霞！湖边有观景咖啡/祭神台可坐着等日落。',
+        carTip: '⚠️ 重要提醒：从主路下女神湾有约 3km 盘山窄弯路，问界 M7 21 寸扁平胎务必慢速避让碎石坑洼；18:25 看完立刻趁天未全黑驶出回主路！',
+        shotTip: '🎬 Pocket 3【Act V 收尾旁白】：17:50 金色逆光坐湖边聊这趟自驾最难忘的瞬间，配陈楚生《经过》尾声！',
+        careTip: '⚠️ 太阳一落山气温 5 分钟内骤降近 0°C！17:30 就提前穿好厚羽绒服+帽子，提前远程开启 M7 空调与座椅加热！'
+      }
+    ],
+    // 顺路可选小彩蛋（顺时针路过，精力足就停 10 分钟，累了直接略过）
+    bonuses: [
+      { name: '泸源涯', desc: '尼塞→情人滩路上顺路高崖经幡，5 分钟拍完就走', kw: '泸源涯', city: '凉山' },
+      { name: '亲爱的客栈（慢屋/阿六）', desc: '位于女神湾附近，若去女神湾前还有 30 分钟可顺道喝杯热饮', kw: '亲爱的客栈泸沽湖', city: '凉山' },
+      { name: '大落水码头（回程晚饭）', desc: '看完日落 30 分钟回到云南侧大落水，餐饮最全、可打包热汤或吃晚饭回酒店', kw: '大落水村', city: '丽江' }
+    ],
+    careChecklist: [
+      '🔋 昨晚已充满电，环湖一圈仅 ~68km，全程 100% 纯电 + 空调座椅加热一路暖烘烘，回酒店还有大把余电！',
+      '🌡️ 12 月白天有太阳 12~14°C 很舒服，但风口与 18:22 日落后断崖降温至 0°C，厚羽绒服+围巾帽子务必放后排随手拿。',
+      '🌸 老婆经期 D3：每站下车玩 15~30 分钟就回车暖和，车里备保温杯热红糖姜茶，绝不赶场打卡！',
+      '🚗 21 寸胎护航：主环湖公路全柏油很好开，仅下「女神湾」那 3km 坡弯窄路放慢车速避坑即可。'
+    ]
+  };
+})(window);
+</script>
+<script>(function (W) {
+  'use strict';
+  W.COCKPIT = W.COCKPIT || {};
+
   W.COCKPIT.MAINTENANCE_TASKS = [
     { id: 'm1', priority: 'P0', title: '排空原玻璃水，换 -25°C / -35°C 防冻玻璃水', desc: '长沙 0°C 水到香格里拉/梅里会冻裂管路，顺手多备 1~2 瓶放后备箱。' },
     { id: 'm2', priority: 'P0', title: '查 21 寸四条轮胎状态（老款前后同宽 265/45 R21）', desc: '查花纹深度、鼓包、扎钉与冷胎胎压，顺问技师后轮装防滑链的轮拱间隙。' },
@@ -4039,6 +4429,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       pretripDone: {},
       shotDone: {},
       alertDone: {},
+      luguDone: {},
       amapPoi: {},
       log: [{ t: Date.now(), m: '升级 v1.0 夫妻直观中台（12/12 泸沽湖实况）：4个小荷包实花 ¥6,080.35 / 余额 ¥6,919.65，全程预估 ¥18,481（结余 ¥1,519）' }]
     };
@@ -4056,6 +4447,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     s.pretripDone = s.pretripDone || {};
     s.shotDone = s.shotDone || {};
     s.alertDone = s.alertDone || {};
+    s.luguDone = s.luguDone || {};
     s.amapPoi = s.amapPoi || {};
     s.log = s.log || [];
     return s;
@@ -4193,7 +4585,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   const { createApp, ref, reactive, computed, watch, nextTick, onMounted, onUnmounted } = W.Vue;
   const L = W.L;
   const echarts = W.echarts;
-  const { POIS, TEMPLATES, LIVE_LEDGER, SPIRITUAL_GEMS, FILM_ACTS, CCS_TRACKS, MAINTENANCE_TASKS: MAINT, PRETRIP_TASKS: PRETRIP, GEAR_ITEMS: GEAR, GEO_SW_CHINA, API, AMAP, MEDIA, ENGINE: E } = W.COCKPIT;
+  const { POIS, TEMPLATES, LIVE_LEDGER, LUGU_TODAY, SPIRITUAL_GEMS, FILM_ACTS, CCS_TRACKS, MAINTENANCE_TASKS: MAINT, PRETRIP_TASKS: PRETRIP, GEAR_ITEMS: GEAR, GEO_SW_CHINA, API, AMAP, MEDIA, ENGINE: E } = W.COCKPIT;
 
   const DAY_COLORS = [
     '#00d4ff', '#38bdf8', '#10b981', '#34d399', '#818cf8', '#f472b6',
@@ -4213,12 +4605,12 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   ];
 
   const TABS = [
-    { id: 'cockpit', icon: '🧭', short: '今日总览', label: '今日总览' },
-    { id: 'finance', icon: '💰', short: '钱包账本', label: '钱包 · 账本' },
-    { id: 'days',    icon: '📅', short: '每日路书', label: '每日路书' },
-    { id: 'film',    icon: '🎬', short: '婚礼大片', label: '婚礼大片' },
-    { id: 'prep',    icon: '🏔️', short: '攻略备忘', label: '秘境 · 备忘' },
-    { id: 'sys',     icon: '⚙️', short: '设置',     label: '高德 · 设置' }
+    { id: 'cockpit', icon: '🧭', short: '总览',     label: '今日总览' },
+    { id: 'lugu',    icon: '🌊', short: '今日泸沽', label: '今日泸沽湖', special: true },
+    { id: 'finance', icon: '💰', short: '账本',     label: '钱包 · 账本' },
+    { id: 'days',    icon: '📅', short: '路书',     label: '每日路书' },
+    { id: 'film',    icon: '🎬', short: '婚礼片',   label: '婚礼大片' },
+    { id: 'prep',    icon: '🏔️', short: '攻略',     label: '秘境 · 备忘' }
   ];
 
   const REGION_FILTERS = [
@@ -4263,6 +4655,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       const txPocketFilter = ref('all');
       const txTagFilter = ref('all');
       const txQuery = ref('');
+      const luguMode = ref('full');
       const compactDays = ref(false);
       const expandedUids = reactive({});
       const backendMode = ref('checking');
@@ -4289,6 +4682,8 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 
       let toastTimer = null;
       let leafMap = null;
+      let luguMap = null;
+      let luguLayerGroup = null;
       let tileLayers = {};
       let geoOfflineLayer = null;
       let routeLayerGroup = null;
@@ -4404,6 +4799,75 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         state.alertDone = state.alertDone || {};
         state.alertDone[id] = !state.alertDone[id];
         persist(`${state.alertDone[id] ? '已核实' : '取消核实'}账单提醒：${id}`);
+      }
+
+      const luguStops = computed(() => LUGU_TODAY.stops.filter(s => s.mode.includes(luguMode.value)));
+      const luguDoneCount = computed(() => luguStops.value.filter(s => state.luguDone && state.luguDone[s.id]).length);
+
+      function toggleLuguStop(id, name) {
+        state.luguDone = state.luguDone || {};
+        state.luguDone[id] = !state.luguDone[id];
+        persist(`${state.luguDone[id] ? '已打卡' : '取消打卡'}泸沽湖：${name}`);
+        nextTick(renderLuguMapLayers);
+      }
+
+      function initLuguMap() {
+        const el = document.getElementById('lugu-map');
+        if (!el || !L) return;
+        if (luguMap && luguMap.getContainer() !== el) {
+          luguMap.remove();
+          luguMap = null;
+        }
+        if (!luguMap) {
+          luguMap = L.map(el, { center: [27.715, 100.785], zoom: 12, zoomControl: false, preferCanvas: true });
+          L.control.zoom({ position: 'bottomright' }).addTo(luguMap);
+          L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}', {
+            subdomains: ['1', '2', '3', '4'], maxZoom: 18, attribution: '泸沽湖环湖地图'
+          }).addTo(luguMap);
+          luguLayerGroup = L.layerGroup().addTo(luguMap);
+        }
+        luguMap.getContainer().classList.toggle('dark-cyber-tiles', state.settings.theme !== 'light');
+        luguMap.invalidateSize();
+        renderLuguMapLayers();
+      }
+
+      function renderLuguMapLayers() {
+        if (!luguMap || !luguLayerGroup) return;
+        luguLayerGroup.clearLayers();
+        const h = LUGU_TODAY.startHotel;
+        const stops = luguStops.value;
+        const pts = [[h.lat, h.lng], ...stops.map(s => [s.lat, s.lng])];
+        if (luguMode.value === 'full') pts.push([h.lat, h.lng]);
+
+        L.polyline(pts, {
+          color: '#00d4ff', weight: 4.5, opacity: 0.9,
+          dashArray: luguMode.value === 'easy' ? '8 6' : null
+        }).addTo(luguLayerGroup);
+
+        const hIcon = L.divIcon({ className: '', iconSize: [28, 28], iconAnchor: [14, 14], html: '<div class="lugu-map-pin hotel">宿</div>' });
+        L.marker([h.lat, h.lng], { icon: hIcon })
+          .bindTooltip('🏠 起点/终点：岚·俯瞰泸沽', { permanent: true, direction: 'left', offset: [-12, 0], className: 'tech-tip' })
+          .bindPopup(`<div style="min-width:190px"><b>${h.name}</b><br/><a class="amap-link" style="margin-top:6px" href="${AMAP.navUrl(state, h.name, h.kw, h.city)}" target="_blank">🧭 高德导航回酒店</a></div>`)
+          .addTo(luguLayerGroup);
+
+        stops.forEach((s, idx) => {
+          const isDone = !!(state.luguDone && state.luguDone[s.id]);
+          const icon = L.divIcon({
+            className: '', iconSize: [26, 26], iconAnchor: [13, 13],
+            html: `<div class="lugu-map-pin ${isDone ? 'done' : ''}">${isDone ? '✓' : (idx + 1)}</div>`
+          });
+          const dir = s.lng > 100.79 ? 'right' : (s.lat > 27.75 ? 'top' : 'bottom');
+          L.marker([s.lat, s.lng], { icon })
+            .bindTooltip(s.short, { permanent: true, direction: dir, offset: [0, 0], className: 'tech-tip' })
+            .bindPopup(`<div style="min-width:210px"><div style="font-size:11px;color:#38bdf8;font-weight:700">${s.time}</div><div style="font-weight:800;font-size:14px;margin:3px 0">${s.name}</div><div style="font-size:12px;color:#a5bbd6;margin-bottom:8px">${s.highlight}</div><a class="amap-link" href="${AMAP.navUrl(state, s.name, s.kw, s.city)}" target="_blank">🧭 高德一键导航</a></div>`)
+            .addTo(luguLayerGroup);
+        });
+        luguMap.fitBounds(pts, { padding: [36, 36], maxZoom: 13 });
+      }
+
+      function focusLuguStop(s) {
+        if (!luguMap) return;
+        luguMap.flyTo([s.lat, s.lng], 13, { duration: 0.6 });
       }
 
       const maintDoneCount = computed(() => MAINT.filter(m => state.maintDone[m.id]).length);
@@ -4557,6 +5021,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         document.documentElement.dataset.theme = t;
         if (t === 'light' && mapStyle.value === 'cyber') applyMapStyle('light');
         if (t === 'dark' && mapStyle.value === 'light') applyMapStyle('cyber');
+        if (luguMap) luguMap.getContainer().classList.toggle('dark-cyber-tiles', t !== 'light');
         nextTick(renderCharts);
       }
       function toggleTheme() {
@@ -4853,9 +5318,10 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         }
       }
 
-      watch([tab, plan], () => {
+      watch([tab, plan, luguMode], () => {
         nextTick(() => {
           if (tab.value === 'cockpit') initLeaflet();
+          if (tab.value === 'lugu') initLuguMap();
           if (tab.value === 'film') renderCinemaCanvas();
           renderCharts();
         });
@@ -4870,6 +5336,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         nextTick(() => { initLeaflet(); renderCharts(); renderCinemaCanvas(); });
         window.addEventListener('resize', () => {
           if (leafMap) leafMap.invalidateSize();
+          if (luguMap) luguMap.invalidateSize();
           [chartGauge, chartAlt, chartDrive, chartDonut, chartPockets].forEach(c => c && c.resize());
         });
       });
@@ -5054,17 +5521,17 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       }
 
       return {
-        state, tab, mapStyle, activeDayIdx, regionFilter, txPocketFilter, txTagFilter, txQuery, compactDays, expandedUids, backendMode, lastSavedAt, toastMsg, calRunning, calLogs, editModal,
+        state, tab, mapStyle, activeDayIdx, regionFilter, txPocketFilter, txTagFilter, txQuery, luguMode, compactDays, expandedUids, backendMode, lastSavedAt, toastMsg, calRunning, calLogs, editModal,
         cinemaPlaying, cinemaSec, cinemaSpeed, offlineAudioOn, activeTrackId, activeTrack, neteaseEmbedSrc, neteaseKey, localAudioUrl, localAudioName, localAudioEl,
         currentAct, currentCue,
-        TABS, REGION_FILTERS, POIS, TEMPLATES, LIVE_LEDGER, SPIRITUAL_GEMS, FILM_ACTS, CCS_TRACKS, MAINT, PRETRIP, PERIOD_OPTIONS, QUICK_VIEWS, NEARBY_TOOLS, DAY_COLORS, TEACHER_LABEL, GEAR_LABELS,
-        plan, filteredRows, todayRow, tripProgress, ledgerSummary, txTags, filteredTx, filteredTxSum, countdownText, maintDoneCount, pretripDoneCount, shotStats, gearGroups, gearCounts, budgetCategories,
+        TABS, REGION_FILTERS, POIS, TEMPLATES, LIVE_LEDGER, LUGU_TODAY, SPIRITUAL_GEMS, FILM_ACTS, CCS_TRACKS, MAINT, PRETRIP, PERIOD_OPTIONS, QUICK_VIEWS, NEARBY_TOOLS, DAY_COLORS, TEACHER_LABEL, GEAR_LABELS,
+        plan, filteredRows, todayRow, tripProgress, ledgerSummary, txTags, filteredTx, filteredTxSum, luguStops, luguDoneCount, countdownText, maintDoneCount, pretripDoneCount, shotStats, gearGroups, gearCounts, budgetCategories,
         fmtYuan: E.fmtYuan, fmtExact: E.fmtExact, md: E.md, mdWeek: E.mdWeek, hm: E.hm, round1: E.round1, ticketCost: E.ticketCost, pocketMeta,
         navUrl: (n, kw, c) => AMAP.navUrl(state, n, kw, c),
         isLivePoi: (kw, c) => !!AMAP.amapOf(state, kw, c),
         nearbyUrl: AMAP.nearbyUrl,
         neteasePageUrl: MEDIA.neteasePageUrl, qqSearchUrl: MEDIA.qqSearchUrl,
-        setTab, gotoDay, jumpToPocket, jumpMilestone, toggleAlert, toggleExpand, toggleTheme, applyMapStyle, flyPreset, focusDayOnMap,
+        setTab, gotoDay, jumpToPocket, jumpMilestone, toggleAlert, toggleLuguStop, focusLuguStop, toggleExpand, toggleTheme, applyMapStyle, flyPreset, focusDayOnMap,
         toggleCinemaPlay, playAct, playTrack, toggleOfflineAudio, onLocalAudioPick, renderCinemaCanvas,
         selectPeriodStart, switchTemplate, delayDay, moveDay, deleteDay, openEdit, saveEdit,
         toggleTicket, cycleTeacherDisc, setGearStatus, toggleMaint, togglePretrip, toggleShot, onSettingChange,
