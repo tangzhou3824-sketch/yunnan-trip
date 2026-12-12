@@ -2509,6 +2509,39 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         </div>
       </div>
 
+      <!-- 3.5 💝 明天除坐船看晨雾外 · 6 大情侣深度体验自选菜单 -->
+      <div class="panel" style="margin-bottom:14px;border-color:rgba(251,113,133,0.38)" v-if="LUGU_TODAY.coupleMenu">
+        <div class="panel-hd" style="margin-bottom:10px">
+          <div>
+            <h3 class="panel-title">💝 除坐船看晨雾外 · 6 大情侣深度体验自选菜单（点卡打勾加入明日心愿！）</h3>
+            <p class="panel-sub">今天已经绕湖拍完风景，明天选 2–3 个真正有温度、适合情侣的体验慢慢玩就好～</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px">
+          <div v-for="cm in LUGU_TODAY.coupleMenu" :key="cm.id"
+               style="padding:12px 13px;border-radius:13px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);display:flex;flex-direction:column;justify-content:space-between;gap:8px;cursor:pointer"
+               :style="{ borderColor: state.luguDone?.[cm.id] ? 'var(--rose)' : '', background: state.luguDone?.[cm.id] ? 'rgba(244,63,94,0.09)' : '' }"
+               @click="toggleLuguStop(cm.id, cm.title)">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+                <b style="font-size:13.5px">{{ cm.icon }} {{ cm.title }}</b>
+                <span class="tag" :class="state.luguDone?.[cm.id] ? 'rose' : 'cyan'">{{ state.luguDone?.[cm.id] ? '❤️ 已选定' : '点选心愿' }}</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin:5px 0;font-size:11px">
+                <span class="tag amber">{{ cm.cost }}</span>
+                <span class="tag">⏱️ {{ cm.dur }}</span>
+                <span style="color:var(--rose);font-weight:700">{{ cm.vibe }}</span>
+              </div>
+              <div style="font-size:12px;color:var(--ink-primary);line-height:1.55">{{ cm.desc }}</div>
+              <div style="font-size:11.5px;color:var(--ink-secondary);margin-top:5px;line-height:1.45">{{ cm.pitfall }}</div>
+            </div>
+            <div @click.stop>
+              <a class="amap-link live" :href="navUrl(cm.title, cm.kw, cm.city)" target="_blank" rel="noopener">🧭 一键高德导航</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="lugu-layout">
         <!-- 左侧：明日深度体验时间轴 -->
         <div>
@@ -3361,7 +3394,9 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     baima:         { name: '白马雪山垭口',               short: '白马雪山',     kw: '白马雪山垭口', city: '迪庆', lng: 99.101, lat: 28.301, alt: 4292, type: 'scenic', major: false, region: '迪庆', desc: 'G214 最高点，正午化冰时段过，阴坡防暗冰。' },
     feilaisi:      { name: '梅里雪山·飞来寺',            short: '梅里飞来寺',   kw: '飞来寺观景台', city: '迪庆', lng: 98.882, lat: 28.441, alt: 3450, type: 'stay',   major: true,  region: '迪庆', desc: 'A 类正对梅里十三峰观景房（免观景台门票），躺被窝拍日照金山！' },
 
-    kunming_e:     { name: '昆明东（经开区）',           short: '昆明东',       kw: '昆明经济技术开发区', city: '昆明', lng: 102.86, lat: 24.98, alt: 1890, type: 'stay', major: true, region: '云南', desc: '高速东口避堵中转。' },
+    dianchi:       { name: '滇池 · 海埂大坝（轻逛喂红嘴鸥）', short: '滇池大坝', kw: '海埂大坝', city: '昆明', lng: 102.650825, lat: 24.973588, alt: 1886, type: 'scenic', major: false, region: '昆明', desc: '丽江进昆明第一顺路点，轻逛45分钟看滇池喂红嘴鸥！' },
+    dounan:        { name: '亚洲最大花市 · 斗南花卉市场', short: '斗南花市', kw: '斗南花卉市场', city: '昆明', lng: 102.788064, lat: 24.902676, alt: 1890, type: 'scenic', major: false, region: '昆明', desc: '距滇池仅19km/34min，傍晚买超大把平价鲜花抱上车回长沙！' },
+    kunming_e:     { name: '昆明东（呈贡/斗南高速口）', short: '昆明东·斗南', kw: '斗南花卉市场', city: '昆明', lng: 102.788064, lat: 24.902676, alt: 1890, type: 'stay', major: true, region: '云南', desc: '顺逛滇池+斗南花市，次日直上高速奔凯里零堵车！' },
     chuxiong:      { name: '楚雄（中转住宿）',           short: '楚雄',         kw: '楚雄市',   city: '楚雄', lng: 101.546, lat: 25.032, alt: 1800, type: 'stay', major: true, region: '云南', desc: '泸沽湖返程第一晚舒适落脚点。' },
     kaili:         { name: '贵州凯里（中转）',           short: '凯里',         kw: '凯里市',   city: '黔东南', lng: 107.98, lat: 26.58, alt: 750,  type: 'stay', major: true, region: '贵州', desc: '返程打卡凯里酸汤鱼。' },
     guiyang:       { name: '贵州贵阳（中转）',           short: '贵阳',         kw: '贵阳市',   city: '贵阳', lng: 106.63,  lat: 26.65,  alt: 1100, type: 'stay', major: true, region: '贵州', desc: '返程高速口中转，次日直达长沙。' }
@@ -3668,44 +3703,51 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     // 备选舒缓返程拆段（方案 B：17 天 16 晚）
     back1: {
       region: 'transit',
-      title: '返程 D2（舒缓）· 丽江 → 昆明东',
-      route: ['shuhe', 'p_dali', 'p_chuxiong', 'kunming_e'],
-      km: 520, hwKm: 510, drive: 6.3, depart: '08:30', extra: 1.2, elec: 0.2,
+      title: '🌸 12/21 · 返程 D1：丽江 → 滇池海埂大坝（轻逛）→ 斗南花市 → 昆明东/呈贡',
+      route: ['shuhe', 'p_dali', 'p_chuxiong', 'dianchi', 'dounan', 'kunming_e'],
+      km: 493, hwKm: 455, drive: 5.9, depart: '08:30', extra: 3.0, elec: 0.2,
       sleepAlt: 1890, peakAlt: 2450,
-      stops: [], stay: stay('kunming_e', '昆明经开区高速口经济连锁（待订）', 'B', 160, '昆明经开区 酒店', '昆明', false),
-      tickets: [], tags: ['drive'], weather: '6°C ~ 18°C', shots: [], notes: '轻松驾驶 6 小时，16:00 前抵昆明东。'
+      stops: [
+        st('dianchi', '🌊 滇池海埂大坝（14:30 轻逛45分钟看湖喂红嘴鸥）'),
+        st('dounan', '💐 斗南花卉市场（16:00 逛亚洲最大花市买鲜花！）')
+      ],
+      stay: stay('kunming_e', '昆明东 · 呈贡/斗南地铁站附近高速口酒店（待订）', 'B', 160, '斗南花卉市场', '昆明', false),
+      tickets: [], tags: ['drive'], weather: '6°C ~ 18°C · 春城暖阳，花海超浪漫',
+      shots: [sh('s_km_1', 'Act V', '16:30 斗南花市', '老婆捧着一大束刚买的云南玫瑰/郁金香在车前笑颜特写！', '4K 60fps · 甜蜜收尾彩蛋')],
+      notes: '✅【高德实测神顺路！】08:30 丽江出发，5.4h 约 14:20 抵【滇池海埂大坝】轻松逛 45 分钟喂红嘴鸥；再沿环湖东路开 19km（34分钟、¥0过路费）直达亚洲最大【斗南花市】！10~20块买超大把鲜花（可让店家打包保湿，晚上直接住斗南/呈贡高速口酒店，次日 0 堵车直上高速奔凯里！高德实测全天 492.8km / 过路费仅 ¥284！）'
     },
     back2: {
       region: 'transit',
-      title: '返程 D3（舒缓）· 昆明东 → 贵州凯里',
+      title: '🛣️ 12/22 · 返程 D2：昆明东（斗南）→ 贵州凯里（酸汤鱼！）',
       route: ['kunming_e', 'p_qujing', 'p_guiyang', 'kaili'],
-      km: 700, hwKm: 700, drive: 7.8, depart: '08:30', extra: 1.3, elec: 0.15,
+      km: 689, hwKm: 675, drive: 8.2, depart: '08:30', extra: 1.3, elec: 0.15,
       sleepAlt: 750, peakAlt: 2000,
       stops: [], stay: stay('kaili', '凯里高速口经济连锁（待订）', 'B', 150, '凯里 酒店', '黔东南', false),
-      tickets: [], tags: ['drive'], weather: '5°C ~ 12°C', shots: [], notes: '17:30 前抵凯里吃酸汤鱼。'
+      tickets: [], tags: ['drive'], weather: '5°C ~ 12°C · 全程高速下坡省油', shots: [],
+      notes: '高德实测 689 km / 净驾 8.17h / 过路费 ¥476。08:30 从呈贡/斗南直接上高速不进市区，两人每 2 小时轮换 18:00 前抵凯里，晚上吃一顿热腾腾的贵州酸汤鱼犒劳自己！'
     },
     back3: {
       region: 'transit',
-      title: '🏠 返程 D4（舒缓）· 贵州凯里 → 长沙梅溪左岸',
+      title: '🏠 12/23 · 返程 D3：贵州凯里 → 长沙梅溪左岸（捧花凯旋！）',
       route: ['kaili', 'p_huaihua', 'home'],
-      km: 610, hwKm: 600, drive: 6.8, depart: '09:00', extra: 1.0, elec: 0.15,
+      km: 645, hwKm: 630, drive: 7.2, depart: '09:00', extra: 1.0, elec: 0.15,
       sleepAlt: 50, peakAlt: 800,
       stops: [st('home')],
       stay: { name: '回到温馨的家 · 长沙梅溪左岸 🏠', kw: '梅溪左岸', city: '长沙', tier: 'home', price: 0, poi: 'home', booked: true },
-      tickets: [], tags: ['drive'], weather: '平安回家',
-      shots: [sh('s_home_1', 'Act V', '17:00 到家', '夕阳牵手 → 回到梅溪左岸家门口挥手落幕', '4K 30fps')],
-      notes: '17:00 天黑前轻松平安到家！'
+      tickets: [], tags: ['drive'], weather: '平安到家 · 后备箱满载云南鲜花！',
+      shots: [sh('s_home_1', 'Act V', '17:15 到家', '夕阳牵手 → 抱着斗南鲜花推开梅溪左岸家门挥手落幕！', '4K 30fps')],
+      notes: '高德实测 644.7 km / 净驾 7.17h / 过路费 ¥313。09:00 睡饱出发，17:15 天黑前抱着云南斗南鲜花平安回到长沙梅溪左岸！'
     }
   };
 
   W.COCKPIT.TEMPLATES = {
     A: {
       id: 'A',
-      badge: '✅ 高德实测最优主方案 · 17天16晚（返程不超夜车红线且省¥120高速费！）',
-      name: '方案 A · 高德校准舒缓版（昆明东 → 凯里 → 长沙，每天 ≤8h 零夜车！）',
-      fitLabel: '高德实测发现：丽江直奔贵阳需 984km/11.8h 超红线；拆成昆明东(5.6h)→凯里(8.0h)→长沙(7.2h)更安全，过路费还直省 ¥120！',
+      badge: '✅ 已确认主方案 · 17天16晚（顺逛滇池+斗南花市 · 住昆明东+凯里！）',
+      name: '方案 A · 确认锁定版（昆明东·滇池斗南花市 → 凯里酸汤鱼 → 捧花回长沙！）',
+      fitLabel: '已按老婆要求正式锁定：12/21 顺逛滇池大坝 + 斗南花市住昆明东/呈贡 → 12/22 住凯里 → 12/23 凯旋长沙！',
       shootHint: '12/14 选纱 · 12/15 婚拍 · 12/16 选片 · 12/17 玉龙雪山（¥480已出票！）',
-      desc: '已通过高德官方 Web 服务 API 完成 38 个点位精确坐标与全部剩余路段真实高速过路费校准（泸沽湖→丽江仅 ¥9、香格里拉 ¥109、梅里往返 ¥124、返程三段合计 ¥1,077）！',
+      desc: '高德实测丽江→滇池→斗南仅 492.8km/5.88h（过路¥284），比直奔贵阳安全太多且过路费还省 ¥120！每天驾驶 ≤8.2h，12/23 抱着斗南鲜花轻松到家！',
       seq: ['go1','go2','dali1','dali2','daliToLugu','lugu2','lugu3','luguToWed1','wed2','wed3','lijiangFree','toShangri','toMeili','meiliBack','back1','back2','back3']
     },
     B: {
@@ -3830,7 +3872,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       { id: 'ms_wed',     label: '丽江婚纱照', date: '12/14–16', icon: '💍', status: 'upcoming',view: 'lijiang', sub: '14选纱·15拍·16选片' },
       { id: 'ms_yulong',  label: '玉龙雪山',   date: '12/17',    icon: '🏔️', status: 'upcoming',view: 'lijiang', sub: '已出票¥480 · 4680m' },
       { id: 'ms_meili',   label: '香格里拉·梅里', date: '12/18–20', icon: '🌄', status: 'upcoming',view: 'meili', sub: '虎跳峡 + 日照金山' },
-      { id: 'ms_home',    label: '凯旋回长沙', date: '12/21–22', icon: '🏠', status: 'upcoming',view: 'all',     sub: '不走回头路平安到家' }
+      { id: 'ms_home',    label: '滇池斗南·凯旋', date: '12/21–23', icon: '💐', status: 'upcoming',view: 'all',     sub: '昆明花市→凯里→长沙' }
     ],
 
     // 全部去重冲平后的逐笔核销明细（共 48 笔，最新在最前）
@@ -4066,6 +4108,81 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         carTip: '大落水村周边快充站多，趁吃晚饭 45 分钟正好充满！',
         shotTip: '🎬 篝火晚会火光跳动氛围镜头 10 秒，给旅途增添热闹烟火气。',
         careTip: '✨ 后天选纱、大后天拍婚纱照！明晚睡前少喝水防脸肿、敷片补水面膜早点歇息。'
+      }
+    ],
+    // 明天除坐猪槽船看晨雾外，6 个最适合情侣的深度体验菜单（供老婆翻牌勾选！）
+    coupleMenu: [
+      {
+        id: 'cm_gemu',
+        icon: '🚡',
+        title: '格姆女神山索道 + 森林高空滑道 + 探女神洞',
+        cost: '约 ¥110/人',
+        dur: '2–2.5 小时',
+        vibe: '🏔️ 云端上帝视角 + 刺激增温',
+        desc: '昨天在湖边平视，坐缆车登上海拔 3,450m 山顶俯瞰整颗蓝宝石般的泸沽湖！山顶有天然女神洞和超乖的小猕猴，下山坐森林滑道两人一路尖叫看湖景超解压！',
+        pitfall: '⚠️ 若明早风大或老婆经期怕山顶吹风，可选更温暖的围炉煮茶；进山勿拎塑料袋防猕猴抢食。',
+        kw: '格姆女神山索道',
+        city: '丽江'
+      },
+      {
+        id: 'cm_tea',
+        icon: '🍵',
+        title: '半山/一线湖景「围炉煮茶」慢时光',
+        cost: '约 ¥98–168/双人',
+        dur: '1.5–2 小时',
+        vibe: '💕 经期最友好 · 极度治愈',
+        desc: '在蒗放村或尼赛村找一家面朝格姆女神山的暖阳露台/落地窗咖啡馆，炭火烤橘子、板栗、红薯，喝着热滇红/玫瑰花茶看湖面光影变幻，顺便用 Pocket 3 录婚礼片收尾旁白！',
+        pitfall: '💡 选有落地窗或室内暖炉的店，太阳藏云后立刻暖烘烘不吹风。',
+        kw: '泸沽湖蒗放村',
+        city: '丽江'
+      },
+      {
+        id: 'cm_mowang',
+        icon: '🏯',
+        title: '探访「末代王妃府」· 听一段真实爱情传奇',
+        cost: '约 ¥30–50/人',
+        dur: '1 小时',
+        vibe: '📖 有故事的情侣人文打卡',
+        desc: '坐落在草海旁，是真实历史中上海摩登才女肖淑明远嫁泸沽湖末代土司的居所！听讲解员讲跨越山海的真实爱情故事，比走马观花拍照有意义十倍，对即将拍婚纱照的新人特别有触动！',
+        pitfall: '💡 就在草海走婚桥附近，顺路可再看一眼晴天金色芦苇。',
+        kw: '泸沽湖末代王妃府',
+        city: '丽江'
+      },
+      {
+        id: 'cm_ami',
+        icon: '🔥',
+        title: '真正的摩梭「祖母屋」火塘家访（非商业推销！）',
+        cost: '随缘/¥50内（找管家引荐）',
+        dur: '1 小时',
+        vibe: '🏠 沉浸母系大家庭温度',
+        desc: '今天逛了摩梭博物馆懂了理论，明天可以请酒店管家引荐去本地普通人家「祖母屋」围坐火塘喝酥油茶、听老妈妈讲走婚家风、学两句摩梭情话“玛达咪（我爱你）”和手工麻布织造！',
+        pitfall: '🚨 严避路边免费/低价拉客“家访”！那是专卖高价银器的商业坑，只走酒店靠谱引荐！',
+        kw: '泸沽湖大落水村',
+        city: '丽江'
+      },
+      {
+        id: 'cm_island',
+        icon: '🏝️',
+        title: '登湖心「里务比岛」+ 里务比寺转经祈福',
+        cost: '坐猪槽船顺路免费登岛',
+        dur: '45 分钟（含在船程内）',
+        vibe: '🙏 祈福 + 360° 湖心全景',
+        desc: '大落水坐猪槽船的黄金搭档！登岛后沿石阶缓步到岛顶的里务比寺和藏式白塔，两人一起转经祈福，祈愿 15 号婚纱照晴天出大片、未来余生顺遂！',
+        pitfall: '💡 岛上台阶不陡，慢走 10 分钟就能登顶，完全不累！',
+        kw: '里务比岛',
+        city: '丽江'
+      },
+      {
+        id: 'cm_bonfire',
+        icon: '💃',
+        title: '晚间摩梭「甲搓舞」篝火晚会',
+        cost: '约 ¥30/人',
+        dur: '1 小时（19:30–20:30）',
+        vibe: '✨ 烟火气拉满 · 围火超暖和',
+        desc: '傍晚天冷最适合围着熊熊篝火跟摩梭阿哥阿妹手拉手跳欢快的甲搓舞！20:30 准时结束，既体验了地道民俗又不耽误回房敷面膜早睡！',
+        pitfall: '💡 避开大团商业大卖场，优先选大落水/小落水本地村民办的小规模古朴篝火场。',
+        kw: '大落水村',
+        city: '丽江'
       }
     ],
     bonuses: [
@@ -4527,6 +4644,27 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
                                         "name":  "凯里收费站(G60沪昆高速出口)",
                                         "addr":  "凯里市",
                                         "t":  1797086006133
+                                    },
+                    "海埂大坝@昆明":  {
+                                    "lng":  102.650825,
+                                    "lat":  24.973588,
+                                    "name":  "海埂大坝",
+                                    "addr":  "滇池海埂大坝",
+                                    "t":  1797086835801
+                                },
+                    "斗南花卉市场@昆明":  {
+                                      "lng":  102.788064,
+                                      "lat":  24.902676,
+                                      "name":  "斗南花卉市场",
+                                      "addr":  "呈贡区斗南花市",
+                                      "t":  1797086835801
+                                  },
+                    "泸沽湖末代王妃府@丽江":  {
+                                        "lng":  100.870746,
+                                        "lat":  27.719722,
+                                        "name":  "末代王妃府",
+                                        "addr":  "泸沽湖草海附近",
+                                        "t":  1797086835801
                                     }
                 },
     "byId":  {
@@ -4848,18 +4986,18 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
                                      "t":  1797086008992
                                  },
                    "back1":  {
-                                 "km":  495.5,
-                                 "drive":  5.63,
-                                 "tolls":  299,
-                                 "tollKm":  468.1,
-                                 "t":  1797086009429
+                                 "km":  492.8,
+                                 "drive":  5.88,
+                                 "tolls":  284,
+                                 "tollKm":  455,
+                                 "t":  1797086835801
                              },
                    "back2":  {
-                                 "km":  676.9,
-                                 "drive":  7.97,
-                                 "tolls":  465,
-                                 "tollKm":  663.6,
-                                 "t":  1797086009895
+                                 "km":  689,
+                                 "drive":  8.17,
+                                 "tolls":  476,
+                                 "tollKm":  675,
+                                 "t":  1797086835801
                              },
                    "back3":  {
                                  "km":  644.7,
@@ -5331,7 +5469,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   function createDefaultState() {
     const calPois = (W.COCKPIT.AMAP_CALIBRATED && W.COCKPIT.AMAP_CALIBRATED.amapPoi) ? clone(W.COCKPIT.AMAP_CALIBRATED.amapPoi) : {};
     return {
-      v: 12,
+      v: 13,
       tpl: 'A',
       settings: clone(DEFAULT_SETTINGS),
       days: buildTemplate('A'),
@@ -5348,7 +5486,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 
   function normalizeState(raw) {
     const def = createDefaultState();
-    if (!raw || !Array.isArray(raw.days) || (raw.v || 0) < 12) return def;
+    if (!raw || !Array.isArray(raw.days) || (raw.v || 0) < 13) return def;
     const s = Object.assign(def, raw);
     s.settings = Object.assign(clone(DEFAULT_SETTINGS), raw.settings || {});
     if (!Array.isArray(s.gearStatus) || s.gearStatus.length !== W.COCKPIT.GEAR_ITEMS.length) {
