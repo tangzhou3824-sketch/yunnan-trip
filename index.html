@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-  <title>云南自驾 · 夫妻旅途中台 (v1.0 · 12/12 泸沽湖实况版)</title>
+  <title>云南自驾 · 夫妻旅途中台 (v1.1 · 12/13 泸沽湖追晨雾深度版)</title>
   <style>
 /* required styles */
 
@@ -2160,11 +2160,11 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
             <span class="mono" style="color:var(--cyan);font-weight:700">{{ mdWeek(todayRow.date) }} · 睡 {{ todayRow.d.sleepAlt }}m</span>
           </div>
           <div>
-            <h2 class="hero-main-title">📍 {{ LIVE_LEDGER.location }} · 慢环湖暖阳休养</h2>
+            <h2 class="hero-main-title">📍 明日 12/13 · 泸沽湖追晨雾 & 深度体验</h2>
             <p class="hero-desc" style="margin:6px 0 0">{{ todayRow.d.notes }}</p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px">
-            <button class="btn sm cyan" @click="setTab('lugu')">🌊 今日环湖路线 & 打卡 →</button>
+            <button class="btn sm cyan" @click="setTab('lugu')">🌊 明日追晨雾 & 坐船方案 →</button>
             <a v-for="(s, si) in (todayRow.d.stops || [])" :key="si" class="amap-link" :href="navUrl(s.name, s.kw, s.city)" target="_blank" rel="noopener">
               🧭 {{ s.name }}
             </a>
@@ -2187,11 +2187,11 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         <div class="hero-card care">
           <div class="hero-eyebrow">
             <span style="color:var(--rose)">🌸 老婆专属护航 · 12/10 经期实况</span>
-            <span class="tag rose">经期 D3 / 5</span>
+            <span class="tag rose">明日经期 D4 / 5</span>
           </div>
           <div class="hero-countdown-row">
             <div class="cd-box">
-              <div class="cd-n mono" style="color:var(--rose)">2 天</div>
+              <div class="cd-n mono" style="color:var(--rose)">1 天</div>
               <div class="cd-l">12/14 赴丽江选纱</div>
             </div>
             <div class="cd-box">
@@ -2204,7 +2204,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
             </div>
           </div>
           <div class="hero-desc">
-            ✅ 提前退大理第4晚转泸沽湖避经期超明智！今明两天纯电慢游少吹湖风、多喝红糖姜茶；<b>12/15 拍摄刚出经期务必贴满暖宝宝+加绒光腿神器</b>，顺带完成 3,240m 海拔热身。
+            ✅ 12/12 环湖一圈+骑马+石锅鱼大圆满！明早 <b>06:50 窗边看有没有雾</b>，有雾穿最厚羽绒服 07:10 去大落水坐猪槽船，回房补回笼觉；明晚早睡敷面膜迎接 12/15 拍大片！
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <button class="btn sm" @click="gotoDay(todayRow.d.uid)">查看今日路书 →</button>
@@ -2230,7 +2230,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
             </div>
             <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-muted)">
               <span>荷包已用 {{ ledgerSummary.pctUsed }}%</span>
-              <span style="color:var(--emerald);font-weight:700">全程含婚拍预估 ¥18,481 · 稳省 ¥1,519</span>
+              <span style="color:var(--emerald);font-weight:700">全程含婚拍预估 {{ fmtYuan(ledgerSummary.estTotal) }} · 稳省 {{ fmtYuan(ledgerSummary.estSave) }}</span>
             </div>
           </div>
           <div style="font-size:11.5px;color:var(--amber);font-weight:600">
@@ -2412,19 +2412,19 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       </div>
     </section>
 
-    <!-- ==================== TAB 1.5: 🌊 今日泸沽湖专属环湖路线 ==================== -->
+    <!-- ==================== TAB 1.5: 🌊 明日 12/13 泸沽湖追晨雾与深度体验 ==================== -->
     <section v-if="tab === 'lugu'">
       <div class="lugu-hero">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
           <div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px">
               <span class="live-pill"><i></i> {{ LUGU_TODAY.dateLabel }}</span>
-              <span class="tag amber">🌅 今日日落约 {{ LUGU_TODAY.sunsetTime }}（黄金光线 {{ LUGU_TODAY.goldenHour }}）</span>
-              <span class="tag emerald mono">已打卡 {{ luguDoneCount }} / {{ luguStops.length }} 站</span>
+              <span class="tag amber">🌫️ 黄金晨雾 {{ LUGU_TODAY.goldenHour }}</span>
+              <span class="tag emerald mono">已体验 {{ luguDoneCount }} / {{ luguStops.length }} 站</span>
             </div>
-            <h2 style="margin:0;font-size:20px;font-weight:800">🌊 泸沽湖顺时针自驾环湖 · 今日游玩方案</h2>
+            <h2 style="margin:0;font-size:20px;font-weight:800">🌊 明日泸沽湖（12/13）追晨雾 · 猪槽船 · 深度玩法</h2>
             <p style="margin:5px 0 0;font-size:12.5px;color:var(--ink-secondary)">
-              {{ LUGU_TODAY.direction }} · 全程约 <b>{{ LUGU_TODAY.totalKm }} km</b>（问界 M7 昨晚已满电，今天 100% 纯电 0 油耗！）
+              {{ LUGU_TODAY.direction }}
             </p>
           </div>
           <a class="amap-link live" :href="navUrl(LUGU_TODAY.startHotel.name, LUGU_TODAY.startHotel.kw, LUGU_TODAY.startHotel.city)" target="_blank" rel="noopener">
@@ -2432,7 +2432,22 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
           </a>
         </div>
 
-        <!-- 完整 1 日 vs 老婆轻松半日 切换 -->
+        <!-- 1. 晨雾预测双日对比（明天 12/13 vs 后天 12/14） -->
+        <div class="lugu-mode-row" style="margin-top:12px">
+          <div v-for="fg in LUGU_TODAY.fogForecast" :key="fg.day"
+               style="padding:11px 13px;border-radius:13px;border:1px solid var(--border-subtle);background:rgba(255,255,255,0.035)"
+               :style="{ borderColor: fg.level === 'high' ? 'rgba(16,185,129,0.5)' : 'rgba(245,158,11,0.4)' }">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
+              <b style="font-size:13.5px">🌫️ {{ fg.day }}</b>
+              <span class="tag" :class="fg.level === 'high' ? 'emerald' : 'amber'">晨雾概率 {{ fg.prob }}</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--cyan);font-weight:700;margin-bottom:3px">{{ fg.weather }}</div>
+            <div style="font-size:11.5px;color:var(--ink-secondary);line-height:1.45">{{ fg.verdict }}</div>
+            <div style="font-size:11.5px;color:var(--amber);font-weight:700;margin-top:4px">{{ fg.action }}</div>
+          </div>
+        </div>
+
+        <!-- 2. 追晨雾深度版 vs 无雾松弛版 切换 -->
         <div class="lugu-mode-row">
           <button v-for="m in LUGU_TODAY.modes" :key="m.id" class="lugu-mode-btn" :class="{ active: luguMode === m.id }" @click="luguMode = m.id">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
@@ -2444,11 +2459,37 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         </div>
       </div>
 
+      <!-- 3. 猪槽船三大码头性价比精准对比 -->
+      <div class="panel" style="margin-bottom:14px;border-color:rgba(0,212,255,0.32)">
+        <div class="panel-hd" style="margin-bottom:10px">
+          <div>
+            <h3 class="panel-title">🚣 在哪坐猪槽船最划算？（三大码头精准对比 · 点右侧直接导航）</h3>
+            <p class="panel-sub">门票小荷包当前余额 <b class="mono" style="color:var(--emerald)">¥141.00</b> · 2人选大落水拼船刚好严丝合缝！</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">
+          <div v-for="dk in LUGU_TODAY.docks" :key="dk.name" style="padding:12px;border-radius:13px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);display:flex;flex-direction:column;justify-content:space-between;gap:7px">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+                <b style="font-size:13.5px">{{ dk.name }}</b>
+                <span class="tag cyan">{{ dk.dist }}</span>
+              </div>
+              <div style="font-size:12px;color:var(--amber);font-weight:700;margin:5px 0 3px">💰 {{ dk.price }}</div>
+              <div style="font-size:12px;color:var(--ink-primary);margin-bottom:4px">航线：{{ dk.route }}</div>
+              <div style="font-size:11.5px;color:var(--ink-secondary);line-height:1.45">{{ dk.pros }}</div>
+            </div>
+            <div>
+              <a class="amap-link live" :href="navUrl(dk.name, dk.kw, dk.city)" target="_blank" rel="noopener">🧭 一键高德导航去此码头</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="lugu-layout">
-        <!-- 左侧：逐站顺时针核心打卡时间轴 -->
+        <!-- 左侧：明日深度体验时间轴 -->
         <div>
           <div v-for="(s, idx) in luguStops" :key="s.id" class="lugu-stop-card" :class="{ done: state.luguDone?.[s.id] }">
-            <div class="lugu-num-badge" @click="toggleLuguStop(s.id, s.name)" :title="state.luguDone?.[s.id] ? '点击取消打卡' : '点击标记已打卡'">
+            <div class="lugu-num-badge" @click="toggleLuguStop(s.id, s.name)" :title="state.luguDone?.[s.id] ? '点击取消打卡' : '点击标记已完成'">
               {{ state.luguDone?.[s.id] ? '✓' : (idx + 1) }}
             </div>
             <div>
@@ -2463,7 +2504,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap">
                   <button class="btn sm" :class="{ cyan: !state.luguDone?.[s.id] }" @click="toggleLuguStop(s.id, s.name)">
-                    {{ state.luguDone?.[s.id] ? '✅ 已打卡' : '打卡打勾' }}
+                    {{ state.luguDone?.[s.id] ? '✅ 已完成' : '打卡打勾' }}
                   </button>
                   <a class="amap-link live" :href="navUrl(s.name, s.kw, s.city)" target="_blank" rel="noopener">🧭 高德导航</a>
                 </div>
@@ -2472,19 +2513,17 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
               <p style="margin:8px 0 0;font-size:13px;color:var(--ink-primary);line-height:1.6">{{ s.highlight }}</p>
 
               <div class="lugu-tip-grid">
-                <div class="lugu-tip-pill">🚗 <b>行车与停车</b>：{{ s.carTip }}</div>
+                <div class="lugu-tip-pill">🚗 <b>行车与实操</b>：{{ s.carTip }}</div>
                 <div class="lugu-tip-pill" style="border-color:rgba(167,139,250,0.3)">{{ s.shotTip }}</div>
-                <div class="lugu-tip-pill" style="border-color:rgba(251,113,133,0.3)">🌸 <b>经期保暖贴士</b>：{{ s.careTip }}</div>
+                <div class="lugu-tip-pill" style="border-color:rgba(251,113,133,0.3)">🌸 <b>经期与保暖</b>：{{ s.careTip }}</div>
               </div>
             </div>
           </div>
 
-          <!-- 顺路小彩蛋 -->
+          <!-- 顺路深度彩蛋 -->
           <div class="panel">
             <div class="panel-hd" style="margin-bottom:8px">
-              <div>
-                <h3 class="panel-title">✨ 顺路可选小彩蛋（精力足就停，累了直接略过）</h3>
-              </div>
+              <div><h3 class="panel-title">✨ 明日深度小彩蛋（随性选玩）</h3></div>
             </div>
             <div style="display:grid;gap:8px">
               <div v-for="b in LUGU_TODAY.bonuses" :key="b.name" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle)">
@@ -2498,13 +2537,13 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
           </div>
         </div>
 
-        <!-- 右侧：专属带编号环湖小地图 + 今日护航贴士 -->
+        <!-- 右侧：专属带编号泸沽湖点位图 + 4 条护航铁律 -->
         <div style="display:grid;gap:14px">
           <div class="panel" style="padding:12px">
             <div class="panel-hd" style="margin-bottom:8px">
               <div>
-                <h3 class="panel-title">🗺️ 顺时针环湖路线图（点圆点一键导航）</h3>
-                <p class="panel-sub">红标「宿」= 起点/终点 · 蓝标 ①–⑤ = 顺时针顺序 · 绿标 ✓ = 已打卡</p>
+                <h3 class="panel-title">🗺️ 明日 12/13 深度游玩点位图（点圆点一键导航）</h3>
+                <p class="panel-sub">红标「宿」= 岚·俯瞰泸沽 · 蓝标 ①–⑤ = 明日深度动线 · 绿标 ✓ = 已完成</p>
               </div>
             </div>
             <div id="lugu-map"></div>
@@ -2512,7 +2551,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 
           <div class="panel" style="border-color:rgba(251,113,133,0.35)">
             <div class="panel-hd" style="margin-bottom:8px">
-              <h3 class="panel-title">🌸 今日出发前 4 条核心护航提醒</h3>
+              <h3 class="panel-title">🌸 明早出发 & 后天赴丽江 4 条核心提醒</h3>
             </div>
             <div style="display:grid;gap:8px">
               <div v-for="(tip, ti) in LUGU_TODAY.careChecklist" :key="ti" class="lugu-tip-pill" style="font-size:12.5px;color:var(--ink-primary)">
@@ -2890,7 +2929,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         <div class="panel">
           <div class="panel-hd">
             <div>
-              <h2 class="panel-title">🍩 全程总花费结构占比（预计 ¥18,481）</h2>
+              <h2 class="panel-title">🍩 全程总花费结构占比（预计 {{ fmtYuan(ledgerSummary.estTotal) }}）</h2>
               <p class="panel-sub">含婚纱照 ¥7,000 + 4 个小荷包实花与剩余预估</p>
             </div>
           </div>
@@ -3419,33 +3458,33 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     },
     lugu2: {
       region: 'lugu',
-      title: '📍 今日 12/12 · 泸沽湖慢环湖 & 湖景房暖阳休养（🌸 经期 D3）',
-      route: ['lugu', 'lige', 'nvshenwan', 'lugu'],
-      km: 60, hwKm: 0, drive: 1.8, depart: '10:00', extra: 5.0, elec: 1.0,
+      title: '✅ 12/12 · 泸沽湖环湖一整圈（骑马 ¥100 + 摩梭博物馆 ¥40 + 蒸汽石锅鱼！）',
+      route: ['lugu', 'lige', 'nvshenwan', 'zouhunqiao', 'lugu'],
+      km: 68, hwKm: 0, drive: 2.0, depart: '10:30', extra: 6.5, elec: 1.0,
       sleepAlt: 2690, peakAlt: 2750,
-      stops: [st('lige', '里格半岛观景台'), st('nvshenwan', '女神湾日落')],
-      stay: stay('lugu', '岚｜俯瞰泸沽·Moment 湖景度假 ②（已订实付）', 'A', 258.96, '岚 俯瞰泸沽 Moment湖景度假', '丽江', true),
+      stops: [st('lige', '里格半岛'), st('nvshenwan', '女神湾'), st('zouhunqiao', '草海走婚桥')],
+      stay: stay('lugu', '岚｜俯瞰泸沽·Moment 湖景度假 ②（已入住实付）', 'A', 258.96, '岚 俯瞰泸沽 Moment湖景度假', '丽江', true),
       tickets: [], tags: ['rest'],
-      weather: '-2°C ~ 14°C · 蓝天暖阳，注意腰腹保暖少吹湖风',
+      weather: '已完成 · 阴天无晨雾，100%纯电零油电支出！',
       shots: [
-        sh('s_lg_2', 'Act V', '08:30 晨雾', '湖面薄雾缭绕 + 猪槽船轻轻划过慢动作', '4K 60fps')
+        sh('s_lg_2', 'Act V', '14:57 湖畔', '泸沽湖湖边双人骑马高举双手欢呼打卡', '已完成 ✅')
       ],
-      notes: '🌸【经期 D3 舒缓护航】昨晚已充满电，今天纯电慢悠悠环湖：上午睡到自然醒看晨雾，午后最暖和时开车去里格半岛 + 女神湾拍湖景，全程别久吹冷风、多喝红糖姜茶/热水！'
+      notes: '✅【已完成】12/12 阴天虽无晨雾，但 100% 纯电绕泸沽湖完整打卡一圈（0 油电新增支出！），湖边双人骑马 ¥100、摩梭博物馆 ¥40、小洛水拍照 ¥10，晚间大落水热乎蒸汽石锅鱼 ¥133.77！'
     },
     lugu3: {
       region: 'lugu',
-      title: '12/13 · 泸沽湖深度松弛日（草海走婚桥 / 晒太阳蓄力 · 🌸 经期 D4）',
-      route: ['lugu', 'zouhunqiao', 'daluoshui', 'lugu'],
-      km: 40, hwKm: 0, drive: 1.2, depart: '10:30', extra: 4.5, elec: 1.0,
-      sleepAlt: 2690, peakAlt: 2720,
-      stops: [st('zouhunqiao', '草海走婚桥冬日芦苇'), st('daluoshui', '大落水村湖畔慢逛')],
+      title: '📍 明日 12/13 · 泸沽湖深度体验日（07:10 追晨雾猪槽船 + 登岛/索道 + 满电备战丽江）',
+      route: ['lugu', 'daluoshui', 'lugu'],
+      km: 35, hwKm: 0, drive: 1.2, depart: '07:10', extra: 6.0, elec: 1.0,
+      sleepAlt: 2690, peakAlt: 3450,
+      stops: [st('daluoshui', '大落水码头猪槽船穿晨雾 → 里务比岛'), st('lugu', '格姆女神山索道 / 蒗放湖景咖啡慢时光')],
       stay: stay('lugu', '岚｜俯瞰泸沽·Moment 湖景度假 ③（已订实付）', 'A', 256.96, '岚 俯瞰泸沽 Moment湖景度假', '丽江', true),
       tickets: [], tags: ['rest'],
-      weather: '-2°C ~ 14°C · 阳光松弛，为丽江婚拍养精蓄锐',
+      weather: '-1°C ~ 14°C · 晴间多云温差15°C（明早 55–65% 概率出晨雾！）',
       shots: [
-        sh('s_lg_3', 'Act V', '17:00 日落', '【婚礼收尾旁白！】金色逆光坐湖边聊这趟自驾最难忘的瞬间，相视一笑配《经过》尾声！', '4K 30fps · 必开无线麦收原声')
+        sh('s_lg_3', 'Act V', '07:50 晨雾船', '猪槽船划开金色晨雾 + 喂红嘴鸥 4K 60fps + 午后湖畔谈心原声旁白！', '4K 60fps + 无线麦收原声')
       ],
-      notes: '泸沽湖 3 晚总实付才 ¥775.28（均价 ¥258/晚，比原预算省 ¥780+！）。今天彻底放松拍草海走婚桥，晚上早点敷面膜补水、顺便给车补满电，准备明天开往丽江选婚纱！'
+      notes: '🌫️【06:50 窗边测雾】明早降温至 -1°C 温差 15°C，有白雾立刻 07:10 赴大落水码头坐猪槽船（拼船 ¥50–70/人，刚好花门票荷包余额 ¥141！）看 07:45 金色日出穿雾 + 登里务比岛！下午给车充满电备战 12/14 雨雪赴丽江，晚上早睡敷面膜迎接 12/15 拍婚纱照！'
     },
     luguToWed1: {
       region: 'lijiang',
@@ -3661,11 +3700,11 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   'use strict';
   W.COCKPIT = W.COCKPIT || {};
 
-  // 截至 2026-12-12 08:27 泸沽湖实况 · 支付宝 4 个小荷包精准核销账本（分毫不差）
+  // 截至 2026-12-12 22:16 泸沽湖晚间实况 · 支付宝 4 个小荷包精准核销账本（分毫不差）
   W.COCKPIT.LIVE_LEDGER = {
-    asOf: '2026-12-12 08:27',
-    location: '云南 · 泸沽湖',
-    todayDate: '2026-12-12',
+    asOf: '2026-12-12 22:16',
+    location: '云南 · 泸沽湖（明天 12/13 深度游）',
+    todayDate: '2026-12-13',
     weddingBudget: 7000,
     totalCap: 20000,
     pocketsCap: 13000,
@@ -3678,13 +3717,14 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         name: '门票游玩',
         color: '#a78bfa',
         budget: 1000.00,
-        spent: 709.00,
-        balance: 291.00,
-        estRemain: 110.00,
-        statusText: '两大头已买完！仅剩虎跳峡¥90 + 大经幡¥20',
+        spent: 859.00,
+        balance: 141.00,
+        estRemain: 250.00,
+        statusText: '余额¥141刚好够明天大落水猪槽船；后续虎跳峡+经幡¥110用结余兜底',
         breakdown: [
-          { label: '🏔️ 景区门票/索道', val: 620.00 },
-          { label: '📷 大理拍照费', val: 60.00 },
+          { label: '🏔️ 景区门票/索道', val: 660.00 },
+          { label: '🐎 湖边骑马', val: 100.00 },
+          { label: '📷 旅拍/场地费', val: 70.00 },
           { label: '🛍️ 小红书订单', val: 29.00 }
         ]
       },
@@ -3694,13 +3734,13 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         name: '吃吃喝喝',
         color: '#10b981',
         budget: 3000.00,
-        spent: 918.00,
-        balance: 2082.00,
-        estRemain: 1540.00,
-        statusText: '超宽裕！余下11天日均可用 ¥189',
+        spent: 1118.35,
+        balance: 1881.65,
+        estRemain: 1400.00,
+        statusText: '超宽裕！余下10天日均可用 ¥188（含今日蒸汽石锅鱼¥133.77）',
         breakdown: [
-          { label: '🍽️ 正餐小吃', val: 440.82 },
-          { label: '🛍️ 行前零食', val: 185.28 },
+          { label: '🍽️ 正餐小吃', val: 597.79 },
+          { label: '🛍️ 零食商超', val: 228.66 },
           { label: '❓ 漏截(药/发/餐)', val: 146.90 },
           { label: '☕ 咖啡(疑重扣63)', val: 126.00 },
           { label: '🍱 外卖', val: 19.00 }
@@ -3715,7 +3755,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         spent: 1900.73,
         balance: 1099.27,
         estRemain: 920.00,
-        statusText: '已搞定前11晚，余额够付香格里拉/梅里/返程！',
+        statusText: '今日0新增！余额够付香格里拉/梅里/返程4晚',
         breakdown: [
           { label: '🌊 泸沽湖3晚', val: 775.28 },
           { label: '❄️ 丽江莳念听雪', val: 557.84 },
@@ -3732,7 +3772,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         spent: 2552.62,
         balance: 3447.38,
         estRemain: 2830.00,
-        statusText: '已满油满电抵泸沽湖，预计结余 ¥617！',
+        statusText: '今日纯电环湖0新增支出！预计全程结余 ¥617',
         breakdown: [
           { label: '🛣️ 高速费', val: 1213.72 },
           { label: '⛽ 95#汽油', val: 1013.65 },
@@ -3748,7 +3788,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         id: 'dup_coffee',
         level: 'warn',
         title: '12-11「红石咖啡」疑似重复扣/转 ¥63.00',
-        detail: '吃吃喝喝小荷包连续出现两笔 -¥63.00（美团自动扣款「红石咖啡」 + 15:14 老婆手动转账备注「破咖啡，很不值」）。如实际只消费一单，退回后吃喝余额升至 ¥2,145.00！'
+        detail: '吃吃喝喝小荷包连续出现两笔 -¥63.00（美团自动扣款「红石咖啡」 + 15:14 老婆手动转账备注「破咖啡，很不值」）。如实际只消费一单，退回后吃喝余额升至 ¥1,944.65！'
       },
       {
         id: 'missing_screen',
@@ -3758,20 +3798,29 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       }
     ],
 
-    // 旅途核心里程碑（用于首页一键总览与地图飞跃）
+    // 旅途核心里程碑
     milestones: [
       { id: 'ms_anshun',  label: '安顺中转',   date: '12/07',    icon: '✅', status: 'done',    view: 'anshun',  sub: '885km · ¥86住' },
       { id: 'ms_dali',    label: '大理洱海',   date: '12/08–10', icon: '✅', status: 'done',    view: 'dali',    sub: '实住3晚 · 退第4晚' },
-      { id: 'ms_lugu',    label: '泸沽湖休养', date: '12/11–13', icon: '📍', status: 'active',  view: 'lugu',    sub: '今天在这里 · 经期D3' },
+      { id: 'ms_lugu',    label: '泸沽湖深度', date: '12/11–13', icon: '📍', status: 'active',  view: 'lugu',    sub: '明早追晨雾坐猪槽船' },
       { id: 'ms_wed',     label: '丽江婚纱照', date: '12/14–16', icon: '💍', status: 'upcoming',view: 'lijiang', sub: '14选纱·15拍·16选片' },
       { id: 'ms_yulong',  label: '玉龙雪山',   date: '12/17',    icon: '🏔️', status: 'upcoming',view: 'lijiang', sub: '已出票¥480 · 4680m' },
       { id: 'ms_meili',   label: '香格里拉·梅里', date: '12/18–20', icon: '🌄', status: 'upcoming',view: 'meili', sub: '虎跳峡 + 日照金山' },
       { id: 'ms_home',    label: '凯旋回长沙', date: '12/21–22', icon: '🏠', status: 'upcoming',view: 'all',     sub: '不走回头路平安到家' }
     ],
 
-    // 全部去重冲平后的逐笔核销明细（倒序：最新在最前）
+    // 全部去重冲平后的逐笔核销明细（共 48 笔，最新在最前）
     transactions: [
-      // 12-11 ~ 12-12
+      // 12-12 新增 7 笔
+      { date: '12-12 18:02', pocket: 'food',   tag: '🍽️ 正餐',     payer: '老婆',     title: '泸沽湖蒸汽石锅鱼（大落水店）',                  amount: 133.77, note: '环湖归来热乎草帽石锅鱼大餐' },
+      { date: '12-12 17:26', pocket: 'food',   tag: '🍽️ 小吃',     payer: '老婆',     title: '蜜雪冰城（泸沽湖大落水店）',                    amount: 8.20,   note: '大落水饮品' },
+      { date: '12-12 15:12', pocket: 'ticket', tag: '🏔️ 门票索道', payer: '老婆',     title: '摩梭博物馆门票（2人）',                         amount: 40.00,  note: '¥20 × 2人' },
+      { date: '12-12 14:57', pocket: 'ticket', tag: '🐎 骑马游玩', payer: '老婆',     title: '驾～（泸沽湖湖边双人骑马体验）',                amount: 100.00, note: '湖边骑马打卡超开心' },
+      { date: '12-12 14:57', pocket: 'ticket', tag: '📷 拍照费',   payer: '老婆',     title: '小洛水拍照场地收费',                            amount: 10.00,  note: '环湖拍照场地' },
+      { date: '12-12 12:40', pocket: 'food',   tag: '🍽️ 小吃',     payer: '老婆',     title: '环湖炭烤肉大串（2串）',                         amount: 15.00,  note: '午间小吃' },
+      { date: '12-12 11:59', pocket: 'food',   tag: '🛍️ 零食',     payer: '老婆',     title: '宁蒗县三宝二店商贸行',                          amount: 43.38,  note: '泸沽湖商超零食饮品补给' },
+
+      // 12-11
       { date: '12-11 22:56', pocket: 'ticket', tag: '🛍️ 杂项',     payer: '老婆',     title: '小红书订单（P817736950381...）',                amount: 29.00,  note: '旅途用品/攻略小单' },
       { date: '12-11 20:42', pocket: 'ticket', tag: '🏔️ 门票索道', payer: '老婆',     title: '玉龙雪山进山费 + 冰川大索道含大巴（已约12/17）', amount: 480.00, note: '2人全包（进山¥200 + 索道含车¥280）' },
       { date: '12-11 19:45', pocket: 'food',   tag: '🍱 外卖',     payer: '老婆',     title: '泸沽湖第一晚外卖（小炒牛肉盖饭等）',            amount: 19.00,  note: '抵达泸沽湖晚餐' },
@@ -3793,8 +3842,8 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       { date: '12-10 12:44', pocket: 'car',    tag: '🅿️ 停车费',   payer: '老婆',     title: '转出到余额（大理游玩停车）',                    amount: 10.00,  note: '大理停车' },
       { date: '12-10 11:41', pocket: 'car',    tag: '🅿️ 停车费',   payer: '老婆',     title: '大理龙龛生态园停车场（一码 App）',              amount: 10.00,  note: '龙龛生态园停车' },
       { date: '12-10 00:33', pocket: 'hotel',  tag: '🏨 酒店',     payer: '老婆',     title: '岚｜俯瞰泸沽·Moment 湖景度假（晚 ③）',          amount: 256.96, note: '预计 12/13 入住' },
-      { date: '12-10 00:31', pocket: 'hotel',  tag: '🏨 酒店',     payer: '老婆',     title: '岚｜俯瞰泸沽·Moment 湖景度假（晚 ②）',          amount: 258.96, note: '预计 12/12 入住' },
-      { date: '12-10 00:30', pocket: 'hotel',  tag: '🏨 酒店',     payer: '老婆',     title: '泸沽湖湖景住宿 ①（美团订单）',                 amount: 259.36, note: '12/11 昨晚已入住（3晚均价仅¥258！）' },
+      { date: '12-10 00:31', pocket: 'hotel',  tag: '🏨 酒店',     payer: '老婆',     title: '岚｜俯瞰泸沽·Moment 湖景度假（晚 ②）',          amount: 258.96, note: '12/12 今晚入住' },
+      { date: '12-10 00:30', pocket: 'hotel',  tag: '🏨 酒店',     payer: '老婆',     title: '泸沽湖湖景住宿 ①（美团订单）',                 amount: 259.36, note: '12/11 已入住（3晚均价仅¥258！）' },
 
       // 12-09
       { date: '12-09 21:27', pocket: 'food',   tag: '🍽️ 正餐',     payer: '老婆',     title: '遇见大理·白族石板烧·野生菌火锅',                amount: 233.70, note: '大理特色大餐' },
@@ -3804,7 +3853,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       { date: '12-09 13:12', pocket: 'car',    tag: '⚡ 充电',     payer: '零之若风', title: '新能源充电净付（预付¥50，14:00退回¥23.69）',    amount: 26.31,  note: '大理补电' },
       { date: '12-09 11:30', pocket: 'car',    tag: '🅿️ 停车费',   payer: '零之若风', title: '停车缴费（大理）',                              amount: 5.00,   note: '大理停车' },
 
-      // 12-08 及之前（前期已核销汇总/关键笔）
+      // 12-08 及之前
       { date: '12-08 20:18', pocket: 'car',    tag: '🛣️ 高速费',   payer: '老婆',     title: '安顺 → 大理高速过路费',                         amount: 537.32, note: '约 ¥0.72/km（滇黔桥隧比高）' },
       { date: '12-08 晚',    pocket: 'food',   tag: '🍽️ 正餐',     payer: '老婆',     title: '大理首晚餐饮小吃（4笔合集）',                   amount: 56.30,  note: '4.99 + 9.81 + 16.50 + 25.00' },
       { date: '12-08 13:12', pocket: 'car',    tag: '⚡ 充电',     payer: '老婆',     title: '曲靖东服务区充电 🔋',                           amount: 50.00,  note: '去程 D2 补电' },
@@ -3827,13 +3876,14 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   'use strict';
   W.COCKPIT = W.COCKPIT || {};
 
-  // 2026-12-12（今天）泸沽湖专属环湖路线与打卡方案（起点：云南侧大落水/竹地片区 · 岚｜俯瞰泸沽）
+  // 2026-12-13（明天）泸沽湖追晨雾 + 深度体验专属方案（12/12 环湖已完，明天零重复深度玩！）
   W.COCKPIT.LUGU_TODAY = {
-    dateLabel: '2026-12-12 周六 · 旅途 D6',
+    dateLabel: '2026-12-13 周日 · 旅途 D7（深度体验日）',
     sunsetTime: '18:22',
-    goldenHour: '17:45 – 18:25',
-    totalKm: 68,
-    direction: '顺时针环湖（强烈推荐 · 全程靠湖车道安全无遮挡）',
+    sunriseTime: '07:48',
+    goldenHour: '07:40 – 08:25（日出穿雾封神45分钟）',
+    totalKm: 35,
+    direction: '12/12 已完成环湖打卡 → 明天主打：清晨猪槽船穿雾 + 登岛/索道云端俯瞰 + 湖畔慢调 + 满电备战丽江！',
     startHotel: {
       name: '岚｜俯瞰泸沽·Moment 湖景度假（大落水/竹地段）',
       kw: '泸沽湖大落水村',
@@ -3841,124 +3891,169 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       lat: 27.7025,
       lng: 100.7525
     },
+    fogForecast: [
+      {
+        day: '明天 12/13（周日）早',
+        prob: '55% – 65%（更值得博！）',
+        level: 'high',
+        weather: '晴间多云 / 多云 · -1°C ~ 14°C（温差15°C！）',
+        verdict: '只要后半夜云层略散、气温跌破 0°C 且清晨 7–8 点风尚未起来，07:00–08:30 湖面极易蒸腾出绝美仙境晨雾！',
+        action: '⏰ 06:50 窗边看一眼湖面，有白雾立刻 07:10 出发坐早班猪槽船！'
+      },
+      {
+        day: '后天 12/14（周一）早',
+        prob: '25% – 35%（偏低且湿冷）',
+        level: 'low',
+        weather: '小雨 / 雨夹雪 · 1°C ~ 10°C（温差变小）',
+        verdict: '降水阴冷导致水气温差不足且湿寒，出仙气晨雾概率远不如明天；且 12/14 需开车 4h 赴丽江选婚纱。',
+        action: '🚗 建议睡饱 09:30–10:00 化冰后再出发去丽江（防丽宁公路阴坡暗冰）！'
+      }
+    ],
+    docks: [
+      {
+        name: '🥇 大落水码头（性价比之王 · 首选！）',
+        dist: '距酒店 5–10 分钟',
+        price: '拼船 ¥50–70/人（2人仅 ¥100–140）｜包船 ¥200–250',
+        route: '猪槽船穿晨雾 + 喂红嘴鸥 + 登湖心【里务比岛】',
+        pros: '离住处最近、清晨最早发船最易凑拼船，刚好严丝合缝卡进你们门票小荷包余额 ¥141！',
+        kw: '大落水码头',
+        city: '丽江'
+      },
+      {
+        name: '🥈 蒗放 / 普洛 / 官地花海码头（晨雾视角天花板）',
+        dist: '距酒店 15 分钟',
+        price: '拼船 ¥80/人｜小包船 ¥150–200/船',
+        route: '正对东岸日出与晨雾区 + 船夫唱摩梭民歌',
+        pros: '游客比大落水少很多！让民宿管家牵线 ¥150–180 包一艘私密船，不用寒风苦等拼客，随时停船拍 Pocket 3！',
+        kw: '普洛码头',
+        city: '丽江'
+      },
+      {
+        name: '🥉 洛洼 / 五支洛码头（草海湿地穿梭线）',
+        dist: '距酒店 35 分钟',
+        price: '短程王妃岛 ¥50/人｜草海深线 ¥100/人',
+        route: '穿梭金色草海芦苇水道 + 王妃岛',
+        pros: '距离较远，若明天早起赶 07:30 晨雾不如大落水/蒗放顺路。',
+        kw: '洛洼码头',
+        city: '凉山'
+      }
+    ],
     modes: [
       {
         id: 'full',
-        label: '🚗 经典 1 日完整环湖（5 大核心站）',
-        badge: '推荐 · 68km 全程纯电',
-        summary: '10:45 出发 → 18:50 返酒店，一圈顺时针不走回头路：上午里格心形湾顺光 → 中午热汤午餐 → 下午草海金芦苇 → 傍晚 17:45 压轴女神湾 18:22 封神日落！'
+        label: '🌫️ 追晨雾 + 上帝视角深度版（推荐）',
+        badge: '07:10 早班船 + 女神山/慢游',
+        summary: '06:50 窗边测雾 → 07:10 大落水/普洛坐猪槽船穿雾喂海鸥登里务比岛 → 回房补觉吃早饭 → 午间格姆女神山索道俯瞰全湖（或湖景咖啡发呆）→ 下午满电备战丽江！'
       },
       {
         id: 'easy',
-        label: '🌸 老婆轻松半日版（今天西岸 · 明天东岸）',
-        badge: '经期 D3 零疲劳',
-        summary: '既然泸沽湖连住 3 晚，如果今天老婆不太想坐车太久：今天午后只慢逛【里格半岛 + 尼塞情人树喂海鸥】早早回湖景房晒太阳；明天下午再顺路直奔【草海走婚桥 + 女神湾日落】！'
+        label: '☀️ 无雾/睡懒觉松弛养颜版',
+        badge: '备战 12/15 拍婚纱照',
+        summary: '若明早纯阴天无雾，直接睡到 09:00 吃热早饭 → 10:00 坐晴天猪槽船登里务比岛喂海鸥 → 下午湖畔落地窗咖啡晒太阳修图 + 满电 + 晚上早睡敷面膜消水肿！'
       }
     ],
-    // 5 大核心打卡点 + 午餐节点（按顺时针精准排序）
     stops: [
       {
-        id: 'lg_1',
+        id: 'lg13_1',
         no: 1,
         mode: ['full', 'easy'],
-        time: '11:00 – 11:50',
-        driveFromPrev: '距酒店约 20 分钟（13 km）',
-        name: '里格半岛观景台 & 里格湾',
-        short: '① 里格半岛',
-        tag: '⭐ 必去 No.1 · 心形湾',
-        kw: '里格观景台',
+        time: '07:10 – 09:00（无雾改 10:00）',
+        driveFromPrev: '距酒店 5–10 分钟（大落水码头）',
+        name: '猪槽船穿晨雾 + 喂红嘴鸥 + 登里务比岛',
+        short: '① 猪槽船登岛',
+        tag: '🥇 必体验 · 07:40–08:25 最绝',
+        kw: '大落水码头',
         city: '丽江',
-        lat: 27.7560,
-        lng: 100.7425,
-        highlight: '泸沽湖最经典的明信片机位！上午正顺光，湖水呈通透蓝宝石色，从高处观景台拍标志性「心形湾」；可顺路下到湖边码头拍猪槽船与红嘴鸥。',
-        carTip: '观景台路边有专用观景停车带，靠湖侧直接停；下到里格村路较窄，问界 M7 建议停村口停车场步行 3 分钟。',
-        shotTip: '🎬 Pocket 3：高处慢摇全景 4K 60fps + 湖边红嘴鸥贴水面慢动作。',
-        careTip: '观景台风口偏凉，下车拍 10 分钟就戴帽披外套，拍完立刻回车暖手。'
+        lat: 27.6938,
+        lng: 100.7582,
+        highlight: '昨天环湖是“在岸上看湖”，今天坐摩梭猪槽船是“人进画中游”！07:45 日出金光穿过湖面蒸汽 + 漫天红嘴鸥绕船抢食，登里务比岛逛里务比寺俯瞰格姆女神山全景。',
+        carTip: '大落水码头周边停车很方便；若改去普洛/蒗放包船，提前今晚让酒店管家约好船夫并加微信，06:50 确认有雾再出发！',
+        shotTip: '🎬 Pocket 3【Act V 封神素材】：4K 60fps 贴近水面拍船桨划开金色晨雾 + 老婆在船头抛面包喂红嘴鸥慢动作！',
+        careTip: '⚠️ 清晨湖面约 -1°C 且无遮挡！穿最厚羽绒服 + 帽子围巾 + 贴 2 片暖宝宝，带一包小面包/吐司喂海鸥。'
       },
       {
-        id: 'lg_2',
+        id: 'lg13_2',
         no: 2,
-        mode: ['full', 'easy'],
-        time: '12:00 – 12:35',
-        driveFromPrev: '距里格约 10 分钟（5 km）',
-        name: '尼塞村 · 情人树 & 红嘴鸥岸边',
-        short: '② 尼塞情人树',
-        tag: '🕊️ 人少清静 · 喂海鸥',
-        kw: '尼塞村情人树',
+        mode: ['full'],
+        time: '09:15 – 10:45',
+        driveFromPrev: '回酒店 5–10 分钟',
+        name: '回「岚·俯瞰泸沽」吃热早餐 + 暖暖补回笼觉',
+        short: '② 回房暖休',
+        tag: '🛏️ 经期 D4 拒绝硬撑',
+        kw: '泸沽湖大落水村',
         city: '丽江',
-        lat: 27.7685,
-        lng: 100.7615,
-        highlight: '相比大落水安静太多！湖畔双生「情人树」相依而立，12 月岸边成群西伯利亚红嘴鸥不怕人，零距离互动拍照极出片。',
-        carTip: '进村道路平缓，湖边空地好停，注意避开低矮树枝。',
-        shotTip: '🎬 Pocket 3：两人站在双生情人树下背影牵手，留给婚礼开场片当温柔过渡镜。',
-        careTip: '备一点小面包碎就能引来海鸥，尽量站在避风暖阳处。'
+        lat: 27.7025,
+        lng: 100.7525,
+        highlight: '早起追完晨雾吹了冷风，千万别直接连轴转！回温暖的湖景房喝杯热豆浆/姜茶、暖暖脚小憩 1 小时，精力瞬间回血！',
+        carTip: '纯电短途往返几乎不掉电。',
+        shotTip: '🎬 顺手在房间落地窗拍一段「推窗见湖晨光」一镜到底。',
+        careTip: '🌸 老婆经期第 4 天，早起后回房歇一歇能保证 12/15 拍婚纱照脸色红润有元气！'
       },
       {
-        id: 'lg_lunch',
+        id: 'lg13_3',
         no: 3,
         mode: ['full'],
-        time: '12:50 – 14:15',
-        driveFromPrev: '距尼塞约 18 分钟（11 km）',
-        name: '达祖村 / 四川情人滩（热乎午餐 + 浅滩漫步）',
-        short: '③ 午餐·情人滩',
-        tag: '🍲 暖胃午餐 + 碎钻湖面',
-        kw: '泸沽湖情人滩(四川)',
-        city: '凉山',
-        lat: 27.7375,
-        lng: 100.8185,
-        highlight: '顺路进入四川段，在达祖或情人滩附近吃顿热乎乎的【蒸汽石锅鱼 / 摩梭土鸡菌汤锅】！饭后漫步开阔的四川情人滩，下午阳光照在枯水期浅滩与枯树上波光粼粼。',
-        carTip: '四川段环湖路更宽敞好开，情人滩有大片正规停车场（通常免费或 ¥5-10）。',
-        shotTip: '🎬 Pocket 3：逆光拍湖面波光碎钻 + 两人沿着浅滩并肩走。',
-        careTip: '🌸 经期 D3 午餐首选热汤锅，切忌喝冰饮，吃完在车里闭目小憩 15 分钟再走！'
+        time: '11:30 – 13:30',
+        driveFromPrev: '距酒店约 25 分钟（16 km）',
+        name: '格姆女神山索道 + 滑道（上帝视角看全湖 · 可选）',
+        short: '③ 女神山索道',
+        tag: '🚡 3450m 云端全景',
+        kw: '格姆女神山索道',
+        city: '丽江',
+        lat: 27.7642,
+        lng: 100.7640,
+        highlight: '昨天没上去的“全湖上帝视角”！坐索道登顶俯瞰整个蓝宝石般的泸沽湖与湖心小岛，山顶还能偶遇可爱野生小猕猴（别拎塑料袋防抢食）。往返套票约 ¥110/人。',
+        carTip: '尼塞村索道站有正规大停车场；⚠️ 若明早转大风/阴冷或老婆怕冷风，直接跳过此站改去「④ 湖景咖啡发呆」更舒服！',
+        shotTip: '🎬 Pocket 3：索道上升过程广角俯拍整个泸沽湖海岸线 + 滑道趣味第一视角。',
+        careTip: '山顶海拔 ~3,450m，正好轻微热身（为 12/15 云杉坪 3,240m 铺垫），走慢点穿防风外套。'
       },
       {
-        id: 'lg_4',
+        id: 'lg13_4',
         no: 4,
-        mode: ['full'],
-        time: '14:40 – 15:55',
-        driveFromPrev: '距情人滩约 20 分钟（14 km）',
-        name: '草海 & 走婚桥（12 月金色芦苇限定）',
-        short: '④ 草海走婚桥',
-        tag: '🌾 冬季限定 · 金色芦苇',
-        kw: '走婚桥',
-        city: '凉山',
-        lat: 27.6745,
-        lng: 100.8240,
-        highlight: '12 月冬季王炸景观！15,000 亩草海化作一片温暖金黄色芦苇海洋，300 米木质走婚桥穿行其间，15:00 左右柔光拍人像氛围感直接拉满！',
-        carTip: '走婚桥停车场宽敞好停，停妥后步行 2 分钟即达木桥入口。',
-        shotTip: '🎬 Pocket 3：木桥上跟随老婆回眸慢动作（4K 60fps），风吹金芦苇电影感炸裂！',
-        careTip: '不需要硬走完整个桥来回 600 米，走到中段视野最开阔处拍完大片就折返省体力。'
+        mode: ['full', 'easy'],
+        time: '14:00 – 16:30',
+        driveFromPrev: '返回大落水 / 蒗放湖畔',
+        name: '热汤午餐 + 一线落地窗湖景咖啡慢时光 + 查漏补缺',
+        short: '④ 汤锅与咖啡',
+        tag: '☕ 慢生活治愈 · 录婚礼旁白',
+        kw: '泸沽湖蒗放村',
+        city: '丽江',
+        lat: 27.6780,
+        lng: 100.7660,
+        highlight: '今天吃了蒸汽石锅鱼，明天换顿热腾腾的【摩梭柴火鸡 / 野生菌土鸡汤锅】！午后挑一家蒗放/大落水暖气足的临湖落地窗咖啡馆晒太阳、修今天拍的骑马美照；如果明天下午放晴，也可开车二刷 1 个你最爱但今天阴天没拍爽的机位！',
+        carTip: '蒗放村湖畔咖啡馆附近好停车，注意避开窄巷。',
+        shotTip: '🎬 Pocket 3【Act V 婚礼片收尾旁白】：16:30 柔光逆光下坐湖边聊这趟自驾最难忘的瞬间，录原声配陈楚生《经过》！',
+        careTip: '喝热拿铁/热酥油茶，把昨天没喝爽的“破咖啡”体验彻底补回来！'
       },
       {
-        id: 'lg_5',
+        id: 'lg13_5',
         no: 5,
-        mode: ['full'],
-        time: '16:40 – 18:25',
-        driveFromPrev: '距走婚桥约 22 分钟（11 km）',
-        name: '女神湾（赵家湾）· 18:22 封神日落压轴！',
-        short: '⑤ 女神湾日落',
-        tag: '🌅 全湖第一日落 · 18:22',
-        kw: '女神湾',
-        city: '凉山',
-        lat: 27.6655,
-        lng: 100.7935,
-        highlight: '泸沽湖观赏日落的「封神机位」！今天日落约 18:22，17:45 起夕阳把整片湖面和对面格姆女神山染成熔金与晚霞！湖边有观景咖啡/祭神台可坐着等日落。',
-        carTip: '⚠️ 重要提醒：从主路下女神湾有约 3km 盘山窄弯路，问界 M7 21 寸扁平胎务必慢速避让碎石坑洼；18:25 看完立刻趁天未全黑驶出回主路！',
-        shotTip: '🎬 Pocket 3【Act V 收尾旁白】：17:50 金色逆光坐湖边聊这趟自驾最难忘的瞬间，配陈楚生《经过》尾声！',
-        careTip: '⚠️ 太阳一落山气温 5 分钟内骤降近 0°C！17:30 就提前穿好厚羽绒服+帽子，提前远程开启 M7 空调与座椅加热！'
+        mode: ['full', 'easy'],
+        time: '17:00 – 21:00',
+        driveFromPrev: '大落水充电站 → 回酒店',
+        name: '⚡ 问界 M7 充满电 + 摩梭篝火晚会（可选）+ 婚拍前养颜早睡',
+        short: '⑤ 满电备战丽江',
+        tag: '⚡ 满电 + 养颜早睡',
+        kw: '大落水村充电站',
+        city: '丽江',
+        lat: 27.6970,
+        lng: 100.7545,
+        highlight: '① 傍晚把 M7 充到 90%~100% 满电（后天 12/14 预报可能有小雨/雨夹雪，满电+保电开丽宁公路去丽江心里最踏实！）；② 晚上 19:30 可选去大落水跳场热闹暖和的摩梭篝火晚会（约 ¥30/人，20:30 结束）；③ 回房敷补水面膜早睡，迎接 12/14 选婚纱 & 12/15 拍大片！',
+        carTip: '大落水村周边快充站多，趁吃晚饭 45 分钟正好充满！',
+        shotTip: '🎬 篝火晚会火光跳动氛围镜头 10 秒，给旅途增添热闹烟火气。',
+        careTip: '✨ 后天选纱、大后天拍婚纱照！明晚睡前少喝水防脸肿、敷片补水面膜早点歇息。'
       }
     ],
-    // 顺路可选小彩蛋（顺时针路过，精力足就停 10 分钟，累了直接略过）
     bonuses: [
-      { name: '泸源涯', desc: '尼塞→情人滩路上顺路高崖经幡，5 分钟拍完就走', kw: '泸源涯', city: '凉山' },
-      { name: '亲爱的客栈（慢屋/阿六）', desc: '位于女神湾附近，若去女神湾前还有 30 分钟可顺道喝杯热饮', kw: '亲爱的客栈泸沽湖', city: '凉山' },
-      { name: '大落水码头（回程晚饭）', desc: '看完日落 30 分钟回到云南侧大落水，餐饮最全、可打包热汤或吃晚饭回酒店', kw: '大落水村', city: '丽江' }
+      { name: '里务比岛 / 里务比寺', desc: '大落水坐猪槽船必登的湖心小岛，登顶俯瞰全湖 360° 视野', kw: '里务比岛', city: '丽江' },
+      { name: '摩梭祖母屋家访', desc: '了解走婚与母系大家庭火塘文化，雨雪天室内避寒好去处', kw: '泸沽湖大落水村', city: '丽江' },
+      { name: '大落水篝火晚会', desc: '每晚约 19:30 开场（¥30/人左右），围火跳甲搓舞超热闹', kw: '大落水村', city: '丽江' }
     ],
     careChecklist: [
-      '🔋 昨晚已充满电，环湖一圈仅 ~68km，全程 100% 纯电 + 空调座椅加热一路暖烘烘，回酒店还有大把余电！',
-      '🌡️ 12 月白天有太阳 12~14°C 很舒服，但风口与 18:22 日落后断崖降温至 0°C，厚羽绒服+围巾帽子务必放后排随手拿。',
-      '🌸 老婆经期 D3：每站下车玩 15~30 分钟就回车暖和，车里备保温杯热红糖姜茶，绝不赶场打卡！',
-      '🚗 21 寸胎护航：主环湖公路全柏油很好开，仅下「女神湾」那 3km 坡弯窄路放慢车速避坑即可。'
+      '🌫️ 明早 06:50 零扑空口诀：先拉开窗帘看湖面有没有白烟 + 微信问管家/船夫，有雾 07:10 冲码头，无雾睡到 09:00！',
+      '🚣 坐船最划算建议：2 人首选【大落水码头拼船 ¥50–70/人】（离酒店 5 分钟，刚好花门票荷包余额 ¥141）；想拍无人晨雾大片可找管家约【普洛/蒗放 ¥150–180 小包船】！',
+      '❄️ 12/14（后天）预报转小雨/雨夹雪：明晚务必把车充满电，12/14 早上 09:30–10:00 化冰后再启程去丽江，后驱调低动能回收防阴坡暗冰！',
+      '💍 婚拍倒计时 2 天：明天玩得舒缓不赶场，晚上早睡敷补水面膜，把最美状态留给 12/15 云杉坪与蓝月谷！'
     ]
   };
 })(window);
@@ -4420,7 +4515,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 
   function createDefaultState() {
     return {
-      v: 10,
+      v: 11,
       tpl: 'A',
       settings: clone(DEFAULT_SETTINGS),
       days: buildTemplate('A'),
@@ -4437,7 +4532,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 
   function normalizeState(raw) {
     const def = createDefaultState();
-    if (!raw || !Array.isArray(raw.days) || (raw.v || 0) < 10) return def;
+    if (!raw || !Array.isArray(raw.days) || (raw.v || 0) < 11) return def;
     const s = Object.assign(def, raw);
     s.settings = Object.assign(clone(DEFAULT_SETTINGS), raw.settings || {});
     if (!Array.isArray(s.gearStatus) || s.gearStatus.length !== W.COCKPIT.GEAR_ITEMS.length) {
@@ -4606,7 +4701,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 
   const TABS = [
     { id: 'cockpit', icon: '🧭', short: '总览',     label: '今日总览' },
-    { id: 'lugu',    icon: '🌊', short: '今日泸沽', label: '今日泸沽湖', special: true },
+    { id: 'lugu',    icon: '🌊', short: '明日泸沽', label: '明日泸沽湖(12/13)', special: true },
     { id: 'finance', icon: '💰', short: '账本',     label: '钱包 · 账本' },
     { id: 'days',    icon: '📅', short: '路书',     label: '每日路书' },
     { id: 'film',    icon: '🎬', short: '婚礼片',   label: '婚礼大片' },
@@ -4650,7 +4745,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       const state = reactive(E.createDefaultState());
       const tab = ref('cockpit');
       const mapStyle = ref('cyber');
-      const activeDayIdx = ref(5);
+      const activeDayIdx = ref(6);
       const regionFilter = ref('all');
       const txPocketFilter = ref('all');
       const txTagFilter = ref('all');
