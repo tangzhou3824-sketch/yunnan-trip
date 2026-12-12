@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-  <title>云南自驾 · 夫妻旅途中台 (v1.1 · 12/13 泸沽湖追晨雾深度版)</title>
+  <title>云南自驾 · 夫妻旅途中台 (v1.2 · 高德官方全量精准校准版)</title>
   <style>
 /* required styles */
 
@@ -2279,6 +2279,30 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         </div>
       </div>
 
+      <!-- 3.5 高德官方 4 地未来 4 天实时天气预报条 -->
+      <div class="panel" style="margin-bottom:14px;border-color:rgba(56,189,248,0.3)" v-if="AMAP_CALIBRATED && AMAP_CALIBRATED.weather">
+        <div class="panel-hd" style="margin-bottom:8px">
+          <div>
+            <h2 class="panel-title">🌤️ 高德气象局 · 沿途 4 地官方 4 天天气预报</h2>
+            <p class="panel-sub">校准于 {{ AMAP_CALIBRATED.calibratedAt }} · 12/13 泸沽湖微风大温差（宜追晨雾）、12/15 丽江阵雨转晴、香格里拉雪后初晴！</p>
+          </div>
+          <span class="tag emerald">✅ 高德 API 实时校准</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">
+          <div v-for="cw in AMAP_CALIBRATED.weather" :key="cw.id" style="padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle)">
+            <div style="font-weight:800;font-size:13.5px;margin-bottom:6px;color:var(--cyan)">📍 {{ cw.name }}</div>
+            <div style="display:grid;gap:4px;font-size:11.5px">
+              <div v-for="c in cw.casts" :key="c.date" style="display:flex;justify-content:space-between;gap:6px;align-items:center">
+                <span class="mono" style="color:var(--ink-muted)">{{ c.date.slice(5) }}</span>
+                <span style="color:var(--ink-primary);font-weight:600">{{ c.dayweather === c.nightweather ? c.dayweather : (c.dayweather + '转' + c.nightweather) }}</span>
+                <span class="mono" style="color:var(--amber)">{{ c.nighttemp }}~{{ c.daytemp }}°C</span>
+                <span style="color:var(--ink-muted);font-size:10.5px">{{ c.daypower }}级</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- 4. 交互地图 + 右侧逐日路线流 -->
       <div class="cockpit-main">
         <div class="panel map-panel">
@@ -3085,8 +3109,8 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       <div class="panel" style="margin-bottom:14px">
         <div class="panel-hd">
           <div>
-            <h2 class="panel-title">📡 高德地图实时数据校准（可选 · 个人免费 Key）</h2>
-            <p class="panel-sub">不填 Key 时所有导航按钮均直接唤起手机高德 App 云端 0 误差实时定位；若想同步真实高速过路费，可在 <code>lbs.amap.com</code> 免费领个人 Web 服务 Key 填入。</p>
+            <h2 class="panel-title">📡 高德地图实时数据校准（✅ 已完成 38 点位 + 10 路段官方校准）</h2>
+            <p class="panel-sub">已使用你的高德 Web 服务 Key 完成全量精确坐标、真实高速过路费及 4 地天气固化（为防止公开网页泄露盗刷，私人 Key 仅保存在电脑本地 <code>.env.local</code>，此处可按需手动重填在当前浏览器二次刷新）。</p>
           </div>
         </div>
         <div class="form-grid" style="margin-bottom:12px">
@@ -3677,21 +3701,21 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   W.COCKPIT.TEMPLATES = {
     A: {
       id: 'A',
-      badge: '✅ 12/12 泸沽湖实况主方案 · 16天15晚',
-      name: '方案 A · 实况锁定版（先泸沽湖 → 12/15婚拍 → 12/17玉龙雪山 → 香格里拉梅里）',
-      fitLabel: '完全同步 12/10 经期实况与已付订单：安顺1晚 → 大理3晚 → 泸沽湖3晚 → 丽江婚拍&雪山4晚 → 香格里拉&梅里',
+      badge: '✅ 高德实测最优主方案 · 17天16晚（返程不超夜车红线且省¥120高速费！）',
+      name: '方案 A · 高德校准舒缓版（昆明东 → 凯里 → 长沙，每天 ≤8h 零夜车！）',
+      fitLabel: '高德实测发现：丽江直奔贵阳需 984km/11.8h 超红线；拆成昆明东(5.6h)→凯里(8.0h)→长沙(7.2h)更安全，过路费还直省 ¥120！',
       shootHint: '12/14 选纱 · 12/15 婚拍 · 12/16 选片 · 12/17 玉龙雪山（¥480已出票！）',
-      desc: '已精准对账 4 个小荷包（实花 ¥6,080.35 / 余额 ¥6,919.65）。泸沽湖提前玩完后半程不走回头路，梅里日照金山后经丽江→贵阳直接回长沙，全程仅 16 天 15 晚，预计总花费 ~¥18,481（结余 ~¥1,519）！',
-      seq: ['go1','go2','dali1','dali2','daliToLugu','lugu2','lugu3','luguToWed1','wed2','wed3','lijiangFree','toShangri','toMeili','meiliBack','backFast1','backFast2']
+      desc: '已通过高德官方 Web 服务 API 完成 38 个点位精确坐标与全部剩余路段真实高速过路费校准（泸沽湖→丽江仅 ¥9、香格里拉 ¥109、梅里往返 ¥124、返程三段合计 ¥1,077）！',
+      seq: ['go1','go2','dali1','dali2','daliToLugu','lugu2','lugu3','luguToWed1','wed2','wed3','lijiangFree','toShangri','toMeili','meiliBack','back1','back2','back3']
     },
     B: {
       id: 'B',
-      badge: '舒缓返程备选 · 17天16晚',
-      name: '方案 B · 舒缓返程版（梅里后拆丽江→昆明东→凯里→长沙，不连开800km）',
-      fitLabel: '前半程与方案 A 完全一致，仅把最后两天返程拆成 3 天轻松开',
+      badge: '极速 16天15晚返程（⚠️ 高德实测 D15 984km/11.8h 偏累）',
+      name: '方案 B · 极速 2 晚返程版（丽江 → 贵阳 → 长沙）',
+      fitLabel: '仅当急着 12/22 到家时备选（高德实测丽江→贵阳需 984km / 过路 ¥752，建议 12/20 提前住大理分担）',
       shootHint: '12/14 选纱 · 12/15 婚拍 · 12/16 选片 · 12/17 玉龙雪山（完全不变）',
-      desc: '仅多住 1 晚经济酒店（+¥150），每天净驾驶控制在 6~7.5 小时内，12/23 傍晚轻松回长沙，预算依然结余 ¥1,350+！',
-      seq: ['go1','go2','dali1','dali2','daliToLugu','lugu2','lugu3','luguToWed1','wed2','wed3','lijiangFree','toShangri','toMeili','meiliBack','back1','back2','back3']
+      desc: '比方案 A 少 1 晚酒店，但高德实测总过路费反而多 ¥120（¥1,197 vs ¥1,077）且单日净驾近 12 小时，因此强烈推荐默认方案 A！',
+      seq: ['go1','go2','dali1','dali2','daliToLugu','lugu2','lugu3','luguToWed1','wed2','wed3','lijiangFree','toShangri','toMeili','meiliBack','backFast1','backFast2']
     }
   };
 })(window);
@@ -3885,43 +3909,43 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     totalKm: 35,
     direction: '12/12 已完成环湖打卡 → 明天主打：清晨猪槽船穿雾 + 登岛/索道云端俯瞰 + 湖畔慢调 + 满电备战丽江！',
     startHotel: {
-      name: '岚｜俯瞰泸沽·Moment 湖景度假（大落水/竹地段）',
-      kw: '泸沽湖大落水村',
+      name: '岚丨俯瞰泸沽·Moment湖景度假酒店（高德实测距大落水码头仅1.1km！）',
+      kw: '岚俯瞰泸沽',
       city: '丽江',
-      lat: 27.7025,
-      lng: 100.7525
+      lat: 27.668025,
+      lng: 100.775725
     },
     fogForecast: [
       {
         day: '明天 12/13（周日）早',
-        prob: '55% – 65%（更值得博！）',
+        prob: '65% – 75%（高德实测微风 · 强烈推荐博！）',
         level: 'high',
-        weather: '晴间多云 / 多云 · -1°C ~ 14°C（温差15°C！）',
-        verdict: '只要后半夜云层略散、气温跌破 0°C 且清晨 7–8 点风尚未起来，07:00–08:30 湖面极易蒸腾出绝美仙境晨雾！',
-        action: '⏰ 06:50 窗边看一眼湖面，有白雾立刻 07:10 出发坐早班猪槽船！'
+        weather: '高德官方实况：白天多云 · -1°C ~ 14°C（15°C大温差）· 西南风 1–3 级微风，夜间才转小雨！',
+        verdict: '今晚跌至 -1°C 且风力仅 1–3 级微风，明天白天下雨前全程多云温差高达 15°C，是绝佳晨雾黄金窗口！',
+        action: '⏰ 06:50 窗边看一眼湖面，有白雾 07:10 出发（开车 3 分钟即到大落水码头！）'
       },
       {
         day: '后天 12/14（周一）早',
-        prob: '25% – 35%（偏低且湿冷）',
+        prob: '20% – 30%（小雨湿冷 · 不建议博）',
         level: 'low',
-        weather: '小雨 / 雨夹雪 · 1°C ~ 10°C（温差变小）',
-        verdict: '降水阴冷导致水气温差不足且湿寒，出仙气晨雾概率远不如明天；且 12/14 需开车 4h 赴丽江选婚纱。',
-        action: '🚗 建议睡饱 09:30–10:00 化冰后再出发去丽江（防丽宁公路阴坡暗冰）！'
+        weather: '高德官方实况：白天小雨转阴 · 2°C ~ 12°C · 西南风 1–3 级',
+        verdict: '明晚起转小雨持续到 12/14 白天，气温回升至 2°C 温差不足且湿寒；且 12/14 需开车 3.4h 赴丽江青慕白选婚纱。',
+        action: '🚗 建议睡饱 09:30–10:00 再启程赴丽江（高德实测 193.3km / 3.36h / 过路费仅 ¥9！）'
       }
     ],
     docks: [
       {
-        name: '🥇 大落水码头（性价比之王 · 首选！）',
-        dist: '距酒店 5–10 分钟',
+        name: '🥇 大落水码头（距酒店仅 1.1km · 性价比之王！）',
+        dist: '开车仅 3 分钟',
         price: '拼船 ¥50–70/人（2人仅 ¥100–140）｜包船 ¥200–250',
         route: '猪槽船穿晨雾 + 喂红嘴鸥 + 登湖心【里务比岛】',
-        pros: '离住处最近、清晨最早发船最易凑拼船，刚好严丝合缝卡进你们门票小荷包余额 ¥141！',
+        pros: '高德实测就在你们酒店往北 1.1 公里！清晨最早发船最易拼船，刚好严丝合缝卡进你们门票小荷包余额 ¥141！',
         kw: '大落水码头',
         city: '丽江'
       },
       {
-        name: '🥈 蒗放 / 普洛 / 官地花海码头（晨雾视角天花板）',
-        dist: '距酒店 15 分钟',
+        name: '🥈 蒗放 / 普洛码头（晨雾视角天花板）',
+        dist: '开车约 12 分钟',
         price: '拼船 ¥80/人｜小包船 ¥150–200/船',
         route: '正对东岸日出与晨雾区 + 船夫唱摩梭民歌',
         pros: '游客比大落水少很多！让民宿管家牵线 ¥150–180 包一艘私密船，不用寒风苦等拼客，随时停船拍 Pocket 3！',
@@ -3929,11 +3953,11 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         city: '丽江'
       },
       {
-        name: '🥉 洛洼 / 五支洛码头（草海湿地穿梭线）',
-        dist: '距酒店 35 分钟',
+        name: '🥉 洛洼北码头（草海湿地穿梭线）',
+        dist: '开车约 25 分钟',
         price: '短程王妃岛 ¥50/人｜草海深线 ¥100/人',
         route: '穿梭金色草海芦苇水道 + 王妃岛',
-        pros: '距离较远，若明天早起赶 07:30 晨雾不如大落水/蒗放顺路。',
+        pros: '距离略远，明天早起追 07:45 金色晨雾不如大落水/普洛方便。',
         kw: '洛洼码头',
         city: '凉山'
       }
@@ -3958,14 +3982,14 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         no: 1,
         mode: ['full', 'easy'],
         time: '07:10 – 09:00（无雾改 10:00）',
-        driveFromPrev: '距酒店 5–10 分钟（大落水码头）',
+        driveFromPrev: '距酒店仅 1.1 km（开车 3 分钟到大落水码头！）',
         name: '猪槽船穿晨雾 + 喂红嘴鸥 + 登里务比岛',
         short: '① 猪槽船登岛',
         tag: '🥇 必体验 · 07:40–08:25 最绝',
         kw: '大落水码头',
         city: '丽江',
-        lat: 27.6938,
-        lng: 100.7582,
+        lat: 27.678417,
+        lng: 100.774458,
         highlight: '昨天环湖是“在岸上看湖”，今天坐摩梭猪槽船是“人进画中游”！07:45 日出金光穿过湖面蒸汽 + 漫天红嘴鸥绕船抢食，登里务比岛逛里务比寺俯瞰格姆女神山全景。',
         carTip: '大落水码头周边停车很方便；若改去普洛/蒗放包船，提前今晚让酒店管家约好船夫并加微信，06:50 确认有雾再出发！',
         shotTip: '🎬 Pocket 3【Act V 封神素材】：4K 60fps 贴近水面拍船桨划开金色晨雾 + 老婆在船头抛面包喂红嘴鸥慢动作！',
@@ -3976,14 +4000,14 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         no: 2,
         mode: ['full'],
         time: '09:15 – 10:45',
-        driveFromPrev: '回酒店 5–10 分钟',
+        driveFromPrev: '回酒店仅 3 分钟',
         name: '回「岚·俯瞰泸沽」吃热早餐 + 暖暖补回笼觉',
         short: '② 回房暖休',
         tag: '🛏️ 经期 D4 拒绝硬撑',
-        kw: '泸沽湖大落水村',
+        kw: '岚俯瞰泸沽',
         city: '丽江',
-        lat: 27.7025,
-        lng: 100.7525,
+        lat: 27.668025,
+        lng: 100.775725,
         highlight: '早起追完晨雾吹了冷风，千万别直接连轴转！回温暖的湖景房喝杯热豆浆/姜茶、暖暖脚小憩 1 小时，精力瞬间回血！',
         carTip: '纯电短途往返几乎不掉电。',
         shotTip: '🎬 顺手在房间落地窗拍一段「推窗见湖晨光」一镜到底。',
@@ -4000,8 +4024,8 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         tag: '🚡 3450m 云端全景',
         kw: '格姆女神山索道',
         city: '丽江',
-        lat: 27.7642,
-        lng: 100.7640,
+        lat: 27.737447,
+        lng: 100.759798,
         highlight: '昨天没上去的“全湖上帝视角”！坐索道登顶俯瞰整个蓝宝石般的泸沽湖与湖心小岛，山顶还能偶遇可爱野生小猕猴（别拎塑料袋防抢食）。往返套票约 ¥110/人。',
         carTip: '尼塞村索道站有正规大停车场；⚠️ 若明早转大风/阴冷或老婆怕冷风，直接跳过此站改去「④ 湖景咖啡发呆」更舒服！',
         shotTip: '🎬 Pocket 3：索道上升过程广角俯拍整个泸沽湖海岸线 + 滑道趣味第一视角。',
@@ -4018,8 +4042,8 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         tag: '☕ 慢生活治愈 · 录婚礼旁白',
         kw: '泸沽湖蒗放村',
         city: '丽江',
-        lat: 27.6780,
-        lng: 100.7660,
+        lat: 27.671203,
+        lng: 100.826551,
         highlight: '今天吃了蒸汽石锅鱼，明天换顿热腾腾的【摩梭柴火鸡 / 野生菌土鸡汤锅】！午后挑一家蒗放/大落水暖气足的临湖落地窗咖啡馆晒太阳、修今天拍的骑马美照；如果明天下午放晴，也可开车二刷 1 个你最爱但今天阴天没拍爽的机位！',
         carTip: '蒗放村湖畔咖啡馆附近好停车，注意避开窄巷。',
         shotTip: '🎬 Pocket 3【Act V 婚礼片收尾旁白】：16:30 柔光逆光下坐湖边聊这趟自驾最难忘的瞬间，录原声配陈楚生《经过》！',
@@ -4036,8 +4060,8 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         tag: '⚡ 满电 + 养颜早睡',
         kw: '大落水村充电站',
         city: '丽江',
-        lat: 27.6970,
-        lng: 100.7545,
+        lat: 27.679123,
+        lng: 100.771484,
         highlight: '① 傍晚把 M7 充到 90%~100% 满电（后天 12/14 预报可能有小雨/雨夹雪，满电+保电开丽宁公路去丽江心里最踏实！）；② 晚上 19:30 可选去大落水跳场热闹暖和的摩梭篝火晚会（约 ¥30/人，20:30 结束）；③ 回房敷补水面膜早睡，迎接 12/14 选婚纱 & 12/15 拍大片！',
         carTip: '大落水村周边快充站多，趁吃晚饭 45 分钟正好充满！',
         shotTip: '🎬 篝火晚会火光跳动氛围镜头 10 秒，给旅途增添热闹烟火气。',
@@ -4056,6 +4080,796 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       '💍 婚拍倒计时 2 天：明天玩得舒缓不赶场，晚上早睡敷补水面膜，把最美状态留给 12/15 云杉坪与蓝月谷！'
     ]
   };
+})(window);
+</script>
+<script>(function (W) {
+  'use strict';
+  W.COCKPIT = W.COCKPIT || {};
+  W.COCKPIT.AMAP_CALIBRATED = {
+    "calibratedAt":  "2026-12-12 22:33",
+    "weather":  [
+                    {
+                        "id":  "lugu",
+                        "name":  "宁蒗·泸沽湖",
+                        "reporttime":  "2026-12-12 22:03:28",
+                        "casts":  [
+                                      {
+                                          "date":  "2026-12-12",
+                                          "dayweather":  "多云",
+                                          "nightweather":  "多云",
+                                          "daytemp":  "12",
+                                          "nighttemp":  "-1",
+                                          "daywind":  "西南",
+                                          "daypower":  "1-3"
+                                      },
+                                      {
+                                          "date":  "2026-12-13",
+                                          "dayweather":  "多云",
+                                          "nightweather":  "小雨",
+                                          "daytemp":  "14",
+                                          "nighttemp":  "-1",
+                                          "daywind":  "西南",
+                                          "daypower":  "1-3"
+                                      },
+                                      {
+                                          "date":  "2026-12-14",
+                                          "dayweather":  "小雨",
+                                          "nightweather":  "阴",
+                                          "daytemp":  "12",
+                                          "nighttemp":  "2",
+                                          "daywind":  "西南",
+                                          "daypower":  "1-3"
+                                      },
+                                      {
+                                          "date":  "2026-12-15",
+                                          "dayweather":  "阵雨",
+                                          "nightweather":  "晴",
+                                          "daytemp":  "13",
+                                          "nighttemp":  "-1",
+                                          "daywind":  "西南",
+                                          "daypower":  "1-3"
+                                      }
+                                  ]
+                    },
+                    {
+                        "id":  "lijiang",
+                        "name":  "丽江古城区",
+                        "reporttime":  "2026-12-12 22:03:28",
+                        "casts":  [
+                                      {
+                                          "date":  "2026-12-12",
+                                          "dayweather":  "多云",
+                                          "nightweather":  "多云",
+                                          "daytemp":  "13",
+                                          "nighttemp":  "1",
+                                          "daywind":  "西",
+                                          "daypower":  "1-3"
+                                      },
+                                      {
+                                          "date":  "2026-12-13",
+                                          "dayweather":  "多云",
+                                          "nightweather":  "阴",
+                                          "daytemp":  "14",
+                                          "nighttemp":  "1",
+                                          "daywind":  "西",
+                                          "daypower":  "1-3"
+                                      },
+                                      {
+                                          "date":  "2026-12-14",
+                                          "dayweather":  "小雨",
+                                          "nightweather":  "多云",
+                                          "daytemp":  "13",
+                                          "nighttemp":  "2",
+                                          "daywind":  "西南",
+                                          "daypower":  "1-3"
+                                      },
+                                      {
+                                          "date":  "2026-12-15",
+                                          "dayweather":  "阵雨",
+                                          "nightweather":  "晴",
+                                          "daytemp":  "14",
+                                          "nighttemp":  "-1",
+                                          "daywind":  "西",
+                                          "daypower":  "1-3"
+                                      }
+                                  ]
+                    },
+                    {
+                        "id":  "shangrila",
+                        "name":  "香格里拉",
+                        "reporttime":  "2026-12-12 22:03:27",
+                        "casts":  [
+                                      {
+                                          "date":  "2026-12-12",
+                                          "dayweather":  "雨夹雪",
+                                          "nightweather":  "多云",
+                                          "daytemp":  "5",
+                                          "nighttemp":  "-4",
+                                          "daywind":  "西南",
+                                          "daypower":  "1-3"
+                                      },
+                                      {
+                                          "date":  "2026-12-13",
+                                          "dayweather":  "多云",
+                                          "nightweather":  "阴",
+                                          "daytemp":  "5",
+                                          "nighttemp":  "-4",
+                                          "daywind":  "西南",
+                                          "daypower":  "4"
+                                      },
+                                      {
+                                          "date":  "2026-12-14",
+                                          "dayweather":  "雨夹雪",
+                                          "nightweather":  "中雪",
+                                          "daytemp":  "5",
+                                          "nighttemp":  "-8",
+                                          "daywind":  "西南",
+                                          "daypower":  "1-3"
+                                      },
+                                      {
+                                          "date":  "2026-12-15",
+                                          "dayweather":  "小雪",
+                                          "nightweather":  "多云",
+                                          "daytemp":  "3",
+                                          "nighttemp":  "-9",
+                                          "daywind":  "西南",
+                                          "daypower":  "1-3"
+                                      }
+                                  ]
+                    },
+                    {
+                        "id":  "meili",
+                        "name":  "德钦·梅里",
+                        "reporttime":  "2026-12-12 22:03:27",
+                        "casts":  [
+                                      {
+                                          "date":  "2026-12-12",
+                                          "dayweather":  "雨夹雪",
+                                          "nightweather":  "多云",
+                                          "daytemp":  "5",
+                                          "nighttemp":  "-3",
+                                          "daywind":  "南",
+                                          "daypower":  "1-3"
+                                      },
+                                      {
+                                          "date":  "2026-12-13",
+                                          "dayweather":  "多云",
+                                          "nightweather":  "雨夹雪",
+                                          "daytemp":  "5",
+                                          "nighttemp":  "-3",
+                                          "daywind":  "南",
+                                          "daypower":  "1-3"
+                                      },
+                                      {
+                                          "date":  "2026-12-14",
+                                          "dayweather":  "雨夹雪",
+                                          "nightweather":  "小雪",
+                                          "daytemp":  "4",
+                                          "nighttemp":  "-6",
+                                          "daywind":  "西南",
+                                          "daypower":  "1-3"
+                                      },
+                                      {
+                                          "date":  "2026-12-15",
+                                          "dayweather":  "雨夹雪",
+                                          "nightweather":  "多云",
+                                          "daytemp":  "3",
+                                          "nighttemp":  "-7",
+                                          "daywind":  "南",
+                                          "daypower":  "1-3"
+                                      }
+                                  ]
+                    }
+                ],
+    "amapPoi":  {
+                    "梅溪左岸@长沙":  {
+                                    "lng":  112.87461,
+                                    "lat":  28.184008,
+                                    "name":  "欣利·梅溪左岸",
+                                    "addr":  "梅溪湖片区B-36-1",
+                                    "t":  1797085993465
+                                },
+                    "环球六万里国际酒店安顺西高铁站店@安顺":  {
+                                                "lng":  105.865141,
+                                                "lat":  26.218236,
+                                                "name":  "安顺21度国际假日酒店(高铁西站万象旅游城店)",
+                                                "addr":  "西航街道机场路8号",
+                                                "t":  1797085993903
+                                            },
+                    "大理观山月庭院美宿大理古城店@大理":  {
+                                              "lng":  100.164271,
+                                              "lat":  25.684004,
+                                              "name":  "大理观山月·庭院美宿(大理古城南门店)",
+                                              "addr":  "绿玉路21号",
+                                              "t":  1797085994238
+                                          },
+                    "大理古城@大理":  {
+                                    "lng":  100.164,
+                                    "lat":  25.694836,
+                                    "name":  "大理古城",
+                                    "addr":  "护国路172号",
+                                    "t":  1797085994592
+                                },
+                    "龙龛码头@大理":  {
+                                    "lng":  100.207278,
+                                    "lat":  25.69683,
+                                    "name":  "龙龛码头",
+                                    "addr":  "环海西路270号",
+                                    "t":  1797085994911
+                                },
+                    "磻溪村S弯@大理":  {
+                                     "lng":  100.150486,
+                                     "lat":  25.766857,
+                                     "name":  "磻溪S弯景点",
+                                     "addr":  "磻溪完全小学北侧90米",
+                                     "t":  1797085995291
+                                 },
+                    "泸沽湖大落水村@丽江":  {
+                                       "lng":  100.774458,
+                                       "lat":  27.678417,
+                                       "name":  "大洛水码头",
+                                       "addr":  "泸沽湖洛水村",
+                                       "t":  1797085995638
+                                   },
+                    "岚俯瞰泸沽@丽江":  {
+                                     "lng":  100.775725,
+                                     "lat":  27.668025,
+                                     "name":  "岚丨俯瞰泸沽·Moment湖景度假酒店",
+                                     "addr":  "泸沽湖匠心湖畔酒店东南侧180米",
+                                     "t":  1797085995957
+                                 },
+                    "大落水码头@丽江":  {
+                                     "lng":  100.774458,
+                                     "lat":  27.678417,
+                                     "name":  "大洛水码头",
+                                     "addr":  "泸沽湖洛水村",
+                                     "t":  1797085996367
+                                 },
+                    "普洛码头@丽江":  {
+                                    "lng":  100.831349,
+                                    "lat":  27.674219,
+                                    "name":  "普洛码头",
+                                    "addr":  "环湖公路泸沽湖风景区",
+                                    "t":  1797085996659
+                                },
+                    "洛洼码头@凉山":  {
+                                    "lng":  100.830354,
+                                    "lat":  27.698145,
+                                    "name":  "洛洼北码头",
+                                    "addr":  "泸沽湖旅游景区布树村",
+                                    "t":  1797085996964
+                                },
+                    "里务比岛@丽江":  {
+                                    "lng":  100.78687,
+                                    "lat":  27.683971,
+                                    "name":  "里务比岛",
+                                    "addr":  "泸沽湖景区内",
+                                    "t":  1797085997265
+                                },
+                    "格姆女神山索道@丽江":  {
+                                       "lng":  100.759798,
+                                       "lat":  27.737447,
+                                       "name":  "格姆女神山索道",
+                                       "addr":  "小落水村格姆女神山",
+                                       "t":  1797085997569
+                                   },
+                    "泸沽湖蒗放村@丽江":  {
+                                      "lng":  100.826551,
+                                      "lat":  27.671203,
+                                      "name":  "泸沽湖安和酒店(蒗放游船码头店)",
+                                      "addr":  "泸沽湖环湖公路旁(普洛村)",
+                                      "t":  1797085997884
+                                  },
+                    "大落水村充电站@丽江":  {
+                                       "lng":  100.771484,
+                                       "lat":  27.679123,
+                                       "name":  "科大智能今日之晨汽车充电站(今日之晨泸沽湖泊锐云澜充电站)",
+                                       "addr":  "湖滨路25号",
+                                       "t":  1797085998291
+                                   },
+                    "里格观景台@丽江":  {
+                                     "lng":  100.750206,
+                                     "lat":  27.730356,
+                                     "name":  "里格半岛观景台",
+                                     "addr":  "泸沽湖国家级风景名胜区内(西侧)",
+                                     "t":  1797085998653
+                                 },
+                    "女神湾@凉山":  {
+                                   "lng":  100.806861,
+                                   "lat":  27.701319,
+                                   "name":  "泸沽湖女神湾",
+                                   "addr":  "泸沽湖国家级风景名胜区木垮村",
+                                   "t":  1797085998961
+                               },
+                    "走婚桥@凉山":  {
+                                   "lng":  100.876947,
+                                   "lat":  27.70976,
+                                   "name":  "泸沽湖国家级风景名胜区走婚桥",
+                                   "addr":  "泸沽湖国家级风景名胜区内(东侧)",
+                                   "t":  1797085999258
+                               },
+                    "青慕白影像艺术中心@丽江":  {
+                                         "lng":  100.187768,
+                                         "lat":  26.894586,
+                                         "name":  "青慕白影像艺术中心(丽江店)",
+                                         "addr":  "006乡道与西山游路交叉口西200米",
+                                         "t":  1797085999578
+                                     },
+                    "丽江莳念听雪留声云顶观雪@丽江":  {
+                                            "lng":  100.230413,
+                                            "lat":  26.884818,
+                                            "name":  "丽江莳念·听雪留声|云顶观雪黑胶花园美宿(古城大水车店)",
+                                            "addr":  "西安街道办事处义正社区古路坞上段112号",
+                                            "t":  1797085999929
+                                        },
+                    "束河古镇@丽江":  {
+                                    "lng":  100.205679,
+                                    "lat":  26.9196,
+                                    "name":  "束河古镇",
+                                    "addr":  "束河镇",
+                                    "t":  1797086000292
+                                },
+                    "丽江古城@丽江":  {
+                                    "lng":  100.235517,
+                                    "lat":  26.870507,
+                                    "name":  "丽江古城",
+                                    "addr":  "民主路与福慧路交叉口东南",
+                                    "t":  1797086000681
+                                },
+                    "丽江文峰寺@丽江":  {
+                                     "lng":  100.182206,
+                                     "lat":  26.808946,
+                                     "name":  "文笔山风景区-文峰寺",
+                                     "addr":  "文华村文峰山(近嘉禾建材城)",
+                                     "t":  1797086000988
+                                 },
+                    "云杉坪@丽江":  {
+                                   "lng":  100.235197,
+                                   "lat":  27.129758,
+                                   "name":  "云杉坪",
+                                   "addr":  "15公里处玉龙雪山国家级风景名胜区内(西北角)",
+                                   "t":  1797086001323
+                               },
+                    "蓝月谷@丽江":  {
+                                   "lng":  100.245886,
+                                   "lat":  27.124436,
+                                   "name":  "玉龙雪山国家级风景名胜区蓝月谷",
+                                   "addr":  "雪山景区内",
+                                   "t":  1797086001631
+                               },
+                    "玉龙雪山游客中心@丽江":  {
+                                        "lng":  100.233565,
+                                        "lat":  26.937385,
+                                        "name":  "玉龙雪山新游客服务中心",
+                                        "addr":  "束白路1号",
+                                        "t":  1797086001944
+                                    },
+                    "玉龙雪山冰川公园@丽江":  {
+                                        "lng":  100.258558,
+                                        "lat":  27.098052,
+                                        "name":  "玉龙雪山国家级风景名胜区",
+                                        "addr":  "旅游环线",
+                                        "t":  1797086002263
+                                    },
+                    "白沙古镇@丽江":  {
+                                    "lng":  100.216933,
+                                    "lat":  26.953303,
+                                    "name":  "白沙古镇",
+                                    "addr":  "白沙镇",
+                                    "t":  1797086002619
+                                },
+                    "香格里拉虎跳峡景区@迪庆":  {
+                                         "lng":  100.115306,
+                                         "lat":  27.189303,
+                                         "name":  "香格里拉虎跳峡景区",
+                                         "addr":  "虎跳峡镇东环线旁",
+                                         "t":  1797086002977
+                                     },
+                    "香格里拉大经幡@迪庆":  {
+                                       "lng":  99.702742,
+                                       "lat":  27.792731,
+                                       "name":  "香格里拉大经幡",
+                                       "addr":  "康珠大道4号",
+                                       "t":  1797086003309
+                                   },
+                    "独克宗古城@迪庆":  {
+                                     "lng":  99.708514,
+                                     "lat":  27.810532,
+                                     "name":  "香格里拉市独克宗古城",
+                                     "addr":  "康珠大道",
+                                     "t":  1797086003654
+                                 },
+                    "纳帕海@迪庆":  {
+                                   "lng":  99.662423,
+                                   "lat":  27.846221,
+                                   "name":  "纳帕海大草原旅游景区",
+                                   "addr":  "建塘镇吓学村古底谷东北150米",
+                                   "t":  1797086003975
+                               },
+                    "东竹林寺@迪庆":  {
+                                    "lng":  99.233096,
+                                    "lat":  28.261634,
+                                    "name":  "东竹林寺",
+                                    "addr":  "奔子栏乡书松村南永干顶东坡上",
+                                    "t":  1797086004270
+                                },
+                    "白马雪山垭口@迪庆":  {
+                                      "lng":  99.006044,
+                                      "lat":  28.379936,
+                                      "name":  "白马雪山垭口",
+                                      "addr":  "德钦县",
+                                      "t":  1797086004561
+                                  },
+                    "飞来寺观景台@迪庆":  {
+                                      "lng":  98.881797,
+                                      "lat":  28.444183,
+                                      "name":  "飞来寺",
+                                      "addr":  "云岭乡西当村梅里雪山景区",
+                                      "t":  1797086004929
+                                  },
+                    "昆明经开区@昆明":  {
+                                     "lng":  102.833275,
+                                     "lat":  24.903025,
+                                     "name":  "昆明经开区",
+                                     "addr":  "石龙路与小新册段交叉口西南220米",
+                                     "t":  1797086005316
+                                 },
+                    "贵阳龙洞堡@贵阳":  {
+                                     "lng":  106.805223,
+                                     "lat":  26.537812,
+                                     "name":  "贵阳龙洞堡国际机场",
+                                     "addr":  "机场路1号",
+                                     "t":  1797086005690
+                                 },
+                    "凯里高速收费站@黔东南":  {
+                                        "lng":  107.932501,
+                                        "lat":  26.545853,
+                                        "name":  "凯里收费站(G60沪昆高速出口)",
+                                        "addr":  "凯里市",
+                                        "t":  1797086006133
+                                    }
+                },
+    "byId":  {
+                 "liwubi":  {
+                                "lng":  100.78687,
+                                "lat":  27.683971,
+                                "name":  "里务比岛",
+                                "addr":  "泸沽湖景区内",
+                                "t":  1797085997265
+                            },
+                 "dongzhulin":  {
+                                    "lng":  99.233096,
+                                    "lat":  28.261634,
+                                    "name":  "东竹林寺",
+                                    "addr":  "奔子栏乡书松村南永干顶东坡上",
+                                    "t":  1797086004270
+                                },
+                 "home":  {
+                              "lng":  112.87461,
+                              "lat":  28.184008,
+                              "name":  "欣利·梅溪左岸",
+                              "addr":  "梅溪湖片区B-36-1",
+                              "t":  1797085993465
+                          },
+                 "lijiang_old":  {
+                                     "lng":  100.235517,
+                                     "lat":  26.870507,
+                                     "name":  "丽江古城",
+                                     "addr":  "民主路与福慧路交叉口东南",
+                                     "t":  1797086000681
+                                 },
+                 "daluoshui_chg":  {
+                                       "lng":  100.771484,
+                                       "lat":  27.679123,
+                                       "name":  "科大智能今日之晨汽车充电站(今日之晨泸沽湖泊锐云澜充电站)",
+                                       "addr":  "湖滨路25号",
+                                       "t":  1797085998291
+                                   },
+                 "feilaisi":  {
+                                  "lng":  98.881797,
+                                  "lat":  28.444183,
+                                  "name":  "飞来寺",
+                                  "addr":  "云岭乡西当村梅里雪山景区",
+                                  "t":  1797086004929
+                              },
+                 "luowa_dock":  {
+                                    "lng":  100.830354,
+                                    "lat":  27.698145,
+                                    "name":  "洛洼北码头",
+                                    "addr":  "泸沽湖旅游景区布树村",
+                                    "t":  1797085996964
+                                },
+                 "hutiaoxia":  {
+                                   "lng":  100.115306,
+                                   "lat":  27.189303,
+                                   "name":  "香格里拉虎跳峡景区",
+                                   "addr":  "虎跳峡镇东环线旁",
+                                   "t":  1797086002977
+                               },
+                 "jingfan":  {
+                                 "lng":  99.702742,
+                                 "lat":  27.792731,
+                                 "name":  "香格里拉大经幡",
+                                 "addr":  "康珠大道4号",
+                                 "t":  1797086003309
+                             },
+                 "lanyuegu":  {
+                                  "lng":  100.245886,
+                                  "lat":  27.124436,
+                                  "name":  "玉龙雪山国家级风景名胜区蓝月谷",
+                                  "addr":  "雪山景区内",
+                                  "t":  1797086001631
+                              },
+                 "dali_hotel":  {
+                                    "lng":  100.164271,
+                                    "lat":  25.684004,
+                                    "name":  "大理观山月·庭院美宿(大理古城南门店)",
+                                    "addr":  "绿玉路21号",
+                                    "t":  1797085994238
+                                },
+                 "daluoshui_dock":  {
+                                        "lng":  100.774458,
+                                        "lat":  27.678417,
+                                        "name":  "大洛水码头",
+                                        "addr":  "泸沽湖洛水村",
+                                        "t":  1797085996367
+                                    },
+                 "guiyang":  {
+                                 "lng":  106.805223,
+                                 "lat":  26.537812,
+                                 "name":  "贵阳龙洞堡国际机场",
+                                 "addr":  "机场路1号",
+                                 "t":  1797086005690
+                             },
+                 "lugu_hotel":  {
+                                    "lng":  100.774458,
+                                    "lat":  27.678417,
+                                    "name":  "大洛水码头",
+                                    "addr":  "泸沽湖洛水村",
+                                    "t":  1797085995638
+                                },
+                 "napahai":  {
+                                 "lng":  99.662423,
+                                 "lat":  27.846221,
+                                 "name":  "纳帕海大草原旅游景区",
+                                 "addr":  "建塘镇吓学村古底谷东北150米",
+                                 "t":  1797086003975
+                             },
+                 "yulong":  {
+                                "lng":  100.258558,
+                                "lat":  27.098052,
+                                "name":  "玉龙雪山国家级风景名胜区",
+                                "addr":  "旅游环线",
+                                "t":  1797086002263
+                            },
+                 "zouhunqiao":  {
+                                    "lng":  100.876947,
+                                    "lat":  27.70976,
+                                    "name":  "泸沽湖国家级风景名胜区走婚桥",
+                                    "addr":  "泸沽湖国家级风景名胜区内(东侧)",
+                                    "t":  1797085999258
+                                },
+                 "studio":  {
+                                "lng":  100.187768,
+                                "lat":  26.894586,
+                                "name":  "青慕白影像艺术中心(丽江店)",
+                                "addr":  "006乡道与西山游路交叉口西200米",
+                                "t":  1797085999578
+                            },
+                 "shuhe":  {
+                               "lng":  100.205679,
+                               "lat":  26.9196,
+                               "name":  "束河古镇",
+                               "addr":  "束河镇",
+                               "t":  1797086000292
+                           },
+                 "lijiang_stay":  {
+                                      "lng":  100.230413,
+                                      "lat":  26.884818,
+                                      "name":  "丽江莳念·听雪留声|云顶观雪黑胶花园美宿(古城大水车店)",
+                                      "addr":  "西安街道办事处义正社区古路坞上段112号",
+                                      "t":  1797085999929
+                                  },
+                 "baima":  {
+                               "lng":  99.006044,
+                               "lat":  28.379936,
+                               "name":  "白马雪山垭口",
+                               "addr":  "德钦县",
+                               "t":  1797086004561
+                           },
+                 "kunming_e":  {
+                                   "lng":  102.833275,
+                                   "lat":  24.903025,
+                                   "name":  "昆明经开区",
+                                   "addr":  "石龙路与小新册段交叉口西南220米",
+                                   "t":  1797086005316
+                               },
+                 "panxi":  {
+                               "lng":  100.150486,
+                               "lat":  25.766857,
+                               "name":  "磻溪S弯景点",
+                               "addr":  "磻溪完全小学北侧90米",
+                               "t":  1797085995291
+                           },
+                 "yulong_center":  {
+                                       "lng":  100.233565,
+                                       "lat":  26.937385,
+                                       "name":  "玉龙雪山新游客服务中心",
+                                       "addr":  "束白路1号",
+                                       "t":  1797086001944
+                                   },
+                 "kaili":  {
+                               "lng":  107.932501,
+                               "lat":  26.545853,
+                               "name":  "凯里收费站(G60沪昆高速出口)",
+                               "addr":  "凯里市",
+                               "t":  1797086006133
+                           },
+                 "baisha":  {
+                                "lng":  100.216933,
+                                "lat":  26.953303,
+                                "name":  "白沙古镇",
+                                "addr":  "白沙镇",
+                                "t":  1797086002619
+                            },
+                 "yunshanping":  {
+                                     "lng":  100.235197,
+                                     "lat":  27.129758,
+                                     "name":  "云杉坪",
+                                     "addr":  "15公里处玉龙雪山国家级风景名胜区内(西北角)",
+                                     "t":  1797086001323
+                                 },
+                 "gemu":  {
+                              "lng":  100.759798,
+                              "lat":  27.737447,
+                              "name":  "格姆女神山索道",
+                              "addr":  "小落水村格姆女神山",
+                              "t":  1797085997569
+                          },
+                 "dali_old":  {
+                                  "lng":  100.164,
+                                  "lat":  25.694836,
+                                  "name":  "大理古城",
+                                  "addr":  "护国路172号",
+                                  "t":  1797085994592
+                              },
+                 "langfang":  {
+                                  "lng":  100.826551,
+                                  "lat":  27.671203,
+                                  "name":  "泸沽湖安和酒店(蒗放游船码头店)",
+                                  "addr":  "泸沽湖环湖公路旁(普洛村)",
+                                  "t":  1797085997884
+                              },
+                 "lige":  {
+                              "lng":  100.750206,
+                              "lat":  27.730356,
+                              "name":  "里格半岛观景台",
+                              "addr":  "泸沽湖国家级风景名胜区内(西侧)",
+                              "t":  1797085998653
+                          },
+                 "lugu_moment":  {
+                                     "lng":  100.775725,
+                                     "lat":  27.668025,
+                                     "name":  "岚丨俯瞰泸沽·Moment湖景度假酒店",
+                                     "addr":  "泸沽湖匠心湖畔酒店东南侧180米",
+                                     "t":  1797085995957
+                                 },
+                 "anshun_west":  {
+                                     "lng":  105.865141,
+                                     "lat":  26.218236,
+                                     "name":  "安顺21度国际假日酒店(高铁西站万象旅游城店)",
+                                     "addr":  "西航街道机场路8号",
+                                     "t":  1797085993903
+                                 },
+                 "shangrila":  {
+                                   "lng":  99.708514,
+                                   "lat":  27.810532,
+                                   "name":  "香格里拉市独克宗古城",
+                                   "addr":  "康珠大道",
+                                   "t":  1797086003654
+                               },
+                 "puluo_dock":  {
+                                    "lng":  100.831349,
+                                    "lat":  27.674219,
+                                    "name":  "普洛码头",
+                                    "addr":  "环湖公路泸沽湖风景区",
+                                    "t":  1797085996659
+                                },
+                 "longkan":  {
+                                 "lng":  100.207278,
+                                 "lat":  25.69683,
+                                 "name":  "龙龛码头",
+                                 "addr":  "环海西路270号",
+                                 "t":  1797085994911
+                             },
+                 "nvshenwan":  {
+                                   "lng":  100.806861,
+                                   "lat":  27.701319,
+                                   "name":  "泸沽湖女神湾",
+                                   "addr":  "泸沽湖国家级风景名胜区木垮村",
+                                   "t":  1797085998961
+                               },
+                 "wenfengsi":  {
+                                   "lng":  100.182206,
+                                   "lat":  26.808946,
+                                   "name":  "文笔山风景区-文峰寺",
+                                   "addr":  "文华村文峰山(近嘉禾建材城)",
+                                   "t":  1797086000988
+                               }
+             },
+    "routes":  {
+                   "luguToWed1":  {
+                                      "km":  193.3,
+                                      "drive":  3.36,
+                                      "tolls":  9,
+                                      "tollKm":  13.2,
+                                      "t":  1797086006513
+                                  },
+                   "lijiangFree":  {
+                                       "km":  6.1,
+                                       "drive":  0.25,
+                                       "tolls":  0,
+                                       "tollKm":  0,
+                                       "t":  1797086006809
+                                   },
+                   "toShangri":  {
+                                     "km":  193.4,
+                                     "drive":  2.71,
+                                     "tolls":  109,
+                                     "tollKm":  127.3,
+                                     "t":  1797086007200
+                                 },
+                   "toMeili":  {
+                                   "km":  174.6,
+                                   "drive":  3.32,
+                                   "tolls":  0,
+                                   "tollKm":  0,
+                                   "t":  1797086007599
+                               },
+                   "meiliBack":  {
+                                     "km":  339.9,
+                                     "drive":  4.94,
+                                     "tolls":  124,
+                                     "tollKm":  146.6,
+                                     "t":  1797086008039
+                                 },
+                   "backFast1":  {
+                                     "km":  984.1,
+                                     "drive":  11.76,
+                                     "tolls":  752,
+                                     "tollKm":  970.3,
+                                     "t":  1797086008523
+                                 },
+                   "backFast2":  {
+                                     "km":  781.7,
+                                     "drive":  8.61,
+                                     "tolls":  445,
+                                     "tollKm":  761.4,
+                                     "t":  1797086008992
+                                 },
+                   "back1":  {
+                                 "km":  495.5,
+                                 "drive":  5.63,
+                                 "tolls":  299,
+                                 "tollKm":  468.1,
+                                 "t":  1797086009429
+                             },
+                   "back2":  {
+                                 "km":  676.9,
+                                 "drive":  7.97,
+                                 "tolls":  465,
+                                 "tollKm":  663.6,
+                                 "t":  1797086009895
+                             },
+                   "back3":  {
+                                 "km":  644.7,
+                                 "drive":  7.17,
+                                 "tolls":  313,
+                                 "tollKm":  627,
+                                 "t":  1797086010341
+                             }
+               }
+};
 })(window);
 </script>
 <script>(function (W) {
@@ -4510,12 +5324,14 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 
   function buildTemplate(key) {
     const tpl = W.COCKPIT.TEMPLATES[key] || W.COCKPIT.TEMPLATES.A;
-    return tpl.seq.map((b) => Object.assign(clone(W.COCKPIT.BLOCKS[b]), { uid: uid(), block: b, amap: null }));
+    const calRoutes = (W.COCKPIT.AMAP_CALIBRATED && W.COCKPIT.AMAP_CALIBRATED.routes) || {};
+    return tpl.seq.map((b) => Object.assign(clone(W.COCKPIT.BLOCKS[b]), { uid: uid(), block: b, amap: calRoutes[b] ? clone(calRoutes[b]) : null }));
   }
 
   function createDefaultState() {
+    const calPois = (W.COCKPIT.AMAP_CALIBRATED && W.COCKPIT.AMAP_CALIBRATED.amapPoi) ? clone(W.COCKPIT.AMAP_CALIBRATED.amapPoi) : {};
     return {
-      v: 11,
+      v: 12,
       tpl: 'A',
       settings: clone(DEFAULT_SETTINGS),
       days: buildTemplate('A'),
@@ -4525,14 +5341,14 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       shotDone: {},
       alertDone: {},
       luguDone: {},
-      amapPoi: {},
-      log: [{ t: Date.now(), m: '升级 v1.0 夫妻直观中台（12/12 泸沽湖实况）：4个小荷包实花 ¥6,080.35 / 余额 ¥6,919.65，全程预估 ¥18,481（结余 ¥1,519）' }]
+      amapPoi: calPois,
+      log: [{ t: Date.now(), m: '升级 v1.2（高德全量精确校准版）：已注入 38 个高德精确坐标 + 10 段实测过路费/耗时 + 4 地官方天气预报，导航零误差直达高德！' }]
     };
   }
 
   function normalizeState(raw) {
     const def = createDefaultState();
-    if (!raw || !Array.isArray(raw.days) || (raw.v || 0) < 11) return def;
+    if (!raw || !Array.isArray(raw.days) || (raw.v || 0) < 12) return def;
     const s = Object.assign(def, raw);
     s.settings = Object.assign(clone(DEFAULT_SETTINGS), raw.settings || {});
     if (!Array.isArray(s.gearStatus) || s.gearStatus.length !== W.COCKPIT.GEAR_ITEMS.length) {
@@ -4680,7 +5496,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   const { createApp, ref, reactive, computed, watch, nextTick, onMounted, onUnmounted } = W.Vue;
   const L = W.L;
   const echarts = W.echarts;
-  const { POIS, TEMPLATES, LIVE_LEDGER, LUGU_TODAY, SPIRITUAL_GEMS, FILM_ACTS, CCS_TRACKS, MAINTENANCE_TASKS: MAINT, PRETRIP_TASKS: PRETRIP, GEAR_ITEMS: GEAR, GEO_SW_CHINA, API, AMAP, MEDIA, ENGINE: E } = W.COCKPIT;
+  const { POIS, TEMPLATES, LIVE_LEDGER, LUGU_TODAY, AMAP_CALIBRATED, SPIRITUAL_GEMS, FILM_ACTS, CCS_TRACKS, MAINTENANCE_TASKS: MAINT, PRETRIP_TASKS: PRETRIP, GEAR_ITEMS: GEAR, GEO_SW_CHINA, API, AMAP, MEDIA, ENGINE: E } = W.COCKPIT;
 
   const DAY_COLORS = [
     '#00d4ff', '#38bdf8', '#10b981', '#34d399', '#818cf8', '#f472b6',
@@ -4757,7 +5573,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       const lastSavedAt = ref('');
       const toastMsg = ref('');
       const calRunning = ref(false);
-      const calLogs = ref(['不填 Key 时所有导航按钮均由高德 App 云端实时定位；填入免费个人 Key 可校准真实高速过路费。']);
+      const calLogs = ref(['✅ 已用高德官方 Web 服务 API 完成全量离线固化校准（38 个点位精确坐标 + 10 段实测过路费/耗时 + 4 地官方天气）。如需旅途中二次重算，可在上方本地填入 Key（仅保存在当前设备浏览器，绝不上传）。']);
       const editModal = reactive({ open: false, idx: -1, form: {} });
 
       // -------- 🎬 婚礼大片预演剧场 & 陈楚生 BGM 播放控制台状态 --------
@@ -5619,7 +6435,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         state, tab, mapStyle, activeDayIdx, regionFilter, txPocketFilter, txTagFilter, txQuery, luguMode, compactDays, expandedUids, backendMode, lastSavedAt, toastMsg, calRunning, calLogs, editModal,
         cinemaPlaying, cinemaSec, cinemaSpeed, offlineAudioOn, activeTrackId, activeTrack, neteaseEmbedSrc, neteaseKey, localAudioUrl, localAudioName, localAudioEl,
         currentAct, currentCue,
-        TABS, REGION_FILTERS, POIS, TEMPLATES, LIVE_LEDGER, LUGU_TODAY, SPIRITUAL_GEMS, FILM_ACTS, CCS_TRACKS, MAINT, PRETRIP, PERIOD_OPTIONS, QUICK_VIEWS, NEARBY_TOOLS, DAY_COLORS, TEACHER_LABEL, GEAR_LABELS,
+        TABS, REGION_FILTERS, POIS, TEMPLATES, LIVE_LEDGER, LUGU_TODAY, AMAP_CALIBRATED, SPIRITUAL_GEMS, FILM_ACTS, CCS_TRACKS, MAINT, PRETRIP, PERIOD_OPTIONS, QUICK_VIEWS, NEARBY_TOOLS, DAY_COLORS, TEACHER_LABEL, GEAR_LABELS,
         plan, filteredRows, todayRow, tripProgress, ledgerSummary, txTags, filteredTx, filteredTxSum, luguStops, luguDoneCount, countdownText, maintDoneCount, pretripDoneCount, shotStats, gearGroups, gearCounts, budgetCategories,
         fmtYuan: E.fmtYuan, fmtExact: E.fmtExact, md: E.md, mdWeek: E.mdWeek, hm: E.hm, round1: E.round1, ticketCost: E.ticketCost, pocketMeta,
         navUrl: (n, kw, c) => AMAP.navUrl(state, n, kw, c),
