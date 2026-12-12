@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-  <title>AITO M7 Ultra · 云南自驾 × 丽江婚拍 旗舰动态路书 (v0.6 泸沽湖实况版)</title>
+  <title>云南自驾 · 夫妻旅途中台 (v1.0 · 12/12 泸沽湖实况版)</title>
   <style>
 /* required styles */
 
@@ -1598,6 +1598,316 @@ select.inline-sel { padding: 4px 8px; font-size: 12px; }
   .toast { bottom: 72px; }
 }
 
+
+/* =========================================================================
+   v1.0 夫妻直观旅途中台专属组件（今日实况英雄卡 / 里程碑 / 4大荷包 / 逐笔账单）
+   ========================================================================= */
+.hero-live-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  padding: 16px 18px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-panel);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.hero-card.today {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.14) 0%, rgba(13, 23, 42, 0.94) 55%, rgba(16, 185, 129, 0.08) 100%);
+  border-color: rgba(0, 212, 255, 0.42);
+}
+.hero-card.care {
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.14) 0%, rgba(13, 23, 42, 0.94) 60%, rgba(245, 158, 11, 0.08) 100%);
+  border-color: rgba(251, 113, 133, 0.38);
+}
+.hero-card.wallet {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(13, 23, 42, 0.94) 62%, rgba(0, 212, 255, 0.08) 100%);
+  border-color: rgba(16, 185, 129, 0.42);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.hero-card.wallet:hover { transform: translateY(-2px); border-color: var(--emerald); }
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(0, 212, 255, 0.18);
+  border: 1px solid rgba(0, 212, 255, 0.45);
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 800;
+}
+.live-pill i {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+  animation: livePulse 1.8s infinite;
+}
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.75); }
+}
+
+.hero-main-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.2px;
+}
+.hero-big-num {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+.hero-desc {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+.hero-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.hero-progress-bar {
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(148, 197, 255, 0.14);
+  overflow: hidden;
+}
+.hero-progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+.hero-countdown-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.cd-box {
+  padding: 8px 9px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+}
+.cd-box .cd-n { font-size: 16px; font-weight: 800; line-height: 1.2; }
+.cd-box .cd-l { font-size: 10.5px; color: var(--ink-muted); margin-top: 2px; }
+
+/* ---------------- 旅途核心里程碑横条 ---------------- */
+.milestone-rail {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(128px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+}
+.ms-node {
+  position: relative;
+  padding: 10px 11px;
+  border-radius: 13px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  min-width: 0;
+}
+.ms-node:hover { border-color: var(--border-glow); transform: translateY(-1px); }
+.ms-node.done {
+  border-color: rgba(16, 185, 129, 0.32);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.09), var(--bg-panel));
+}
+.ms-node.active {
+  border-color: var(--cyan);
+  background: linear-gradient(180deg, rgba(0, 212, 255, 0.18), var(--bg-panel));
+  box-shadow: 0 0 18px -6px rgba(0, 212, 255, 0.5);
+}
+.ms-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: 11px; color: var(--ink-muted); }
+.ms-title { font-size: 13px; font-weight: 800; margin: 4px 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ms-sub { font-size: 10.5px; color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------------- 支付宝 4 大荷包直观进度卡 ---------------- */
+.pocket-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.pocket-card {
+  position: relative;
+  padding: 14px 15px;
+  border-radius: var(--r-md);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-panel);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pocket-card:hover { transform: translateY(-2px); border-color: var(--border-glow); }
+.pocket-card.selected { border-color: var(--cyan); box-shadow: var(--shadow-cyan); }
+.pocket-hd { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.pocket-name { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+.pocket-bal-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.pocket-bal { font-size: 24px; font-weight: 800; line-height: 1.1; }
+.pocket-bal-lbl { font-size: 11px; color: var(--ink-muted); }
+.pocket-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.pocket-chip {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(148, 197, 255, 0.08);
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.pocket-foot { font-size: 11px; color: var(--ink-muted); line-height: 1.4; }
+
+/* ---------------- 核对提醒横幅 ---------------- */
+.alert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.alert-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  background: rgba(245, 158, 11, 0.09);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.alert-card.info {
+  border-color: rgba(56, 189, 248, 0.38);
+  background: rgba(56, 189, 248, 0.08);
+}
+.alert-card.checked {
+  opacity: 0.55;
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.07);
+}
+
+/* ---------------- 逐笔账单可视化列表 ---------------- */
+.tx-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.tx-search {
+  min-width: 190px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-primary);
+  font-size: 12.5px;
+  outline: none;
+}
+.tx-search:focus { border-color: var(--cyan); }
+.tx-list { display: grid; gap: 7px; }
+.tx-item {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.028);
+  border: 1px solid var(--border-subtle);
+}
+.tx-item.flag-warn { border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.07); }
+.tx-item.flag-info { border-color: rgba(56, 189, 248, 0.42); background: rgba(56, 189, 248, 0.06); }
+.tx-date { font-size: 11px; color: var(--ink-muted); }
+.tx-title { font-size: 13px; font-weight: 700; color: var(--ink-primary); }
+.tx-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 3px; font-size: 11px; color: var(--ink-secondary); }
+.tx-amt { font-size: 15px; font-weight: 800; color: var(--ink-primary); text-align: right; white-space: nowrap; }
+
+/* ---------------- 今日/已完成状态高亮 ---------------- */
+.stream-item.is-today {
+  border-color: var(--cyan);
+  background: linear-gradient(90deg, rgba(0, 212, 255, 0.16), rgba(0, 212, 255, 0.04));
+  box-shadow: 0 0 14px -5px rgba(0, 212, 255, 0.45);
+}
+.stream-item.is-done { opacity: 0.72; }
+.day-card.is-today {
+  border-color: var(--cyan);
+  box-shadow: 0 0 24px -8px rgba(0, 212, 255, 0.45);
+}
+.day-card.is-done { opacity: 0.82; }
+
+/* ---------------- 日间清透高对比主题完整适配 ---------------- */
+[data-theme="light"] .hero-card.today {
+  background: linear-gradient(135deg, #e0f2fe 0%, #ffffff 60%, #ecfdf5 100%);
+  border-color: rgba(2, 132, 199, 0.35);
+}
+[data-theme="light"] .hero-card.care {
+  background: linear-gradient(135deg, #ffe4e6 0%, #ffffff 62%, #fef3c7 100%);
+  border-color: rgba(225, 29, 72, 0.3);
+}
+[data-theme="light"] .hero-card.wallet {
+  background: linear-gradient(135deg, #d1fae5 0%, #ffffff 62%, #e0f2fe 100%);
+  border-color: rgba(5, 150, 105, 0.35);
+}
+[data-theme="light"] .cd-box,
+[data-theme="light"] .tx-item { background: #f8fafc; }
+[data-theme="light"] .tx-search { background: #ffffff; }
+[data-theme="light"] .pocket-chip { background: #edf2f7; color: #334e68; }
+[data-theme="light"] .ms-node.active { background: linear-gradient(180deg, #e0f2fe, #ffffff); }
+[data-theme="light"] .ms-node.done { background: linear-gradient(180deg, #ecfdf5, #ffffff); }
+
+@media (max-width: 1180px) {
+  .hero-live-grid { grid-template-columns: 1fr 1fr; }
+  .hero-live-grid > :first-child { grid-column: 1 / -1; }
+  .pocket-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .hero-live-grid { grid-template-columns: 1fr; gap: 10px; }
+  .hero-card { padding: 13px 14px; }
+  .hero-main-title { font-size: 16.5px; }
+  .hero-big-num { font-size: 26px; }
+  .pocket-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pocket-card { padding: 11px 10px; }
+  .pocket-bal { font-size: 19px; }
+  .alert-grid { grid-template-columns: 1fr; }
+  .tx-item { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+  .tx-date { grid-column: 1 / -1; }
+  .tx-search { width: 100%; }
+}
+
 </style>
   <script>/**
 * vue v3.5.13
@@ -1668,15 +1978,15 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   <header class="hud-header">
     <div class="hud-inner">
       <div class="brand">
-        <div class="brand-emblem">🛰️</div>
+        <div class="brand-emblem">🏔️</div>
         <div>
-          <h1>YUNNAN COMMAND COCKPIT · 云南自驾 × 丽江婚拍</h1>
+          <h1>云南自驾 · 夫妻旅途中台</h1>
           <div class="brand-sub">
-            <span class="mono">问界 M7 Ultra 后驱 21"</span>
+            <span class="mono" style="color:var(--cyan);font-weight:700">{{ countdownText }}</span>
             <span>·</span>
-            <span>小荷包实花 ¥6,080.35 / 余 ¥6,919.65</span>
+            <span>4荷包余额 <b class="mono" style="color:var(--emerald)">{{ fmtExact(ledgerSummary.balance) }}</b></span>
             <span>·</span>
-            <span style="color:var(--amber);font-weight:700">{{ countdownText }}</span>
+            <span>数据截至 {{ LIVE_LEDGER.asOf }}</span>
           </div>
         </div>
       </div>
@@ -1702,55 +2012,144 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   </header>
 
   <main class="shell">
-    <!-- ==================== TAB 1: 数据驾驶舱 ==================== -->
+    <!-- ==================== TAB 1: 🧭 今日总览 ==================== -->
     <section v-if="tab === 'cockpit'">
-      <div class="kpi-strip">
-        <div class="kpi-tile">
-          <div class="kpi-k"><span>行程周期</span><span class="mono">{{ state.tpl }}案</span></div>
-          <div class="kpi-v mono">{{ state.days.length }}D / {{ plan.nights }}N</div>
-          <div class="kpi-s">{{ md(plan.start) }} → {{ md(plan.end) }}</div>
-        </div>
-        <div class="kpi-tile">
-          <div class="kpi-k"><span>最新核算总花费</span><span class="mono">红线¥20K</span></div>
-          <div class="kpi-v mono" :style="{ color: plan.tot.left < 0 ? 'var(--rose)' : 'var(--cyan)' }">{{ fmtYuan(plan.tot.total) }}</div>
-          <div class="bar-track">
-            <div class="bar-fill" :style="{ width: Math.min(100, plan.tot.total / state.settings.budgetCap * 100) + '%', background: plan.tot.left < 0 ? '#f43f5e' : 'var(--emerald)' }"></div>
+      <!-- 1. 三列沉浸式「今日实况英雄卡」 -->
+      <div class="hero-live-grid">
+        <!-- 左：今日坐标与行程 -->
+        <div class="hero-card today">
+          <div class="hero-eyebrow">
+            <span class="live-pill"><i></i> 今日实况 · D{{ tripProgress.dayNo }}/{{ tripProgress.totalDays }}</span>
+            <span class="mono" style="color:var(--cyan);font-weight:700">{{ mdWeek(todayRow.date) }} · 睡 {{ todayRow.d.sleepAlt }}m</span>
           </div>
-          <div class="kpi-s mono" style="color:var(--emerald);font-weight:700">结余 {{ fmtYuan(plan.tot.left) }}（超宽裕！）</div>
-        </div>
-        <div class="kpi-tile">
-          <div class="kpi-k"><span>✅ 已锁酒店实付</span><span class="mono">{{ plan.tot.bookedNights }}/{{ plan.nights }} 晚</span></div>
-          <div class="kpi-v mono" style="color:var(--emerald)">{{ fmtExact(plan.tot.hotelBooked) }}</div>
-          <div class="kpi-s">安顺¥85.92 + 大理3晚¥481.69 + 泸沽湖3晚¥775.28 + 丽江¥557.84</div>
-        </div>
-        <div class="kpi-tile">
-          <div class="kpi-k"><span>💍 婚拍外景日</span><span>青慕白</span></div>
-          <div class="kpi-v mono" style="color:var(--rose)">{{ plan.shootRows.length ? plan.shootRows.map(r => md(r.date)).join('、') : '未排' }}</div>
-          <div class="kpi-s">12/14 选纱 · 12/15 拍 · 12/16 选片 · 12/17 玉龙雪山</div>
-        </div>
-        <div class="kpi-tile" style="cursor:pointer" @click="setTab('film')">
-          <div class="kpi-k"><span>🎬 婚礼大片预演</span><span>陈楚生BGM</span></div>
-          <div class="kpi-v mono" style="color:var(--violet)">{{ shotStats.done }}/{{ shotStats.total }} 镜</div>
-          <div class="kpi-s">点击直接播放 5 幕预演 & 原曲 →</div>
-        </div>
-        <div class="kpi-tile" style="cursor:pointer" @click="setTab('prep')">
-          <div class="kpi-k"><span>🚦 系统风控体检</span><span>{{ plan.maxPeak }}m</span></div>
-          <div class="kpi-v mono" :style="{ color: plan.errCount ? 'var(--rose)' : (plan.warnCount ? 'var(--amber)' : 'var(--emerald)') }">
-            {{ plan.errCount ? plan.errCount + ' 冲突' : (plan.warnCount ? plan.warnCount + ' 提示' : 'ALL PASS') }}
+          <div>
+            <h2 class="hero-main-title">📍 {{ LIVE_LEDGER.location }} · 慢环湖暖阳休养</h2>
+            <p class="hero-desc" style="margin:6px 0 0">{{ todayRow.d.notes }}</p>
           </div>
-          <div class="kpi-s">保养 {{ maintDoneCount }}/{{ MAINT.length }} · 待订 {{ plan.tot.pendingNights }} 晚</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <a v-for="(s, si) in (todayRow.d.stops || [])" :key="si" class="amap-link" :href="navUrl(s.name, s.kw, s.city)" target="_blank" rel="noopener">
+              🧭 {{ s.name }}
+            </a>
+            <a v-if="todayRow.d.stay" class="amap-link live" :href="navUrl(todayRow.d.stay.name, todayRow.d.stay.kw, todayRow.d.stay.city)" target="_blank" rel="noopener">
+              🏨 今晚住：岚·俯瞰泸沽
+            </a>
+          </div>
+          <div class="hero-progress-wrap">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-secondary)">
+              <span>旅途进度：已完成 <b>{{ tripProgress.doneCount }}</b> 天 · 还剩 <b>{{ tripProgress.remainDays }}</b> 天</span>
+              <span class="mono" style="color:var(--cyan);font-weight:700">{{ tripProgress.pct }}%</span>
+            </div>
+            <div class="hero-progress-bar">
+              <div class="hero-progress-fill" :style="{ width: tripProgress.pct + '%', background: 'linear-gradient(90deg, #10b981, #00d4ff)' }"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 中：老婆专属经期与关键节点护航 -->
+        <div class="hero-card care">
+          <div class="hero-eyebrow">
+            <span style="color:var(--rose)">🌸 老婆专属护航 · 12/10 经期实况</span>
+            <span class="tag rose">经期 D3 / 5</span>
+          </div>
+          <div class="hero-countdown-row">
+            <div class="cd-box">
+              <div class="cd-n mono" style="color:var(--rose)">2 天</div>
+              <div class="cd-l">12/14 赴丽江选纱</div>
+            </div>
+            <div class="cd-box">
+              <div class="cd-n mono" style="color:var(--amber)">{{ tripProgress.daysToShoot }} 天</div>
+              <div class="cd-l">12/15 拍婚纱照</div>
+            </div>
+            <div class="cd-box">
+              <div class="cd-n mono" style="color:var(--cyan)">{{ tripProgress.daysToYulong }} 天</div>
+              <div class="cd-l">12/17 玉龙已出票</div>
+            </div>
+          </div>
+          <div class="hero-desc">
+            ✅ 提前退大理第4晚转泸沽湖避经期超明智！今明两天纯电慢游少吹湖风、多喝红糖姜茶；<b>12/15 拍摄刚出经期务必贴满暖宝宝+加绒光腿神器</b>，顺带完成 3,240m 海拔热身。
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn sm" @click="gotoDay(todayRow.d.uid)">查看今日路书 →</button>
+            <button class="btn sm rose" @click="setTab('film')">🎬 婚礼大片 & 陈楚生</button>
+          </div>
+        </div>
+
+        <!-- 右：钱包实时余额总览 -->
+        <div class="hero-card wallet" @click="setTab('finance')">
+          <div class="hero-eyebrow">
+            <span style="color:var(--emerald)">👜 支付宝 4 个小荷包总余额</span>
+            <span class="tag emerald">点看账本 →</span>
+          </div>
+          <div>
+            <div class="hero-big-num mono" style="color:var(--emerald)">{{ fmtExact(ledgerSummary.balance) }}</div>
+            <div style="font-size:12px;color:var(--ink-secondary);margin-top:4px">
+              已实花 <b class="mono" style="color:var(--ink-primary)">{{ fmtExact(ledgerSummary.spent) }}</b> / 荷包预算 ¥13,000
+            </div>
+          </div>
+          <div class="hero-progress-wrap">
+            <div class="hero-progress-bar">
+              <div class="hero-progress-fill" :style="{ width: ledgerSummary.pctUsed + '%', background: 'linear-gradient(90deg, #10b981, #00d4ff)' }"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-muted)">
+              <span>荷包已用 {{ ledgerSummary.pctUsed }}%</span>
+              <span style="color:var(--emerald);font-weight:700">全程含婚拍预估 ¥18,481 · 稳省 ¥1,519</span>
+            </div>
+          </div>
+          <div style="font-size:11.5px;color:var(--amber);font-weight:600">
+            ⚠️ 2 条账单待核对（红石咖啡疑重扣¥63 / 漏截屏¥146.90）
+          </div>
         </div>
       </div>
 
-      <!-- 地图 + 右侧路线遥测流 -->
+      <!-- 2. 7 大核心里程碑横条（点击地图直接飞跃） -->
+      <div class="milestone-rail">
+        <div v-for="ms in LIVE_LEDGER.milestones" :key="ms.id" class="ms-node" :class="ms.status" @click="jumpMilestone(ms)">
+          <div class="ms-top">
+            <span>{{ ms.icon }}</span>
+            <span class="mono">{{ ms.date }}</span>
+          </div>
+          <div class="ms-title">{{ ms.label }}</div>
+          <div class="ms-sub">{{ ms.sub }}</div>
+        </div>
+      </div>
+
+      <!-- 3. 支付宝 4 大荷包直观余额卡片（点击直达对应分类明细） -->
+      <div class="pocket-grid">
+        <div v-for="p in LIVE_LEDGER.pockets" :key="p.id" class="pocket-card" @click="jumpToPocket(p.id)">
+          <div class="pocket-hd">
+            <div class="pocket-name"><span>{{ p.icon }}</span><span>{{ p.name }}</span></div>
+            <span class="tag mono" :style="{ color: p.color, borderColor: p.color + '55', background: p.color + '18' }">
+              {{ Math.round(p.spent / p.budget * 100) }}%
+            </span>
+          </div>
+          <div class="pocket-bal-row">
+            <div>
+              <div class="pocket-bal-lbl">当前还可花（余额）</div>
+              <div class="pocket-bal mono" :style="{ color: p.color }">{{ fmtExact(p.balance) }}</div>
+            </div>
+            <div style="text-align:right;font-size:11px;color:var(--ink-muted)" class="mono">
+              已花 {{ fmtExact(p.spent) }}<br/>预算 ¥{{ p.budget.toLocaleString() }}
+            </div>
+          </div>
+          <div class="hero-progress-bar">
+            <div class="hero-progress-fill" :style="{ width: Math.min(100, p.spent / p.budget * 100) + '%', background: p.color }"></div>
+          </div>
+          <div class="pocket-chips">
+            <span v-for="b in p.breakdown" :key="b.label" class="pocket-chip">{{ b.label }} {{ fmtYuan(b.val) }}</span>
+          </div>
+          <div class="pocket-foot">{{ p.statusText }}</div>
+        </div>
+      </div>
+
+      <!-- 4. 交互地图 + 右侧逐日路线流 -->
       <div class="cockpit-main">
         <div class="panel map-panel">
           <div class="map-hud-top">
             <div class="map-hud-group">
-              <button class="hud-chip" :class="{ active: mapStyle === 'cyber' }" @click="applyMapStyle('cyber')">🌃 暗夜科技</button>
-              <button class="hud-chip" :class="{ active: mapStyle === 'sat' }" @click="applyMapStyle('sat')">🛰️ 高清卫星</button>
-              <button class="hud-chip" :class="{ active: mapStyle === 'light' }" @click="applyMapStyle('light')">🗺️ 白昼道路</button>
-              <button class="hud-chip" :class="{ active: mapStyle === 'offline' }" @click="applyMapStyle('offline')">📡 离线矢量</button>
+              <button class="hud-chip" :class="{ active: mapStyle === 'cyber' }" @click="applyMapStyle('cyber')">🌃 暗夜</button>
+              <button class="hud-chip" :class="{ active: mapStyle === 'sat' }" @click="applyMapStyle('sat')">🛰️ 卫星</button>
+              <button class="hud-chip" :class="{ active: mapStyle === 'light' }" @click="applyMapStyle('light')">🗺️ 白昼</button>
+              <button class="hud-chip" :class="{ active: mapStyle === 'offline' }" @click="applyMapStyle('offline')">📡 离线</button>
             </div>
             <div class="map-hud-group">
               <button v-for="q in QUICK_VIEWS" :key="q.id" class="hud-chip" @click="flyPreset(q)">{{ q.label }}</button>
@@ -1761,98 +2160,83 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 
           <div class="map-hud-bottom">
             <span><i style="background:#f43f5e"></i>起点/家</span>
-            <span><i style="background:#00d4ff"></i>住宿节点</span>
-            <span><i style="background:#10b981"></i>景区/有风/虎跳峡</span>
-            <span><i style="background:#a78bfa"></i>⛩️ 古道观/清修</span>
+            <span><i style="background:#00d4ff"></i>住宿</span>
+            <span><i style="background:#10b981"></i>景点</span>
+            <span><i style="background:#a78bfa"></i>⛩️ 道观清修</span>
             <span><i style="background:#fb7185"></i>青慕白婚拍</span>
-            <span>· 点节点一键高德导航</span>
+            <span>· 点圆点一键高德导航</span>
           </div>
         </div>
 
         <div class="panel stream-panel">
           <div class="panel-hd">
             <div>
-              <h2 class="panel-title">📡 逐日路线遥测流</h2>
-              <p class="panel-sub">点击任意一天，地图平滑飞跃定位并高亮当日路线</p>
+              <h2 class="panel-title">📅 16 天行程总览</h2>
+              <p class="panel-sub">点任意一天地图平滑飞跃定位 · 青色高亮为今天</p>
             </div>
-            <button class="btn sm cyan" @click="setTab('days')">全部路书 →</button>
+            <button class="btn sm cyan" @click="setTab('days')">详细路书 →</button>
           </div>
           <div class="stream-list">
             <div v-for="(r, idx) in plan.rows" :key="r.d.uid"
-                 class="stream-item" :class="{ active: activeDayIdx === idx }"
+                 class="stream-item" :class="{ active: activeDayIdx === idx, 'is-today': r.isToday, 'is-done': r.isDone }"
                  @click="focusDayOnMap(idx)">
               <div class="stream-top">
                 <span class="mono" style="color:var(--cyan);font-weight:800">D{{ idx + 1 }} · {{ mdWeek(r.date) }}</span>
-                <div style="display:flex;gap:4px">
-                  <span v-if="r.d.stay?.booked && r.d.stay?.tier !== 'home'" class="tag emerald">✅ 已订</span>
-                  <span v-else-if="r.d.stay?.tier !== 'home'" class="tag amber">⏳ 待订</span>
-                  <span v-if="(r.d.tags || []).includes('wedding-shoot')" class="tag rose">💍 拍摄</span>
+                <div style="display:flex;gap:4px;flex-wrap:wrap">
+                  <span v-if="r.isToday" class="tag cyan">📍 今天</span>
+                  <span v-else-if="r.isDone" class="tag emerald">✅ 已完成</span>
+                  <span v-else-if="r.d.stay?.booked && r.d.stay?.tier !== 'home'" class="tag emerald">已订</span>
+                  <span v-else-if="r.d.stay?.tier !== 'home'" class="tag amber">待订</span>
+                  <span v-if="(r.d.tags || []).includes('wedding-shoot')" class="tag rose">💍 拍婚纱</span>
                   <span v-if="r.inPeriod" class="tag rose">🌸 D{{ r.periodDayNo }}</span>
                 </div>
               </div>
               <div class="stream-title">{{ r.d.title }}</div>
               <div class="stream-meta mono">
                 <span>{{ Math.round(r.km) }}km</span>
-                <span>抵 {{ hm(r.arrive) }}</span>
                 <span>峰 {{ r.d.peakAlt }}m</span>
                 <span v-if="r.d.stay?.tier !== 'home'">{{ fmtExact(r.hotel) }}</span>
-                <span style="margin-left:auto;color:var(--sky)" @click.stop="gotoDay(r.d.uid)">详情/调整 ↗</span>
+                <span style="margin-left:auto;color:var(--sky)" @click.stop="gotoDay(r.d.uid)">详情 ↗</span>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 3 列 ECharts 遥测图表 -->
+      <!-- 5. 3 列直观图表（实况预算 + 双轨海拔 + 里程驾驶） -->
       <div class="charts-row-3">
         <div class="panel">
-          <div class="panel-hd"><h2 class="panel-title">⚡ 预算占用仪表盘</h2><span class="tag emerald mono">余量 {{ fmtYuan(plan.tot.left) }}</span></div>
+          <div class="panel-hd"><h2 class="panel-title">🎯 全程总花费预测</h2><span class="tag emerald mono">稳省 {{ fmtYuan(ledgerSummary.estSave) }}</span></div>
           <div id="chart-gauge" class="chart-h"></div>
         </div>
         <div class="panel">
-          <div class="panel-hd"><h2 class="panel-title">⛰️ 双轨海拔爬升剖面</h2><span class="tag amber">3,000m 红线预警</span></div>
+          <div class="panel-hd"><h2 class="panel-title">⛰️ 每日海拔变化</h2><span class="tag amber">3,000m 预防高反</span></div>
           <div id="chart-alt" class="chart-h"></div>
         </div>
         <div class="panel">
-          <div class="panel-hd"><h2 class="panel-title">🛣️ 每日里程 & 净驾驶</h2><span class="tag violet">总 {{ Math.round(plan.tot.km).toLocaleString() }} km</span></div>
+          <div class="panel-hd"><h2 class="panel-title">🛣️ 每日里程 & 驾驶时长</h2><span class="tag violet">共 {{ Math.round(plan.tot.km).toLocaleString() }} km</span></div>
           <div id="chart-drive" class="chart-h"></div>
         </div>
       </div>
 
-      <!-- 经期雷达 + 风控终端 -->
+      <!-- 6. 路途速搜高德工具 + 返程节奏切换 -->
       <div class="charts-row-2">
         <div class="panel">
           <div class="panel-hd">
             <div>
-              <h2 class="panel-title">🌸 经期实况雷达（已确认 12/10 来例假！）</h2>
-              <p class="panel-sub">按「{{ state.settings.periodLen }} 天经期（12/10–12/14）」自动校验 12/15 拍摄日与 12/17 玉龙雪山</p>
+              <h2 class="panel-title">🧭 旅途一键高德速搜</h2>
+              <p class="panel-sub">问界 M7 Ultra 补电/加 95# 油/买氧气瓶，手机点一下直跳高德</p>
             </div>
-            <button v-if="state.tpl !== plan.recPlan" class="btn sm rose" @click="switchTemplate(plan.recPlan, true)">
-              ✨ 切至应急方案 {{ plan.recPlan }}
-            </button>
-            <span v-else class="tag emerald">✅ 当前方案匹配最优</span>
+            <span class="tag" :class="plan.errCount ? 'rose' : 'emerald'">{{ plan.errCount ? plan.errCount + ' 冲突' : '✅ 路线零红警' }}</span>
           </div>
-          <div class="period-grid">
-            <button v-for="opt in PERIOD_OPTIONS" :key="opt.val" class="p-chip" :class="{ active: state.settings.periodStart === opt.val }" @click="selectPeriodStart(opt.val)">
-              {{ opt.label }}<small>{{ opt.sub }}</small>
-            </button>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+            <a v-for="t in NEARBY_TOOLS" :key="t.kw" class="amap-link" :href="nearbyUrl(t.kw)" target="_blank" rel="noopener">
+              {{ t.icon }} {{ t.label }}
+            </a>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
-            <span class="tag rose">经期：{{ md(plan.pS) }}–{{ md(plan.pE) }}</span>
-            <span v-if="plan.depuffEnd" class="tag amber">消肿日：{{ md(plan.depuffEnd) }}</span>
-            <span class="tag emerald">最佳起拍：{{ md(plan.bestShootFrom) }} 起</span>
-            <span class="tag cyan">当前外景日：{{ plan.shootRows.map(r => md(r.date)).join('、') }}</span>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-hd">
-            <h2 class="panel-title">🚦 规则风控终端 & 高德速搜</h2>
-            <span class="tag" :class="plan.errCount ? 'rose' : 'emerald'">{{ plan.errCount ? plan.errCount + ' 红警' : '零红警' }}</span>
-          </div>
-          <ul class="risk-list" style="margin-bottom:12px">
+          <ul class="risk-list">
             <li v-if="plan.errCount === 0 && plan.warnCount === 0" class="risk-item ok">
-              <span>✅ 全部通过：20:30 夜车红线 · 经期消肿避让 · 首次 3,000m+ 阶梯 · 结余 ¥{{ Math.round(plan.tot.left) }}</span>
+              <span>✅ 全部安全通过：20:30 夜车红线 · 12/10 经期避让 · 3,240m 热身后再冲 4,680m · 预算结余 ¥{{ Math.round(ledgerSummary.estSave) }}</span>
             </li>
             <li v-for="(g, i) in plan.globalIssues" :key="'g' + i" class="risk-item" :class="g.level">
               <span>{{ g.level === 'err' ? '🔴' : '🟡' }} {{ g.msg }}</span>
@@ -1864,37 +2248,26 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
               </li>
             </template>
           </ul>
-          <div style="display:flex;flex-wrap:wrap;gap:6px">
-            <a v-for="t in NEARBY_TOOLS" :key="t.kw" class="amap-link" :href="nearbyUrl(t.kw)" target="_blank" rel="noopener">
-              {{ t.icon }} {{ t.label }}
-            </a>
-          </div>
         </div>
-      </div>
 
-      <!-- 方案卡片 -->
-      <div class="panel">
-        <div class="panel-hd">
-          <div>
-            <h2 class="panel-title">🧩 12/12 实况锁定主方案 & 舒缓返程备选</h2>
-            <p class="panel-sub">已精准同步 12/10 经期实况、12/11 抵泸沽湖、12/15 婚拍、12/16 选片、12/17 玉龙雪山（¥480 已出票）与 4 个小荷包实花账单</p>
-          </div>
-        </div>
-        <div class="plan-grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
-          <div v-for="(tpl, k) in TEMPLATES" :key="k" class="plan-card" :class="{ active: state.tpl === k, rec: plan.recPlan === k }">
+        <div class="panel">
+          <div class="panel-hd">
             <div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap">
-                <span class="tag cyan">{{ tpl.badge }}</span>
-                <span v-if="plan.recPlan === k" class="tag amber">⭐ 当前经期最佳</span>
-              </div>
-              <h3>{{ tpl.name }}</h3>
-              <p style="color:var(--sky);font-weight:700;margin-bottom:4px">{{ tpl.fitLabel }}</p>
-              <p style="color:var(--rose);font-weight:700;margin-bottom:6px">💍 {{ tpl.shootHint }}</p>
-              <p>{{ tpl.desc }}</p>
+              <h2 class="panel-title">🧩 返程节奏二选一（前半程完全锁定）</h2>
+              <p class="panel-sub">看完 12/20 梅里日照金山后，按两人精力自由选直返或舒缓返程</p>
             </div>
-            <div>
-              <span v-if="state.tpl === k" class="tag emerald">✅ 当前正在使用</span>
-              <button v-else class="btn sm cyan" @click="switchTemplate(k, false)">切换至此方案</button>
+          </div>
+          <div class="plan-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+            <div v-for="(tpl, k) in TEMPLATES" :key="k" class="plan-card" :class="{ active: state.tpl === k }">
+              <div>
+                <span class="tag cyan">{{ tpl.badge }}</span>
+                <h3 style="margin-top:6px">{{ tpl.name }}</h3>
+                <p>{{ tpl.desc }}</p>
+              </div>
+              <div>
+                <span v-if="state.tpl === k" class="tag emerald">✅ 当前使用中</span>
+                <button v-else class="btn sm cyan" @click="switchTemplate(k, false)">切换至此节奏</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1921,7 +2294,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         </div>
       </div>
 
-      <article v-for="r in filteredRows" :key="r.d.uid" :id="'day-' + r.d.uid" class="day-card">
+      <article v-for="r in filteredRows" :key="r.d.uid" :id="'day-' + r.d.uid" class="day-card" :class="{ 'is-today': r.isToday, 'is-done': r.isDone }">
         <div class="day-rail">
           <div class="day-badge" :style="{ background: `linear-gradient(135deg, ${DAY_COLORS[r.i % DAY_COLORS.length]}, #0f172a)` }">
             <span>DAY</span>{{ r.i + 1 }}
@@ -1941,6 +2314,8 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
           </div>
 
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+            <span v-if="r.isToday" class="tag cyan">📍 今天在这里</span>
+            <span v-else-if="r.isDone" class="tag emerald">✅ 已完成</span>
             <span v-if="r.inPeriod" class="tag rose">🌸 经期第 {{ r.periodDayNo }} 天</span>
             <span v-if="r.inDepuff" class="tag amber">✨ 消水肿日</span>
             <span v-if="(r.d.tags || []).includes('wedding-shoot')" class="tag rose">💍 外景拍摄日</span>
@@ -2181,123 +2556,139 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       </div>
     </section>
 
-    <!-- ==================== TAB 4: 财务遥测 ==================== -->
+    <!-- ==================== TAB 4: 💰 钱包 · 账本（支付宝4荷包全透明中台） ==================== -->
     <section v-if="tab === 'finance'">
-      <div class="panel" style="margin-bottom:14px;border-color:rgba(0,212,255,0.35)">
-        <div class="panel-hd" style="margin-bottom:10px">
-          <div>
-            <h2 class="panel-title">👜 支付宝 4 个小荷包实时对账看板（截至 2026-12-12 08:27 泸沽湖 · 分毫不差）</h2>
-            <p class="panel-sub">已自动剔除重复截图与原路退款冲平项（娜岚虚境 ±¥365.11、大理第4晚退 +¥172.96、充电余款退回等）</p>
+      <!-- 顶部 4 大汇总 KPI -->
+      <div class="kpi-strip" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
+        <div class="kpi-tile">
+          <div class="kpi-k"><span>👜 4荷包当前总余额</span><span class="mono">可继续花</span></div>
+          <div class="kpi-v mono" style="color:var(--emerald)">{{ fmtExact(ledgerSummary.balance) }}</div>
+          <div class="kpi-s">截至 {{ LIVE_LEDGER.asOf }} 与支付宝分毫不差</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-k"><span>🧾 4荷包已实花</span><span class="mono">{{ ledgerSummary.pctUsed }}%</span></div>
+          <div class="kpi-v mono" style="color:var(--cyan)">{{ fmtExact(ledgerSummary.spent) }}</div>
+          <div class="kpi-s">预算 ¥13,000（已去重/冲平全部退款）</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-k"><span>🎯 预计全程总花费</span><span class="mono">含婚拍¥7K</span></div>
+          <div class="kpi-v mono" style="color:var(--amber)">{{ fmtYuan(ledgerSummary.estTotal) }}</div>
+          <div class="kpi-s">总红线 ¥20,000（剩余行程预估再花 ¥5,400）</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-k"><span>🎉 预计最终结余</span><span class="mono">超稳！</span></div>
+          <div class="kpi-v mono" style="color:var(--emerald)">+{{ fmtYuan(ledgerSummary.estSave) }}</div>
+          <div class="kpi-s">泸沽湖3晚实付仅¥775，比原预算省¥780+</div>
+        </div>
+      </div>
+
+      <!-- 2 条待核对提醒（点击即可打勾标记已核实） -->
+      <div class="alert-grid">
+        <div v-for="al in LIVE_LEDGER.alerts" :key="al.id"
+             class="alert-card" :class="[al.level, { checked: state.alertDone?.[al.id] }]"
+             @click="toggleAlert(al.id)">
+          <div class="ck-box" style="margin-top:2px">{{ state.alertDone?.[al.id] ? '✓' : '!' }}</div>
+          <div style="flex:1">
+            <div style="font-weight:800;font-size:13px;margin-bottom:3px">
+              {{ state.alertDone?.[al.id] ? '✅ 已核实 · ' : '⚠️ 待核对 · ' }}{{ al.title }}
+            </div>
+            <div style="font-size:12px;color:var(--ink-secondary);line-height:1.5">{{ al.detail }}</div>
           </div>
-          <span class="tag emerald mono">小荷包实花 ¥6,080.35 / 余 ¥6,919.65</span>
-        </div>
-        <div class="tbl-wrap">
-          <table class="data-tbl">
-            <thead><tr><th>小荷包品类</th><th class="r">总预算</th><th class="r">截至12/12净支出</th><th class="r">当前余额</th><th class="r">进度</th><th>细分构成与最新评估</th></tr></thead>
-            <tbody>
-              <tr>
-                <td><b>🎫 门票游玩</b></td><td class="r mono">¥1,000.00</td><td class="r mono" style="color:var(--cyan)"><b>¥709.00</b></td><td class="r mono" style="color:var(--emerald)"><b>¥291.00</b></td><td class="r mono">70.9%</td>
-                <td style="font-size:11.5px;color:var(--ink-secondary)">🏔️门票/索道 ¥620（泸沽湖¥140+玉龙12/17¥480）· 📷大理拍照 ¥60 · 🛍️小红书 ¥29；后续仅剩虎跳峡+经幡 ¥110！</td>
-              </tr>
-              <tr>
-                <td><b>🍜 吃吃喝喝</b></td><td class="r mono">¥3,000.00</td><td class="r mono" style="color:var(--cyan)"><b>¥918.00</b></td><td class="r mono" style="color:var(--emerald)"><b>¥2,082.00</b></td><td class="r mono">30.6%</td>
-                <td style="font-size:11.5px;color:var(--ink-secondary)">🛍️零食 ¥185.28 · 🍽️正餐小吃 ¥440.82 · 🍱外卖 ¥19 · ☕咖啡 ¥126(⚠️疑重扣¥63) · ❓漏截屏(药费/做头发/12-10餐等) ¥146.90</td>
-              </tr>
-              <tr>
-                <td><b>🏨 住宿</b></td><td class="r mono">¥3,000.00</td><td class="r mono" style="color:var(--cyan)"><b>¥1,900.73</b></td><td class="r mono" style="color:var(--emerald)"><b>¥1,099.27</b></td><td class="r mono">63.4%</td>
-                <td style="font-size:11.5px;color:var(--ink-secondary)">安顺1晚 ¥85.92 + 大理3晚净 ¥481.69 + 泸沽湖3晚 ¥775.28 + 丽江莳念听雪 ¥557.84；余额够付香格里拉/梅里/返程4晚！</td>
-              </tr>
-              <tr>
-                <td><b>⛽⚡🛣️ 油&电&高速</b></td><td class="r mono">¥6,000.00</td><td class="r mono" style="color:var(--cyan)"><b>¥2,552.62</b></td><td class="r mono" style="color:var(--emerald)"><b>¥3,447.38</b></td><td class="r mono">42.5%</td>
-                <td style="font-size:11.5px;color:var(--ink-secondary)">🛣️高速 ¥1,213.72 · ⛽加油 ¥1,013.65 · ⚡充电 ¥270.25 · 🅿️大理停车6笔 ¥55.00（已含大理→泸沽湖高速 ¥174.80 及昨晚满电！）</td>
-              </tr>
-              <tr>
-                <td><b>合计（不含婚拍¥7K）</b></td><td class="r mono"><b>¥13,000.00</b></td><td class="r mono" style="color:var(--cyan)"><b>¥6,080.35</b></td><td class="r mono" style="color:var(--emerald)"><b>¥6,919.65</b></td><td class="r mono"><b>46.8%</b></td>
-                <td style="font-size:11.5px;color:var(--emerald);font-weight:700">✅ 加上婚拍 ¥7,000，全盘预计总花销 ≈ ¥18,481，稳稳结余 ~¥1,519！</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="note-box" style="margin-top:10px;border-color:rgba(245,158,11,0.45);background:rgba(245,158,11,0.08)">
-          ⚠️ <b>两处账单速核提醒</b>：① 12-11 吃喝小荷包出现两笔 <b>-¥63.00</b>（美团扣款「红石咖啡」+ 15:14 手动转账「破咖啡，很不值」），如实际仅消费一笔请退回 ¥63；② 吃喝小荷包 12-09 晚至 12-11 中午漏截 1 屏，按余额反推差额精确为 <b>¥146.90</b>（大概率含药费、做头发、12-10 餐饮），补发该屏即可细拆。
         </div>
       </div>
 
-      <div class="kpi-strip" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
-        <div class="kpi-tile">
-          <div class="kpi-k"><span>最新预计总花费</span></div>
-          <div class="kpi-v mono" style="color:var(--cyan)">{{ fmtYuan(plan.tot.total) }}</div>
-          <div class="kpi-s">预算红线 {{ fmtYuan(state.settings.budgetCap) }}</div>
-        </div>
-        <div class="kpi-tile">
-          <div class="kpi-k"><span>🎉 结余应急备用金</span></div>
-          <div class="kpi-v mono" :style="{ color: plan.tot.left < 0 ? 'var(--rose)' : 'var(--emerald)' }">{{ fmtYuan(plan.tot.left) }}</div>
-          <div class="kpi-s">泸沽湖3晚实付仅¥775，直省¥780+！</div>
-        </div>
-        <div class="kpi-tile">
-          <div class="kpi-k"><span>✅ 已订酒店实付 ({{ plan.tot.bookedNights }} 晚)</span></div>
-          <div class="kpi-v mono" style="color:var(--emerald)">{{ fmtExact(plan.tot.hotelBooked) }}</div>
-          <div class="kpi-s">待订 {{ plan.tot.pendingNights }} 晚预估 {{ fmtYuan(plan.tot.hotelPending) }}</div>
-        </div>
-        <div class="kpi-tile">
-          <div class="kpi-k"><span>🎓 教师证现场核减</span></div>
-          <div class="kpi-v mono" style="color:var(--violet)">{{ fmtYuan(plan.tot.teacherSaved) }}</div>
-          <div class="kpi-s">常规全价计；现场遇活动在路书页一键扣减</div>
+      <!-- 4 个支付宝小荷包交互卡片（点选筛选下方明细） -->
+      <div class="pocket-grid">
+        <div v-for="p in LIVE_LEDGER.pockets" :key="'f-' + p.id"
+             class="pocket-card" :class="{ selected: txPocketFilter === p.id }"
+             @click="txPocketFilter = (txPocketFilter === p.id ? 'all' : p.id); txTagFilter = 'all'">
+          <div class="pocket-hd">
+            <div class="pocket-name"><span>{{ p.icon }}</span><span>{{ p.name }}</span></div>
+            <span class="tag mono" :style="{ color: p.color, borderColor: p.color + '55', background: p.color + '18' }">
+              {{ txPocketFilter === p.id ? '正在筛选' : Math.round(p.spent / p.budget * 100) + '%' }}
+            </span>
+          </div>
+          <div class="pocket-bal-row">
+            <div>
+              <div class="pocket-bal-lbl">当前余额</div>
+              <div class="pocket-bal mono" :style="{ color: p.color }">{{ fmtExact(p.balance) }}</div>
+            </div>
+            <div style="text-align:right;font-size:11px;color:var(--ink-muted)" class="mono">
+              实花 {{ fmtExact(p.spent) }}<br/>预估再花 ~¥{{ p.estRemain }}
+            </div>
+          </div>
+          <div class="hero-progress-bar">
+            <div class="hero-progress-fill" :style="{ width: Math.min(100, p.spent / p.budget * 100) + '%', background: p.color }"></div>
+          </div>
+          <div class="pocket-chips">
+            <span v-for="b in p.breakdown" :key="b.label" class="pocket-chip">{{ b.label }} {{ fmtYuan(b.val) }}</span>
+          </div>
         </div>
       </div>
 
+      <!-- 双图表：4大荷包堆叠对比 + 全程预算环形图 -->
       <div class="charts-row-2">
         <div class="panel">
-          <div class="panel-hd"><h2 class="panel-title">🍩 最新预算结构占比</h2></div>
-          <div id="chart-donut" class="chart-h-lg"></div>
+          <div class="panel-hd">
+            <div>
+              <h2 class="panel-title">📊 4 个小荷包：已花 vs 预估再花 vs 预计结余</h2>
+              <p class="panel-sub">一眼看出每个荷包最后会不会超支——绿色越多越宽裕！</p>
+            </div>
+          </div>
+          <div id="chart-pockets" class="chart-h-lg"></div>
         </div>
         <div class="panel">
-          <div class="panel-hd"><h2 class="panel-title">📋 分项核算台账</h2></div>
-          <div class="tbl-wrap">
-            <table class="data-tbl">
-              <thead><tr><th>分项</th><th class="r">金额</th><th class="r">占比</th><th>说明</th></tr></thead>
-              <tbody>
-                <tr v-for="c in budgetCategories" :key="c.name">
-                  <td><span :style="{ display:'inline-block', width:'8px', height:'8px', borderRadius:'50%', background:c.color, marginRight:'6px' }"></span><b>{{ c.name }}</b></td>
-                  <td class="r mono"><b>{{ fmtYuan(c.val) }}</b></td>
-                  <td class="r mono">{{ (c.val / state.settings.budgetCap * 100).toFixed(1) }}%</td>
-                  <td style="color:var(--ink-muted);font-size:11.5px">{{ c.desc }}</td>
-                </tr>
-                <tr>
-                  <td><b>总计</b></td>
-                  <td class="r mono" style="color:var(--cyan)"><b>{{ fmtYuan(plan.tot.total) }}</b></td>
-                  <td class="r mono"><b>{{ (plan.tot.total / state.settings.budgetCap * 100).toFixed(1) }}%</b></td>
-                  <td style="color:var(--emerald);font-weight:700">结余 {{ fmtYuan(plan.tot.left) }}</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="panel-hd">
+            <div>
+              <h2 class="panel-title">🍩 全程总花费结构占比（预计 ¥18,481）</h2>
+              <p class="panel-sub">含婚纱照 ¥7,000 + 4 个小荷包实花与剩余预估</p>
+            </div>
           </div>
+          <div id="chart-donut" class="chart-h-lg"></div>
         </div>
       </div>
 
-      <div class="panel">
-        <div class="panel-hd"><h2 class="panel-title">📆 逐日支出与预订状态矩阵</h2></div>
-        <div class="tbl-wrap">
-          <table class="data-tbl">
-            <thead><tr><th>天</th><th>日期</th><th>行程</th><th>住宿状态</th><th class="r">油电</th><th class="r">过路</th><th class="r">住宿</th><th class="r">门票</th><th class="r">小计*</th></tr></thead>
-            <tbody>
-              <tr v-for="r in plan.rows" :key="r.d.uid">
-                <td class="mono"><b>D{{ r.i + 1 }}</b></td>
-                <td class="mono">{{ md(r.date) }}</td>
-                <td>{{ r.d.title }}</td>
-                <td>
-                  <span v-if="r.d.stay?.tier === 'home'" class="tag emerald">🏠 到家</span>
-                  <span v-else-if="r.d.stay?.booked" class="tag emerald">✅ 已订实付</span>
-                  <span v-else class="tag amber">⏳ 待订</span>
-                </td>
-                <td class="r mono">{{ fmtYuan(r.energy) }}</td>
-                <td class="r mono">{{ fmtYuan(r.toll) }}</td>
-                <td class="r mono">{{ fmtExact(r.hotel) }}</td>
-                <td class="r mono">{{ fmtYuan(r.tickets) }}</td>
-                <td class="r mono"><b>{{ fmtYuan(r.energy + r.toll + r.hotel + r.tickets + state.settings.foodPerDay + state.settings.parkingPerDay) }}</b></td>
-              </tr>
-            </tbody>
-          </table>
+      <!-- 逐笔核销账单明细（可按荷包/细分标签/关键词秒搜） -->
+      <div class="panel" id="tx-ledger-anchor">
+        <div class="panel-hd">
+          <div>
+            <h2 class="panel-title">🧾 逐笔核销账单明细（已剔除重复截图与退款冲平项）</h2>
+            <p class="panel-sub">当前显示 <b>{{ filteredTx.length }}</b> 笔 · 筛选合计 <b class="mono" style="color:var(--cyan)">{{ fmtExact(filteredTxSum) }}</b></p>
+          </div>
+          <input class="tx-search" v-model="txQuery" placeholder="🔍 搜索商户、咖啡、停车、酒店…" />
+        </div>
+
+        <div class="tx-toolbar">
+          <div class="filter-pills">
+            <button class="f-pill" :class="{ active: txPocketFilter === 'all' }" @click="txPocketFilter = 'all'; txTagFilter = 'all'">全部小荷包</button>
+            <button v-for="p in LIVE_LEDGER.pockets" :key="'fp-' + p.id"
+                    class="f-pill" :class="{ active: txPocketFilter === p.id }"
+                    @click="txPocketFilter = p.id; txTagFilter = 'all'">
+              {{ p.icon }} {{ p.name }}
+            </button>
+          </div>
+          <div class="filter-pills">
+            <button class="f-pill" :class="{ active: txTagFilter === 'all' }" @click="txTagFilter = 'all'">全部分类</button>
+            <button v-for="tg in txTags" :key="tg" class="f-pill" :class="{ active: txTagFilter === tg }" @click="txTagFilter = tg">{{ tg }}</button>
+          </div>
+        </div>
+
+        <div class="tx-list">
+          <div v-for="(tx, idx) in filteredTx" :key="idx" class="tx-item" :class="tx.flag ? 'flag-' + tx.flag : ''">
+            <div class="tx-date mono">{{ tx.date }}</div>
+            <div>
+              <div class="tx-title">{{ tx.title }}</div>
+              <div class="tx-meta">
+                <span class="tag" :style="{ color: pocketMeta(tx.pocket).color, borderColor: pocketMeta(tx.pocket).color + '44' }">
+                  {{ pocketMeta(tx.pocket).icon }} {{ pocketMeta(tx.pocket).name }}
+                </span>
+                <span class="tag">{{ tx.tag }}</span>
+                <span>付款：{{ tx.payer }}</span>
+                <span v-if="tx.note">· {{ tx.note }}</span>
+              </div>
+            </div>
+            <div class="tx-amt mono">-{{ fmtExact(tx.amount) }}</div>
+          </div>
         </div>
       </div>
     </section>
@@ -2441,7 +2832,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
           <button class="btn" @click="exportJson">⬇️ 导出 JSON 备份</button>
           <label class="btn" style="cursor:pointer">⬆️ 导入 JSON<input type="file" accept=".json" hidden @change="importJson" /></label>
-          <button class="btn danger" @click="resetAll">↺ 恢复 v0.6 实况方案</button>
+          <button class="btn danger" @click="resetAll">↺ 恢复 v1.0 实况方案</button>
         </div>
         <div class="log-box mono"><div v-for="(item, idx) in state.log" :key="idx" class="log-row">{{ new Date(item.t).toLocaleString('zh-CN') }} · {{ item.m }}</div></div>
       </div>
@@ -3020,6 +3411,172 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   'use strict';
   W.COCKPIT = W.COCKPIT || {};
 
+  // 截至 2026-12-12 08:27 泸沽湖实况 · 支付宝 4 个小荷包精准核销账本（分毫不差）
+  W.COCKPIT.LIVE_LEDGER = {
+    asOf: '2026-12-12 08:27',
+    location: '云南 · 泸沽湖',
+    todayDate: '2026-12-12',
+    weddingBudget: 7000,
+    totalCap: 20000,
+    pocketsCap: 13000,
+
+    // 4 个小荷包汇总（余额严格与支付宝顶部显示一致）
+    pockets: [
+      {
+        id: 'ticket',
+        icon: '🎫',
+        name: '门票游玩',
+        color: '#a78bfa',
+        budget: 1000.00,
+        spent: 709.00,
+        balance: 291.00,
+        estRemain: 110.00,
+        statusText: '两大头已买完！仅剩虎跳峡¥90 + 大经幡¥20',
+        breakdown: [
+          { label: '🏔️ 景区门票/索道', val: 620.00 },
+          { label: '📷 大理拍照费', val: 60.00 },
+          { label: '🛍️ 小红书订单', val: 29.00 }
+        ]
+      },
+      {
+        id: 'food',
+        icon: '🍜',
+        name: '吃吃喝喝',
+        color: '#10b981',
+        budget: 3000.00,
+        spent: 918.00,
+        balance: 2082.00,
+        estRemain: 1540.00,
+        statusText: '超宽裕！余下11天日均可用 ¥189',
+        breakdown: [
+          { label: '🍽️ 正餐小吃', val: 440.82 },
+          { label: '🛍️ 行前零食', val: 185.28 },
+          { label: '❓ 漏截(药/发/餐)', val: 146.90 },
+          { label: '☕ 咖啡(疑重扣63)', val: 126.00 },
+          { label: '🍱 外卖', val: 19.00 }
+        ]
+      },
+      {
+        id: 'hotel',
+        icon: '🏨',
+        name: '住宿酒店',
+        color: '#f59e0b',
+        budget: 3000.00,
+        spent: 1900.73,
+        balance: 1099.27,
+        estRemain: 920.00,
+        statusText: '已搞定前11晚，余额够付香格里拉/梅里/返程！',
+        breakdown: [
+          { label: '🌊 泸沽湖3晚', val: 775.28 },
+          { label: '❄️ 丽江莳念听雪', val: 557.84 },
+          { label: '🌿 大理3晚净付', val: 481.69 },
+          { label: '🚗 安顺1晚', val: 85.92 }
+        ]
+      },
+      {
+        id: 'car',
+        icon: '⛽',
+        name: '油&电&高速',
+        color: '#00d4ff',
+        budget: 6000.00,
+        spent: 2552.62,
+        balance: 3447.38,
+        estRemain: 2830.00,
+        statusText: '已满油满电抵泸沽湖，预计结余 ¥617！',
+        breakdown: [
+          { label: '🛣️ 高速费', val: 1213.72 },
+          { label: '⛽ 95#汽油', val: 1013.65 },
+          { label: '⚡ 充电费', val: 270.25 },
+          { label: '🅿️ 大理停车6笔', val: 55.00 }
+        ]
+      }
+    ],
+
+    // 核对揪出的 2 个重要提醒
+    alerts: [
+      {
+        id: 'dup_coffee',
+        level: 'warn',
+        title: '12-11「红石咖啡」疑似重复扣/转 ¥63.00',
+        detail: '吃吃喝喝小荷包连续出现两笔 -¥63.00（美团自动扣款「红石咖啡」 + 15:14 老婆手动转账备注「破咖啡，很不值」）。如实际只消费一单，退回后吃喝余额升至 ¥2,145.00！'
+      },
+      {
+        id: 'missing_screen',
+        level: 'info',
+        title: '吃吃喝喝 12-10 ~ 12-11 上午漏截 1 屏（差额精确 ¥146.90）',
+        detail: '按小荷包余额精确反推，漏截区间合计 ¥146.90（预计包含药费、做头发及 12-10 餐饮），随时补发该屏截图即可细拆归类。'
+      }
+    ],
+
+    // 旅途核心里程碑（用于首页一键总览与地图飞跃）
+    milestones: [
+      { id: 'ms_anshun',  label: '安顺中转',   date: '12/07',    icon: '✅', status: 'done',    view: 'anshun',  sub: '885km · ¥86住' },
+      { id: 'ms_dali',    label: '大理洱海',   date: '12/08–10', icon: '✅', status: 'done',    view: 'dali',    sub: '实住3晚 · 退第4晚' },
+      { id: 'ms_lugu',    label: '泸沽湖休养', date: '12/11–13', icon: '📍', status: 'active',  view: 'lugu',    sub: '今天在这里 · 经期D3' },
+      { id: 'ms_wed',     label: '丽江婚纱照', date: '12/14–16', icon: '💍', status: 'upcoming',view: 'lijiang', sub: '14选纱·15拍·16选片' },
+      { id: 'ms_yulong',  label: '玉龙雪山',   date: '12/17',    icon: '🏔️', status: 'upcoming',view: 'lijiang', sub: '已出票¥480 · 4680m' },
+      { id: 'ms_meili',   label: '香格里拉·梅里', date: '12/18–20', icon: '🌄', status: 'upcoming',view: 'meili', sub: '虎跳峡 + 日照金山' },
+      { id: 'ms_home',    label: '凯旋回长沙', date: '12/21–22', icon: '🏠', status: 'upcoming',view: 'all',     sub: '不走回头路平安到家' }
+    ],
+
+    // 全部去重冲平后的逐笔核销明细（倒序：最新在最前）
+    transactions: [
+      // 12-11 ~ 12-12
+      { date: '12-11 22:56', pocket: 'ticket', tag: '🛍️ 杂项',     payer: '老婆',     title: '小红书订单（P817736950381...）',                amount: 29.00,  note: '旅途用品/攻略小单' },
+      { date: '12-11 20:42', pocket: 'ticket', tag: '🏔️ 门票索道', payer: '老婆',     title: '玉龙雪山进山费 + 冰川大索道含大巴（已约12/17）', amount: 480.00, note: '2人全包（进山¥200 + 索道含车¥280）' },
+      { date: '12-11 19:45', pocket: 'food',   tag: '🍱 外卖',     payer: '老婆',     title: '泸沽湖第一晚外卖（小炒牛肉盖饭等）',            amount: 19.00,  note: '抵达泸沽湖晚餐' },
+      { date: '12-11 19:38', pocket: 'ticket', tag: '🏔️ 门票索道', payer: '老婆',     title: '泸沽湖景区大门票（2人成人票）',                 amount: 140.00, note: '¥70 × 2人' },
+      { date: '12-11 19:14', pocket: 'car',    tag: '⚡ 充电',     payer: '零之若风', title: '泸沽湖充电净付（预付¥80，12-12退回¥17.02）',    amount: 62.98,  note: '已充满电供次日纯电环湖' },
+      { date: '12-11 17:21', pocket: 'car',    tag: '🛣️ 高速费',   payer: '老婆',     title: '大理 → 泸沽湖高速过路费',                      amount: 174.80, note: '实际高速费比预估更省' },
+      { date: '12-11 15:25', pocket: 'hotel',  tag: '🏨 酒店',     payer: '老婆',     title: '丽江莳念听雪留声云顶观雪',                      amount: 557.84, note: '待核对具体入住晚数及青慕白赠宿衔接' },
+      { date: '12-11 15:14', pocket: 'food',   tag: '☕ 咖啡',     payer: '老婆',     title: '破咖啡，很不值（手动转账）',                    amount: 63.00,  note: '⚠️ 高度疑似与美团红石咖啡重复扣转', flag: 'warn' },
+      { date: '12-11 13:05', pocket: 'car',    tag: '🅿️ 停车费',   payer: '零之若风', title: '大理市东海岸文旅发展有限责任公司',              amount: 10.00,  note: '大理东海岸停车' },
+      { date: '12-11 12:25', pocket: 'car',    tag: '🅿️ 停车费',   payer: '零之若风', title: '收钱码收款（大理途中停车）',                    amount: 10.00,  note: '大理停车' },
+      { date: '12-11 上午',  pocket: 'food',   tag: '☕ 咖啡',     payer: '老婆',     title: '红石咖啡（美团 App 直接扣款）',                 amount: 63.00,  note: '单号 26121111...' },
+
+      // 12-10
+      { date: '12-10 ~ 11',  pocket: 'food',   tag: '❓ 待补图',   payer: '合并差额', title: '漏截屏区间汇总（含药费/做头发/12-10餐饮等）',   amount: 146.90, note: '补发该屏截图即可逐笔细拆', flag: 'info' },
+      { date: '12-10 17:42', pocket: 'car',    tag: '🅿️ 停车费',   payer: '老婆',     title: '停车缴费（大理）',                              amount: 10.00,  note: '大理游玩停车' },
+      { date: '12-10 16:38', pocket: 'ticket', tag: '📷 拍照费',   payer: '老婆',     title: '酷酷的照片（转出到余额）',                      amount: 20.00,  note: '大理洱海旅拍打卡' },
+      { date: '12-10 15:47', pocket: 'ticket', tag: '📷 拍照费',   payer: '老婆',     title: 'S 湾彩虹照片（收钱码收款）',                    amount: 10.00,  note: '磻溪 S 湾拍照' },
+      { date: '12-10 13:20', pocket: 'ticket', tag: '📷 拍照费',   payer: '老婆',     title: '海边照片（收钱码收款）',                        amount: 30.00,  note: '龙龛海边拍照' },
+      { date: '12-10 12:44', pocket: 'car',    tag: '🅿️ 停车费',   payer: '老婆',     title: '转出到余额（大理游玩停车）',                    amount: 10.00,  note: '大理停车' },
+      { date: '12-10 11:41', pocket: 'car',    tag: '🅿️ 停车费',   payer: '老婆',     title: '大理龙龛生态园停车场（一码 App）',              amount: 10.00,  note: '龙龛生态园停车' },
+      { date: '12-10 00:33', pocket: 'hotel',  tag: '🏨 酒店',     payer: '老婆',     title: '岚｜俯瞰泸沽·Moment 湖景度假（晚 ③）',          amount: 256.96, note: '预计 12/13 入住' },
+      { date: '12-10 00:31', pocket: 'hotel',  tag: '🏨 酒店',     payer: '老婆',     title: '岚｜俯瞰泸沽·Moment 湖景度假（晚 ②）',          amount: 258.96, note: '预计 12/12 入住' },
+      { date: '12-10 00:30', pocket: 'hotel',  tag: '🏨 酒店',     payer: '老婆',     title: '泸沽湖湖景住宿 ①（美团订单）',                 amount: 259.36, note: '12/11 昨晚已入住（3晚均价仅¥258！）' },
+
+      // 12-09
+      { date: '12-09 21:27', pocket: 'food',   tag: '🍽️ 正餐',     payer: '老婆',     title: '遇见大理·白族石板烧·野生菌火锅',                amount: 233.70, note: '大理特色大餐' },
+      { date: '12-09 15:02', pocket: 'food',   tag: '🍽️ 小吃',     payer: '老婆',     title: '大理小吃/饮品（收钱码收款）',                   amount: 8.01,   note: '大理逛吃' },
+      { date: '12-09 14:52', pocket: 'food',   tag: '🍽️ 小吃',     payer: '零之若风', title: '大理小吃/饮品（经营码交易）',                   amount: 4.00,   note: '大理逛吃' },
+      { date: '12-09 14:06', pocket: 'car',    tag: '⛽ 加油',     payer: '零之若风', title: '95 号车用汽油（VIB · 大理补满）',               amount: 337.71, note: '大理满油补给' },
+      { date: '12-09 13:12', pocket: 'car',    tag: '⚡ 充电',     payer: '零之若风', title: '新能源充电净付（预付¥50，14:00退回¥23.69）',    amount: 26.31,  note: '大理补电' },
+      { date: '12-09 11:30', pocket: 'car',    tag: '🅿️ 停车费',   payer: '零之若风', title: '停车缴费（大理）',                              amount: 5.00,   note: '大理停车' },
+
+      // 12-08 及之前（前期已核销汇总/关键笔）
+      { date: '12-08 20:18', pocket: 'car',    tag: '🛣️ 高速费',   payer: '老婆',     title: '安顺 → 大理高速过路费',                         amount: 537.32, note: '约 ¥0.72/km（滇黔桥隧比高）' },
+      { date: '12-08 晚',    pocket: 'food',   tag: '🍽️ 正餐',     payer: '老婆',     title: '大理首晚餐饮小吃（4笔合集）',                   amount: 56.30,  note: '4.99 + 9.81 + 16.50 + 25.00' },
+      { date: '12-08 13:12', pocket: 'car',    tag: '⚡ 充电',     payer: '老婆',     title: '曲靖东服务区充电 🔋',                           amount: 50.00,  note: '去程 D2 补电' },
+      { date: '12-08 08:58', pocket: 'car',    tag: '⛽ 加油',     payer: '老婆',     title: '中石化安顺长昆西加油站（95#）',                 amount: 392.94, note: '去程 D2 补油' },
+      { date: '12-07 19:55', pocket: 'food',   tag: '🍽️ 正餐',     payer: '老婆',     title: '安顺铜锅牛肉晚餐（牛一招+达树）',               amount: 122.81, note: '38.00 + 84.81（另136已全退）' },
+      { date: '12-07 19:42', pocket: 'car',    tag: '⚡ 充电',     payer: '零之若风', title: '蔚景云充电净付（¥50 退 ¥7.22）',                amount: 42.78,  note: '安顺晚间补电' },
+      { date: '12-07 19:19', pocket: 'car',    tag: '🛣️ 高速费',   payer: '老婆',     title: '长贵高速（长沙 → 安顺过路费）',                 amount: 501.60, note: '约 ¥0.57/km' },
+      { date: '12-07 12:42', pocket: 'car',    tag: '⚡ 充电',     payer: '零之若风', title: '去程途中充电净付（¥49.99 退 ¥10.84）',          amount: 39.15,  note: '去程 D1 服务区补电' },
+      { date: '12-07 08:35', pocket: 'food',   tag: '🍽️ 早餐',     payer: '零之若风', title: '杭州小笼包（出发早餐）',                        amount: 16.00,  note: 'D1 早餐' },
+      { date: '12-06 21:17', pocket: 'food',   tag: '🛍️ 零食',     payer: '老婆',     title: '湖南湘江新区梅溪优选零食店',                    amount: 185.28, note: '行前车上零食大采购' },
+      { date: '12-06 20:43', pocket: 'car',    tag: '⚡ 充电',     payer: '零之若风', title: '出发前满电充电费',                              amount: 49.03,  note: '长沙满电出发' },
+      { date: '12-06 19:04', pocket: 'car',    tag: '⛽ 加油',     payer: '零之若风', title: '出发前满油 95#（198 + 85）',                    amount: 283.00, note: '长沙满油出发' },
+      { date: '12-04 15:52', pocket: 'hotel',  tag: '🏨 酒店',     payer: '老婆',     title: '大理观山月庭院美宿（实住3晚净付）',             amount: 481.69, note: '原付¥654.65，12-10 退第4晚退回¥172.96' },
+      { date: '12-04 15:49', pocket: 'hotel',  tag: '🏨 酒店',     payer: '老婆',     title: '环球六万里国际酒店（安顺西 · 12/07 1晚）',      amount: 85.92,  note: '去程 D1 已入住' }
+    ]
+  };
+})(window);
+</script>
+<script>(function (W) {
+  'use strict';
+  W.COCKPIT = W.COCKPIT || {};
+
   W.COCKPIT.MAINTENANCE_TASKS = [
     { id: 'm1', priority: 'P0', title: '排空原玻璃水，换 -25°C / -35°C 防冻玻璃水', desc: '长沙 0°C 水到香格里拉/梅里会冻裂管路，顺手多备 1~2 瓶放后备箱。' },
     { id: 'm2', priority: 'P0', title: '查 21 寸四条轮胎状态（老款前后同宽 265/45 R21）', desc: '查花纹深度、鼓包、扎钉与冷胎胎压，顺问技师后轮装防滑链的轮拱间隙。' },
@@ -3473,7 +4030,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 
   function createDefaultState() {
     return {
-      v: 6,
+      v: 10,
       tpl: 'A',
       settings: clone(DEFAULT_SETTINGS),
       days: buildTemplate('A'),
@@ -3481,14 +4038,15 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       maintDone: {},
       pretripDone: {},
       shotDone: {},
+      alertDone: {},
       amapPoi: {},
-      log: [{ t: Date.now(), m: '初始化 v0.6（12/12 泸沽湖对账版）：4个小荷包累计净支出 ¥6,080.35 / 余额 ¥6,919.65；已同步12/10经期实况、12/15婚拍、12/16选片、12/17玉龙雪山（已出票¥480）' }]
+      log: [{ t: Date.now(), m: '升级 v1.0 夫妻直观中台（12/12 泸沽湖实况）：4个小荷包实花 ¥6,080.35 / 余额 ¥6,919.65，全程预估 ¥18,481（结余 ¥1,519）' }]
     };
   }
 
   function normalizeState(raw) {
     const def = createDefaultState();
-    if (!raw || !Array.isArray(raw.days) || (raw.v || 0) < 6) return def;
+    if (!raw || !Array.isArray(raw.days) || (raw.v || 0) < 10) return def;
     const s = Object.assign(def, raw);
     s.settings = Object.assign(clone(DEFAULT_SETTINGS), raw.settings || {});
     if (!Array.isArray(s.gearStatus) || s.gearStatus.length !== W.COCKPIT.GEAR_ITEMS.length) {
@@ -3497,6 +4055,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     s.maintDone = s.maintDone || {};
     s.pretripDone = s.pretripDone || {};
     s.shotDone = s.shotDone || {};
+    s.alertDone = s.alertDone || {};
     s.amapPoi = s.amapPoi || {};
     s.log = s.log || [];
     return s;
@@ -3532,7 +4091,8 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     const depuffEnd = depuffN > 0 ? addDays(pE, depuffN) : null;
     const bestShootFrom = addDays(pE, depuffN + 1);
 
-    const todayStr = ymd(new Date());
+    const todayStr = (W.COCKPIT.LIVE_LEDGER && W.COCKPIT.LIVE_LEDGER.todayDate) || ymd(new Date());
+    const todayDt = parseDate(todayStr);
     const rows = [];
     let maxSleep = 0, maxPeakSoFar = 0;
     const tot = {
@@ -3574,7 +4134,14 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       if (pA >= 4000 && maxPeakSoFar < 3000 && d.block !== 'toMeili') issues.push({ level: 'warn', msg: '首次冲 4,000m+ 前建议先完成 3,000m 级白天热身。' });
       if (inPeriod && pA >= 4000) issues.push({ level: 'warn', msg: '经期内上 4,000m+ 高海拔，量力而行。' });
 
-      rows.push({ d, i, date, dateStr, km, hwKm, drive, energy, toll, hotel, tickets, arrive, inPeriod, periodDayNo, inDepuff, issues, isToday: dateStr === todayStr });
+      const daysFromToday = Math.round((date - todayDt) / 86400000);
+      rows.push({
+        d, i, date, dateStr, km, hwKm, drive, energy, toll, hotel, tickets, arrive,
+        inPeriod, periodDayNo, inDepuff, issues,
+        isToday: dateStr === todayStr,
+        isDone: daysFromToday < 0,
+        daysFromToday
+      });
       maxSleep = Math.max(maxSleep, sA);
       maxPeakSoFar = Math.max(maxPeakSoFar, pA);
       tot.km += km; tot.hwKm += hwKm; tot.drive += drive; tot.energy += energy; tot.toll += toll; tot.hotel += hotel; tot.tickets += tickets; tot.teacherSaved += tSaved;
@@ -3626,7 +4193,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   const { createApp, ref, reactive, computed, watch, nextTick, onMounted, onUnmounted } = W.Vue;
   const L = W.L;
   const echarts = W.echarts;
-  const { POIS, TEMPLATES, SPIRITUAL_GEMS, FILM_ACTS, CCS_TRACKS, MAINTENANCE_TASKS: MAINT, PRETRIP_TASKS: PRETRIP, GEAR_ITEMS: GEAR, GEO_SW_CHINA, API, AMAP, MEDIA, ENGINE: E } = W.COCKPIT;
+  const { POIS, TEMPLATES, LIVE_LEDGER, SPIRITUAL_GEMS, FILM_ACTS, CCS_TRACKS, MAINTENANCE_TASKS: MAINT, PRETRIP_TASKS: PRETRIP, GEAR_ITEMS: GEAR, GEO_SW_CHINA, API, AMAP, MEDIA, ENGINE: E } = W.COCKPIT;
 
   const DAY_COLORS = [
     '#00d4ff', '#38bdf8', '#10b981', '#34d399', '#818cf8', '#f472b6',
@@ -3646,30 +4213,31 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   ];
 
   const TABS = [
-    { id: 'cockpit', icon: '🎛️', short: '驾驶舱',   label: '数据驾驶舱' },
-    { id: 'days',    icon: '📅', short: '路书',     label: '动态路书' },
-    { id: 'film',    icon: '🎬', short: '婚礼大片', label: '婚礼大片 · 陈楚生' },
-    { id: 'finance', icon: '💰', short: '财务',     label: '财务遥测' },
-    { id: 'prep',    icon: '⛩️', short: '秘境/行前', label: '秘境 · 行前' },
-    { id: 'sys',     icon: '📡', short: '设置',     label: '高德 · 系统' }
+    { id: 'cockpit', icon: '🧭', short: '今日总览', label: '今日总览' },
+    { id: 'finance', icon: '💰', short: '钱包账本', label: '钱包 · 账本' },
+    { id: 'days',    icon: '📅', short: '每日路书', label: '每日路书' },
+    { id: 'film',    icon: '🎬', short: '婚礼大片', label: '婚礼大片' },
+    { id: 'prep',    icon: '🏔️', short: '攻略备忘', label: '秘境 · 备忘' },
+    { id: 'sys',     icon: '⚙️', short: '设置',     label: '高德 · 设置' }
   ];
 
   const REGION_FILTERS = [
     { id: 'all',       label: '全部行程' },
-    { id: 'transit',   label: '🚗 去/返程' },
-    { id: 'dali',      label: '🌿 大理 4 晚' },
-    { id: 'lijiang',   label: '💍 丽江婚拍' },
+    { id: 'lugu',      label: '📍 泸沽湖 3 晚' },
+    { id: 'lijiang',   label: '💍 丽江婚拍·雪山' },
     { id: 'shangrila', label: '🏔️ 香格里拉·梅里' },
-    { id: 'lugu',      label: '🌊 泸沽湖' }
+    { id: 'dali',      label: '✅ 大理 3 晚' },
+    { id: 'transit',   label: '🚗 去/返程高速' }
   ];
 
   const QUICK_VIEWS = [
-    { id: 'all',      label: '全程',         bounds: [[24.4, 98.3], [28.9, 113.5]] },
+    { id: 'yunnan',   label: '云南环线',     bounds: [[24.8, 98.4], [28.7, 101.3]] },
+    { id: 'lugu',     label: '📍 泸沽湖',    center: [27.72, 100.79], zoom: 12 },
+    { id: 'lijiang',  label: '💍 丽江·雪山', center: [26.96, 100.22], zoom: 11 },
+    { id: 'meili',    label: '🏔️ 香格里拉·梅里', center: [28.12, 99.32], zoom: 9 },
+    { id: 'dali',     label: '大理洱海',     center: [25.68, 100.17], zoom: 12 },
     { id: 'anshun',   label: '安顺西',       center: [26.258, 105.878], zoom: 11 },
-    { id: 'dali',     label: '大理·有风',    center: [25.68, 100.17],   zoom: 12 },
-    { id: 'lijiang',  label: '丽江·青慕白',  center: [26.96, 100.22],   zoom: 11 },
-    { id: 'meili',    label: '香格里拉·梅里', center: [28.12, 99.32],   zoom: 9 },
-    { id: 'lugu',     label: '泸沽湖',       center: [27.72, 100.79],   zoom: 12 }
+    { id: 'all',      label: '湘滇全程',     bounds: [[24.4, 98.3], [28.9, 113.5]] }
   ];
 
   const NEARBY_TOOLS = [
@@ -3690,8 +4258,11 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       const state = reactive(E.createDefaultState());
       const tab = ref('cockpit');
       const mapStyle = ref('cyber');
-      const activeDayIdx = ref(0);
+      const activeDayIdx = ref(5);
       const regionFilter = ref('all');
+      const txPocketFilter = ref('all');
+      const txTagFilter = ref('all');
+      const txQuery = ref('');
       const compactDays = ref(false);
       const expandedUids = reactive({});
       const backendMode = ref('checking');
@@ -3726,6 +4297,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       let chartAlt = null;
       let chartDrive = null;
       let chartDonut = null;
+      let chartPockets = null;
 
       function notify(msg) {
         toastMsg.value = msg;
@@ -3752,11 +4324,87 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       });
 
       const countdownText = computed(() => {
+        const rows = plan.value.rows;
+        const idx = rows.findIndex(r => r.isToday);
+        if (idx >= 0) return `Day ${idx + 1} / ${rows.length} · ${LIVE_LEDGER.location}`;
         const diff = Math.ceil((E.parseDate(state.settings.startDate) - new Date()) / 86400000);
         if (diff > 0) return `距出发还剩 ${diff} 天`;
-        if (diff === 0) return '今天出发！';
-        return `行程第 ${Math.min(state.days.length, -diff + 1)} 天`;
+        return `共 ${rows.length} 天行程`;
       });
+
+      const todayRow = computed(() => plan.value.rows.find(r => r.isToday) || plan.value.rows[0]);
+      const tripProgress = computed(() => {
+        const rows = plan.value.rows;
+        const doneCount = rows.filter(r => r.isDone).length;
+        const todayIdx = rows.findIndex(r => r.isToday);
+        const dayNo = todayIdx >= 0 ? todayIdx + 1 : 1;
+        const pct = Math.round((dayNo / Math.max(1, rows.length)) * 100);
+        const shootRow = rows.find(r => (r.d.tags || []).includes('wedding-shoot'));
+        const yulongRow = rows.find(r => r.dateStr === '2026-12-17');
+        return {
+          dayNo, totalDays: rows.length, doneCount, remainDays: Math.max(0, rows.length - dayNo), pct,
+          daysToShoot: shootRow ? Math.max(0, shootRow.daysFromToday) : 3,
+          daysToYulong: yulongRow ? Math.max(0, yulongRow.daysFromToday) : 5
+        };
+      });
+
+      const ledgerSummary = computed(() => {
+        const ps = LIVE_LEDGER.pockets;
+        const spent = ps.reduce((a, p) => a + p.spent, 0);
+        const balance = ps.reduce((a, p) => a + p.balance, 0);
+        const estRemain = ps.reduce((a, p) => a + p.estRemain, 0);
+        const estTotal = LIVE_LEDGER.weddingBudget + spent + estRemain;
+        const estSave = LIVE_LEDGER.totalCap - estTotal;
+        const pctUsed = Math.round((spent / LIVE_LEDGER.pocketsCap) * 1000) / 10;
+        const pctAll = Math.round((estTotal / LIVE_LEDGER.totalCap) * 1000) / 10;
+        return { spent, balance, estRemain, estTotal, estSave, pctUsed, pctAll };
+      });
+
+      const txTags = computed(() => {
+        const set = new Set();
+        LIVE_LEDGER.transactions.forEach(t => {
+          if (txPocketFilter.value === 'all' || t.pocket === txPocketFilter.value) set.add(t.tag);
+        });
+        return Array.from(set);
+      });
+
+      const filteredTx = computed(() => {
+        const q = (txQuery.value || '').trim().toLowerCase();
+        return LIVE_LEDGER.transactions.filter(t => {
+          if (txPocketFilter.value !== 'all' && t.pocket !== txPocketFilter.value) return false;
+          if (txTagFilter.value !== 'all' && t.tag !== txTagFilter.value) return false;
+          if (q && !(t.title + ' ' + t.note + ' ' + t.tag + ' ' + t.payer + ' ' + t.date).toLowerCase().includes(q)) return false;
+          return true;
+        });
+      });
+
+      const filteredTxSum = computed(() => filteredTx.value.reduce((a, t) => a + (+t.amount || 0), 0));
+
+      function pocketMeta(id) {
+        return LIVE_LEDGER.pockets.find(p => p.id === id) || { icon: '💰', name: id, color: '#00d4ff' };
+      }
+
+      function jumpToPocket(pocketId) {
+        txPocketFilter.value = pocketId;
+        txTagFilter.value = 'all';
+        tab.value = 'finance';
+        nextTick(() => {
+          const el = document.getElementById('tx-ledger-anchor');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      function jumpMilestone(ms) {
+        const v = QUICK_VIEWS.find(q => q.id === ms.view);
+        if (v) flyPreset(v);
+        notify(`已定位至「${ms.label}」（${ms.date}）`);
+      }
+
+      function toggleAlert(id) {
+        state.alertDone = state.alertDone || {};
+        state.alertDone[id] = !state.alertDone[id];
+        persist(`${state.alertDone[id] ? '已核实' : '取消核实'}账单提醒：${id}`);
+      }
 
       const maintDoneCount = computed(() => MAINT.filter(m => state.maintDone[m.id]).length);
       const pretripDoneCount = computed(() => PRETRIP.filter(p => state.pretripDone[p.id]).length);
@@ -4068,8 +4716,9 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         if (tab.value === 'cockpit') {
           chartGauge = initOrReuse(chartGauge, 'chart-gauge');
           if (chartGauge) {
-            const pct = Math.round((t.total / cap) * 1000) / 10;
-            const col = t.left < 0 ? '#f43f5e' : (t.left < 500 ? '#f59e0b' : (isLight ? '#0284c7' : '#00d4ff'));
+            const ls = ledgerSummary.value;
+            const pct = ls.pctAll;
+            const col = ls.estSave < 0 ? '#f43f5e' : (ls.estSave < 500 ? '#f59e0b' : (isLight ? '#059669' : '#10b981'));
             chartGauge.setOption({
               series: [{
                 type: 'gauge', startAngle: 205, endAngle: -25, min: 0, max: 110, radius: '92%', center: ['50%', '58%'],
@@ -4079,13 +4728,13 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
                 title: { offsetCenter: [0, '28%'], color: txtCol, fontSize: 12 },
                 detail: {
                   offsetCenter: [0, '-6%'], valueAnimation: true,
-                  formatter: () => `{v|${E.fmtYuan(t.total)}}\n{s|结余 ${E.fmtYuan(t.left)} (${pct}%)}`,
+                  formatter: () => `{v|${E.fmtYuan(ls.estTotal)}}\n{s|稳省 ${E.fmtYuan(ls.estSave)} (${pct}%)}`,
                   rich: {
                     v: { fontSize: 22, fontWeight: 800, color: isLight ? '#0f2238' : '#fff', fontFamily: 'JetBrains Mono, monospace', lineHeight: 28 },
-                    s: { fontSize: 11.5, color: t.left < 0 ? '#e11d48' : (isLight ? '#059669' : '#6ee7b7'), lineHeight: 20 }
+                    s: { fontSize: 11.5, color: ls.estSave < 0 ? '#e11d48' : (isLight ? '#059669' : '#6ee7b7'), lineHeight: 20 }
                   }
                 },
-                data: [{ value: Math.min(110, pct), name: `红线上限 ${E.fmtYuan(cap)}` }]
+                data: [{ value: Math.min(110, pct), name: `¥20,000 红线（含婚拍¥7K）` }]
               }]
             }, true);
             chartGauge.resize();
@@ -4160,18 +4809,43 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         }
 
         if (tab.value === 'finance') {
+          chartPockets = initOrReuse(chartPockets, 'chart-pockets');
+          if (chartPockets) {
+            const ps = LIVE_LEDGER.pockets;
+            chartPockets.setOption({
+              backgroundColor: 'transparent',
+              tooltip: {
+                trigger: 'axis', axisPointer: { type: 'shadow' },
+                backgroundColor: 'rgba(9,17,32,0.95)', borderColor: 'rgba(0,212,255,0.4)', textStyle: { color: '#eef6ff', fontSize: 12 }
+              },
+              legend: { top: 0, textStyle: { color: txtCol, fontSize: 11.5 } },
+              grid: { left: 52, right: 16, top: 38, bottom: 28 },
+              xAxis: { type: 'category', data: ps.map(p => p.icon + ' ' + p.name), axisLine: { lineStyle: { color: gridCol } }, axisLabel: { color: txtCol, fontSize: 11.5, fontWeight: 700 } },
+              yAxis: { type: 'value', splitLine: { lineStyle: { color: gridCol } }, axisLabel: { color: mutedCol, fontSize: 10.5, formatter: '¥{value}' } },
+              series: [
+                { name: '已实花 (12/12止)', type: 'bar', stack: 'tot', barMaxWidth: 38, itemStyle: { color: '#00d4ff', borderRadius: [0, 0, 4, 4] }, data: ps.map(p => Math.round(p.spent)) },
+                { name: '后续预估再花', type: 'bar', stack: 'tot', barMaxWidth: 38, itemStyle: { color: '#f59e0b' }, data: ps.map(p => Math.round(p.estRemain)) },
+                { name: '预计最终结余', type: 'bar', stack: 'tot', barMaxWidth: 38, itemStyle: { color: '#10b981', borderRadius: [6, 6, 0, 0] }, data: ps.map(p => Math.max(0, Math.round(p.budget - p.spent - p.estRemain))) }
+              ]
+            }, true);
+            chartPockets.resize();
+          }
+
           chartDonut = initOrReuse(chartDonut, 'chart-donut');
           if (chartDonut) {
-            const cats = budgetCategories.value;
+            const realCats = [
+              { name: '💍 婚纱照专项', val: LIVE_LEDGER.weddingBudget, color: '#f43f5e' },
+              ...LIVE_LEDGER.pockets.map(p => ({ name: p.icon + ' ' + p.name, val: Math.round(p.spent + p.estRemain), color: p.color }))
+            ];
             chartDonut.setOption({
               backgroundColor: 'transparent',
-              tooltip: { trigger: 'item', backgroundColor: 'rgba(9,17,32,0.95)', borderColor: 'rgba(0,212,255,0.4)', textStyle: { color: '#eef6ff', fontSize: 12 }, formatter: p => `<b>${p.name}</b><br/>¥${p.value.toLocaleString('zh-CN')}（${p.percent}%）` },
+              tooltip: { trigger: 'item', backgroundColor: 'rgba(9,17,32,0.95)', borderColor: 'rgba(0,212,255,0.4)', textStyle: { color: '#eef6ff', fontSize: 12 }, formatter: p => `<b>${p.name}</b><br/>预计全程 ¥${p.value.toLocaleString('zh-CN')}（${p.percent}%）` },
               series: [{
-                type: 'pie', radius: ['45%', '68%'], center: ['50%', '50%'],
-                itemStyle: { borderRadius: 6, borderColor: isLight ? '#fff' : '#0d172a', borderWidth: 2 },
-                label: { formatter: '{b}\n¥{c}', color: txtCol, fontSize: 11 },
+                type: 'pie', radius: ['46%', '70%'], center: ['50%', '50%'],
+                itemStyle: { borderRadius: 7, borderColor: isLight ? '#fff' : '#0d172a', borderWidth: 2 },
+                label: { formatter: '{b}\n¥{c}', color: txtCol, fontSize: 11.5 },
                 labelLine: { length: 10, length2: 10, lineStyle: { color: mutedCol } },
-                data: cats.map(c => ({ name: c.name, value: c.val, itemStyle: { color: c.color } }))
+                data: realCats.map(c => ({ name: c.name, value: c.val, itemStyle: { color: c.color } }))
               }]
             }, true);
             chartDonut.resize();
@@ -4196,7 +4870,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         nextTick(() => { initLeaflet(); renderCharts(); renderCinemaCanvas(); });
         window.addEventListener('resize', () => {
           if (leafMap) leafMap.invalidateSize();
-          [chartGauge, chartAlt, chartDrive, chartDonut].forEach(c => c && c.resize());
+          [chartGauge, chartAlt, chartDrive, chartDonut, chartPockets].forEach(c => c && c.resize());
         });
       });
 
@@ -4374,23 +5048,23 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         rd.readAsText(f); ev.target.value = '';
       }
       function resetAll() {
-        if (!confirm('恢复 v0.6 实况锁定方案 A？')) return;
+        if (!confirm('恢复 v1.0 实况锁定方案 A？')) return;
         const k = state.settings.amapKey; Object.assign(state, E.createDefaultState()); state.settings.amapKey = k;
-        applyTheme('dark'); persist('恢复 v0.6 实况锁定方案 A'); renderLeafletLayers(); notify('已重置');
+        applyTheme('dark'); persist('恢复 v1.0 实况锁定方案 A'); renderLeafletLayers(); notify('已重置');
       }
 
       return {
-        state, tab, mapStyle, activeDayIdx, regionFilter, compactDays, expandedUids, backendMode, lastSavedAt, toastMsg, calRunning, calLogs, editModal,
+        state, tab, mapStyle, activeDayIdx, regionFilter, txPocketFilter, txTagFilter, txQuery, compactDays, expandedUids, backendMode, lastSavedAt, toastMsg, calRunning, calLogs, editModal,
         cinemaPlaying, cinemaSec, cinemaSpeed, offlineAudioOn, activeTrackId, activeTrack, neteaseEmbedSrc, neteaseKey, localAudioUrl, localAudioName, localAudioEl,
         currentAct, currentCue,
-        TABS, REGION_FILTERS, POIS, TEMPLATES, SPIRITUAL_GEMS, FILM_ACTS, CCS_TRACKS, MAINT, PRETRIP, PERIOD_OPTIONS, QUICK_VIEWS, NEARBY_TOOLS, DAY_COLORS, TEACHER_LABEL, GEAR_LABELS,
-        plan, filteredRows, countdownText, maintDoneCount, pretripDoneCount, shotStats, gearGroups, gearCounts, budgetCategories,
-        fmtYuan: E.fmtYuan, fmtExact: E.fmtExact, md: E.md, mdWeek: E.mdWeek, hm: E.hm, round1: E.round1, ticketCost: E.ticketCost,
+        TABS, REGION_FILTERS, POIS, TEMPLATES, LIVE_LEDGER, SPIRITUAL_GEMS, FILM_ACTS, CCS_TRACKS, MAINT, PRETRIP, PERIOD_OPTIONS, QUICK_VIEWS, NEARBY_TOOLS, DAY_COLORS, TEACHER_LABEL, GEAR_LABELS,
+        plan, filteredRows, todayRow, tripProgress, ledgerSummary, txTags, filteredTx, filteredTxSum, countdownText, maintDoneCount, pretripDoneCount, shotStats, gearGroups, gearCounts, budgetCategories,
+        fmtYuan: E.fmtYuan, fmtExact: E.fmtExact, md: E.md, mdWeek: E.mdWeek, hm: E.hm, round1: E.round1, ticketCost: E.ticketCost, pocketMeta,
         navUrl: (n, kw, c) => AMAP.navUrl(state, n, kw, c),
         isLivePoi: (kw, c) => !!AMAP.amapOf(state, kw, c),
         nearbyUrl: AMAP.nearbyUrl,
         neteasePageUrl: MEDIA.neteasePageUrl, qqSearchUrl: MEDIA.qqSearchUrl,
-        setTab, gotoDay, toggleExpand, toggleTheme, applyMapStyle, flyPreset, focusDayOnMap,
+        setTab, gotoDay, jumpToPocket, jumpMilestone, toggleAlert, toggleExpand, toggleTheme, applyMapStyle, flyPreset, focusDayOnMap,
         toggleCinemaPlay, playAct, playTrack, toggleOfflineAudio, onLocalAudioPick, renderCinemaCanvas,
         selectPeriodStart, switchTemplate, delayDay, moveDay, deleteDay, openEdit, saveEdit,
         toggleTicket, cycleTeacherDisc, setGearStatus, toggleMaint, togglePretrip, toggleShot, onSettingChange,
