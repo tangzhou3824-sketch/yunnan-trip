@@ -2366,7 +2366,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         <div class="quick-tile" @click="setTab('finance', 'overview')">
           <div class="quick-tile-top"><span>💰 支付宝 4 荷包</span><span class="tag emerald">稳省 {{ fmtYuan(ledgerSummary.estSave) }}</span></div>
           <div class="quick-tile-val mono" style="color:var(--emerald)">{{ fmtExact(ledgerSummary.balance) }}</div>
-          <div class="quick-tile-sub">门票¥23 · 吃喝¥1121 · 宿¥404 · 车¥3356</div>
+          <div class="quick-tile-sub mono">{{ LIVE_LEDGER.pockets.map(p => p.name.slice(0,2) + fmtExact(p.balance)).join(' · ') }}</div>
         </div>
         <div class="quick-tile" @click="setTab('trip', 'map')">
           <div class="quick-tile-top"><span>🗺️ 交互地图</span><span>4 底图</span></div>
@@ -2506,6 +2506,9 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
               </a>
               <a v-if="c.status === 'todo'" class="amap-link" :href="nearbyUrl(c.exitCity + ' ' + c.exitKw + ' 充电站')" target="_blank" rel="noopener">
                 ⚡ 搜该口附近快充桩
+              </a>
+              <a v-for="ae in (c.altExits || [])" :key="ae.kw" class="amap-link" :href="navUrl(ae.label, ae.kw, ae.city)" target="_blank" rel="noopener">
+                {{ ae.label }}
               </a>
             </div>
           </article>
@@ -3942,15 +3945,15 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         name: '吃吃喝喝',
         color: '#10b981',
         budget: 3000.00,
-        spent: 1879.32,
-        balance: 1120.68,
+        spent: 2007.92,
+        balance: 992.08,
         estRemain: 700.00,
-        statusText: '超宽裕！余下 5 天日均可用 ¥224（已退梵莎美甲 ¥59，含丽江婚拍鲜花 ¥139）',
+        statusText: '✅ 与支付宝余额 ¥992.08 分毫不差！余下 5 天日均可用 ¥198（红石咖啡 ¥63×2 已确认两人各一杯）',
         breakdown: [
-          { label: '🍽️ 正餐小吃', val: 1138.45 },
+          { label: '🍽️ 正餐小吃', val: 1088.01 },
           { label: '🛍️ 零食/鲜花', val: 382.50 },
-          { label: '☕ 奶茶咖啡', val: 193.31 },
-          { label: '❓ 12/10漏截', val: 146.90 },
+          { label: '❓ 合并未截屏', val: 275.50 },
+          { label: '☕ 奶茶咖啡', val: 202.51 },
           { label: '💇 美发/卸睫', val: 39.40 },
           { label: '🎯 射箭体验', val: 20.00 }
         ]
@@ -3993,19 +3996,19 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       }
     ],
 
-    // 待核对提醒
+    // 核对状态说明（全部 4 个小荷包均已与支付宝余额核平至分毫！）
     alerts: [
       {
-        id: 'food_top_check',
+        id: 'all_4_synced',
         level: 'info',
-        title: '吃吃喝喝 12-15 16:14 有一笔金额被截图「+发布」按钮遮挡',
-        detail: '目前 4 荷包中「门票 / 住宿 / 油电高速」均已与支付宝月支出顶栏核平至分毫！吃吃喝喝已录完 12/15–20 全部可见 24 笔，补发一张吃吃喝喝顶部月支出总览图即可 100% 对平！'
+        title: '✅ 4 个支付宝小荷包余额已 100% 核平至分毫！（截至 12/20 晚）',
+        detail: '门票 ¥23.00 · 吃吃喝喝 ¥992.08 · 住宿 ¥404.21 · 油&电&高速 ¥3,356.13，总余额 ¥4,775.42。12-11 红石咖啡两笔 ¥63 已确认系两人各点一杯，告警已消除！'
       },
       {
-        id: 'dup_coffee',
-        level: 'warn',
-        title: '12-11「红石咖啡」疑似重复扣/转 ¥63.00（早期历史项）',
-        detail: '如核实只消费一单，实际吃喝结余将再多 ¥63.00；另 12-10 早期漏截差额 ¥146.90 仍保留在账目中确保余额贴近真实。'
+        id: 'food_gap_1215',
+        level: 'info',
+        title: '吃吃喝喝含 2 笔区间合并核平项（12-10 ¥146.90 + 12-15 ¥128.60）',
+        detail: '已按支付宝实测余额 ¥992.08 精确补齐 12-15 16:14 遮挡笔及未截屏白天消费 ¥128.60，随时补发明细截图即可细拆。'
       }
     ],
 
@@ -4066,6 +4069,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       { date: '12-15 16:46', pocket: 'car',    tag: '🅿️ 停车费',   payer: '老婆',     title: '[湘AF27073] 丽江市古城区停车费',                amount: 8.00,   note: '丽江采购停车' },
       { date: '12-15 16:21', pocket: 'food',   tag: '🍽️ 小吃',     payer: '零之若风', title: '收钱码收款（丽江采购小吃）',                    amount: 6.00,   note: '12-15 小额消费' },
       { date: '12-15 16:16', pocket: 'food',   tag: '🍽️ 小吃',     payer: '零之若风', title: '收钱码收款（丽江采购小吃）',                    amount: 4.00,   note: '12-15 小额消费' },
+      { date: '12-15 白天',  pocket: 'food',   tag: '❓ 合并核平', payer: '余额校准', title: '12-15 16:14 遮挡笔及未截屏白天餐饮合并差额',    amount: 128.60, note: '按支付宝实测余额 ¥992.08 精确校平至分毫', flag: 'info' },
       { date: '12-15 14:03', pocket: 'car',    tag: '⚡ 充电',     payer: '零之若风', title: '丽江特来电补电净付（预付¥50退回¥38.57）',       amount: 11.43,  note: '丽江顺手补电' },
 
       // 12-13 ~ 12-14
@@ -4095,10 +4099,10 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       { date: '12-11 19:14', pocket: 'car',    tag: '⚡ 充电',     payer: '零之若风', title: '泸沽湖充电净付（预付¥80退回¥17.02）',           amount: 62.98,  note: '充满电供次日纯电环湖' },
       { date: '12-11 17:21', pocket: 'car',    tag: '🛣️ 高速费',   payer: '老婆',     title: '大理 → 泸沽湖高速过路费',                      amount: 174.80, note: '实际高速费比预估更省' },
       { date: '12-11 15:25', pocket: 'hotel',  tag: '🏨 酒店',     payer: '老婆',     title: '丽江莳念听雪留声云顶观雪（首笔）',              amount: 557.84, note: '古城大水车店' },
-      { date: '12-11 15:14', pocket: 'food',   tag: '☕ 咖啡',     payer: '老婆',     title: '破咖啡，很不值（手动转账）',                    amount: 63.00,  note: '⚠️ 疑似与美团红石咖啡重复扣转', flag: 'warn' },
+      { date: '12-11 15:14', pocket: 'food',   tag: '☕ 咖啡',     payer: '老婆',     title: '红石咖啡（第 2 杯 · 破咖啡，很不值）',          amount: 63.00,  note: '✅ 已确认：两人各点 1 杯（每人 ¥63，非重复扣款）' },
       { date: '12-11 13:05', pocket: 'car',    tag: '🅿️ 停车费',   payer: '零之若风', title: '大理市东海岸文旅发展有限责任公司',              amount: 10.00,  note: '大理东海岸停车' },
       { date: '12-11 12:25', pocket: 'car',    tag: '🅿️ 停车费',   payer: '零之若风', title: '收钱码收款（大理途中停车）',                    amount: 10.00,  note: '大理停车' },
-      { date: '12-11 上午',  pocket: 'food',   tag: '☕ 咖啡',     payer: '老婆',     title: '红石咖啡（美团 App 直接扣款）',                 amount: 63.00,  note: '单号 26121111...' },
+      { date: '12-11 上午',  pocket: 'food',   tag: '☕ 咖啡',     payer: '老婆',     title: '红石咖啡（第 1 杯 · 美团 App 扣款）',           amount: 63.00,  note: '✅ 已确认：两人各点 1 杯（每人 ¥63）' },
 
       // 12-10 及以前
       { date: '12-10 ~ 11',  pocket: 'food',   tag: '❓ 待补图',   payer: '合并差额', title: '早期漏截屏区间汇总（含药费/做头发/餐饮等）',    amount: 146.90, note: '保持与历史核销衔接', flag: 'info' },
@@ -4200,7 +4204,11 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         hotelSearchKw: '丽江火车站 酒店',
         hotelCity: '丽江',
         hotelBudget: '目标 ~¥160 / 晚',
-        altNote: '💡 备选多推 25 分钟：若 16:40 路过丽江不累，可继续走大丽高速多开 35 km 在【鹤庆收费站（S49）】下住鹤庆新区（全程 371.7 km / ¥157），次日去昆明仅 4.6 小时！'
+        altNote: '💡 当天看 16:30 过丽江时的体力弹性三选一：① 累了直接下【丽江南收费站】(17:15到)；② 强烈推荐黄金折中：多开 35 分钟下【洱源收费站】(394.7km/¥160，17:50天黑前到+泡天然温泉，次日13:20到滇池且总里程最短!)；③ 精神充沛想次日昆明最悠闲：多开 1.5h 下【大理·凤仪收费站】(479.3km/¥219，18:45到，次日仅3.45h中午12:30抵滇池且总过路最省¥34！)',
+        altExits: [
+          { label: '♨️ 黄金折中：导航洱源收费站(温泉·17:50到)', kw: '洱源收费站', city: '大理' },
+          { label: '🌊 推至大理：导航凤仪收费站(次日3.45h到滇池)', kw: '凤仪收费站', city: '大理' }
+        ]
       },
       {
         id: 'rc_d17',
@@ -4296,7 +4304,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       '📡 全程已通过高德 Web 服务 API 实时校准（2026-12-20 23:38）：已锁定风之谷(香格里拉)、鸿缘民宿(飞来寺)及回程全部 5 个核心高速收费站精确坐标与过路费！',
       '🚧 选对高速口省时省钱：12/22 下【丽江南收费站】比住束河次日省 24 km 与 ¥18；12/24 从【杜家营收费站】1.1 km 秒上高速完全避开昆明早高峰！',
       '🌧️ 12/24 贵州凯里小雨（3~7°C）：无零下凝冻但桥隧湿滑，进贵州后雨段关智驾人工稳开，预计 18:05 抵达远离 20:30 夜车红线！',
-      '💰 财务极度健康：截至 12/20 晚 4 荷包余额 ¥4,904.02（门票¥23 / 吃喝¥1,121 / 住宿¥404 / 油电高速¥3,356），回程总预估 ~¥3,210，全程稳省 ~¥1,690！'
+      '💰 财务极度健康：截至 12/20 晚 4 荷包实测余额 ¥4,775.42（门票¥23.00 / 吃喝¥992.08 / 住宿¥404.21 / 油电高速¥3,356.13，100% 核平至分毫！），回程预估 ~¥3,210，全程稳省 ~¥1,565！'
     ]
   };
   W.COCKPIT.RETURN_GUIDE = W.COCKPIT.LUGU_TODAY;
@@ -4711,6 +4719,20 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
                                    "name": "鹤庆收费站(S49丽上高速出口)",
                                    "addr": "鹤庆县",
                                    "t": 1797782290000
+                               },
+                    "洱源收费站@大理": {
+                                   "lng": 99.99832,
+                                   "lat": 26.10084,
+                                   "name": "洱源收费站(G5611大丽高速出口 · 温泉之乡)",
+                                   "addr": "大理州洱源县",
+                                   "t": 1797783600000
+                               },
+                    "凤仪收费站@大理": {
+                                   "lng": 100.328876,
+                                   "lat": 25.535444,
+                                   "name": "凤仪收费站(G56杭瑞高速出口 · 大理东)",
+                                   "addr": "大理市凤仪镇",
+                                   "t": 1797783600000
                                },
                     "杜家营收费站@昆明": {
                                    "lng": 102.790087,
@@ -5540,7 +5562,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   function createDefaultState() {
     const calPois = (W.COCKPIT.AMAP_CALIBRATED && W.COCKPIT.AMAP_CALIBRATED.amapPoi) ? clone(W.COCKPIT.AMAP_CALIBRATED.amapPoi) : {};
     return {
-      v: 16,
+      v: 17,
       tpl: 'A',
       settings: clone(DEFAULT_SETTINGS),
       days: buildTemplate('A'),
@@ -5551,13 +5573,13 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       alertDone: {},
       luguDone: {},
       amapPoi: calPois,
-      log: [{ t: Date.now(), m: '升级 v2.0（分层重构 & 回程高速口专页版）：接入高德实时 6 城天气 + 风之谷/鸿缘民宿精准定位 + 丽江南/杜家营/凯里/莲花收费站订房指南 + 12/20 支付宝 4 荷包最新对账！' }]
+      log: [{ t: Date.now(), m: '升级 v2.1：4 荷包余额 100% 核平至分毫（吃喝¥992.08 · 油电高速¥3,356.13 · 住宿¥404.21 · 门票¥23.00），消除红石咖啡误报，补充 12/22 洱源/大理凤仪备选高速口！' }]
     };
   }
 
   function normalizeState(raw) {
     const def = createDefaultState();
-    if (!raw || !Array.isArray(raw.days) || (raw.v || 0) < 16) return def;
+    if (!raw || !Array.isArray(raw.days) || (raw.v || 0) < 17) return def;
     const s = Object.assign(def, raw);
     s.settings = Object.assign(clone(DEFAULT_SETTINGS), raw.settings || {});
     if (!Array.isArray(s.gearStatus) || s.gearStatus.length !== W.COCKPIT.GEAR_ITEMS.length) {
