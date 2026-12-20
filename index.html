@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-  <title>云南自驾 · 夫妻旅途中台 (v1.4 · 丽江婚拍筹备 & 雪山晴天版)</title>
+  <title>云南自驾 · 夫妻旅途中台 (v1.5 · 梅里日照金山 & 4天松弛捧花返程版)</title>
   <style>
 /* required styles */
 
@@ -2160,16 +2160,16 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
             <span class="mono" style="color:var(--cyan);font-weight:700">{{ mdWeek(todayRow.date) }} · 睡 {{ todayRow.d.sleepAlt }}m</span>
           </div>
           <div>
-            <h2 class="hero-main-title">📍 明日 12/15 · 丽江一站式采购 & 养颜休整</h2>
+            <h2 class="hero-main-title">{{ todayRow.d.title }}</h2>
             <p class="hero-desc" style="margin:6px 0 0">{{ todayRow.d.notes }}</p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px">
-            <button class="btn sm cyan" @click="setTab('lugu')">🛍️ 明日婚拍&雪山采购清单 →</button>
+            <button class="btn sm cyan" @click="setTab('lugu')">🌄 12/21–25 梅里 & 4天返程总攻略 →</button>
             <a v-for="(s, si) in (todayRow.d.stops || [])" :key="si" class="amap-link" :href="navUrl(s.name, s.kw, s.city)" target="_blank" rel="noopener">
               🧭 {{ s.name }}
             </a>
             <a v-if="todayRow.d.stay" class="amap-link live" :href="navUrl(todayRow.d.stay.name, todayRow.d.stay.kw, todayRow.d.stay.city)" target="_blank" rel="noopener">
-              🏨 今晚住：丽江莳念·听雪留声
+              🏨 今晚住：{{ todayRow.d.stay.name }}
             </a>
           </div>
           <div class="hero-progress-wrap">
@@ -2183,30 +2183,31 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
           </div>
         </div>
 
-        <!-- 中：老婆专属经期与关键节点护航 -->
+        <!-- 中：梅里日照金山与 4 天松弛返程倒计时护航 -->
         <div class="hero-card care">
           <div class="hero-eyebrow">
-            <span style="color:var(--rose)">💍 婚拍 & 玉龙雪山双日大晴天护航！</span>
-            <span class="tag emerald">☀️ 16/17 双日全晴</span>
+            <span style="color:var(--rose)">🌄 梅里日照金山 & 4 天松弛捧花返程护航！</span>
+            <span class="tag emerald">✅ 方案 A 已锁定</span>
           </div>
           <div class="hero-countdown-row">
             <div class="cd-box">
-              <div class="cd-n mono" style="color:var(--rose)">1 天</div>
-              <div class="cd-l">12/16 大晴天拍婚纱</div>
+              <div class="cd-n mono" style="color:var(--rose)">{{ tripProgress.daysToFeilaisi }} 天</div>
+              <div class="cd-l">12/21 抵飞来寺</div>
             </div>
             <div class="cd-box">
-              <div class="cd-n mono" style="color:var(--amber)">{{ tripProgress.daysToYulong }} 天</div>
-              <div class="cd-l">12/17 玉龙雪山+选片</div>
+              <div class="cd-n mono" style="color:var(--amber)">{{ tripProgress.daysToSunrise }} 天</div>
+              <div class="cd-l">12/22 看金山启程</div>
             </div>
             <div class="cd-box">
-              <div class="cd-n mono" style="color:var(--cyan)">3 天</div>
-              <div class="cd-l">12/18 赴雪国香格里拉</div>
+              <div class="cd-n mono" style="color:var(--cyan)">{{ tripProgress.daysToHome }} 天</div>
+              <div class="cd-l">12/25 捧花回长沙</div>
             </div>
           </div>
           <div class="hero-desc">
-            ✅ 12/14 已选完婚纱+美甲美睫！明天 12/15 逛忠义市场买鲜花手捧花+药店买氧气瓶，22:00前早睡敷面膜；<b>12/17 选完片留宿丽江，避开香格里拉降雪夜车！</b>
+            🌄 12/21 晴转多云赴飞来寺，<b>12/22 看完日照金山 10:30–11:00 出发回丽江（17:15–17:50 到）</b> → 12/23 滇池+斗南买鲜花 → 12/24 凯里酸汤鱼（小雨慢开）→ 12/25 圣诞节捧花到家！
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn sm cyan" @click="setTab('lugu')">🌄 看返程精准时刻表 →</button>
             <button class="btn sm" @click="gotoDay(todayRow.d.uid)">查看今日路书 →</button>
             <button class="btn sm rose" @click="setTab('film')">🎬 婚礼大片 & 陈楚生</button>
           </div>
@@ -2279,14 +2280,14 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         </div>
       </div>
 
-      <!-- 3.5 高德官方 4 地未来 4 天实时天气预报条 -->
+      <!-- 3.5 沿途 4 地未来 4 天气象预报条（12/21–24 校验版） -->
       <div class="panel" style="margin-bottom:14px;border-color:rgba(56,189,248,0.3)" v-if="AMAP_CALIBRATED && AMAP_CALIBRATED.weather">
         <div class="panel-hd" style="margin-bottom:8px">
           <div>
-            <h2 class="panel-title">🌤️ 高德气象局 · 沿途 4 地官方 4 天天气预报</h2>
-            <p class="panel-sub">校准于 {{ AMAP_CALIBRATED.calibratedAt }} · 12/16 婚拍 & 12/17 玉龙雪山丽江双日全晴天！12/17 香格里拉/梅里降雪切勿摸黑赶路！</p>
+            <h2 class="panel-title">🌤️ 返程沿途 4 地最新天气预报（12/21 – 12/24）</h2>
+            <p class="panel-sub">校准于 {{ AMAP_CALIBRATED.calibratedAt }} · 梅里/丽江/昆明均无雨雪超适合看金山与逛斗南；⚠️ 12/24 贵州凯里小雨 (3~7°C) 桥隧湿滑请稳开！</p>
           </div>
-          <span class="tag emerald">✅ 高德 API 实时校准</span>
+          <span class="tag emerald">✅ 气象 & 高德双校验</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">
           <div v-for="cw in AMAP_CALIBRATED.weather" :key="cw.id" style="padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle)">
@@ -2333,7 +2334,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         <div class="panel stream-panel">
           <div class="panel-hd">
             <div>
-              <h2 class="panel-title">📅 16 天行程总览</h2>
+              <h2 class="panel-title">📅 {{ plan.rows.length }} 天行程总览</h2>
               <p class="panel-sub">点任意一天地图平滑飞跃定位 · 青色高亮为今天</p>
             </div>
             <button class="btn sm cyan" @click="setTab('days')">详细路书 →</button>
@@ -2415,8 +2416,8 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         <div class="panel">
           <div class="panel-hd">
             <div>
-              <h2 class="panel-title">🧩 返程节奏二选一（前半程完全锁定）</h2>
-              <p class="panel-sub">看完 12/20 梅里日照金山后，按两人精力自由选直返或舒缓返程</p>
+              <h2 class="panel-title">🧩 返程节奏二选一（默认锁定 4 天松弛捧花版）</h2>
+              <p class="panel-sub">12/22 看完梅里日照金山 10:30–11:00 出发后，默认 4 天舒缓逛昆明回长沙，也可随时切 3 天直返对照</p>
             </div>
           </div>
           <div class="plan-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
@@ -2436,34 +2437,34 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       </div>
     </section>
 
-    <!-- ==================== TAB 1.5: 🌊 明日 12/13 泸沽湖追晨雾与深度体验 ==================== -->
+    <!-- ==================== TAB 1.5: 🌄 12/21 赴梅里 & 12/22–25 四天松弛返程总指挥 ==================== -->
     <section v-if="tab === 'lugu'">
       <div class="lugu-hero">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
           <div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px">
               <span class="live-pill"><i></i> {{ LUGU_TODAY.dateLabel }}</span>
-              <span class="tag amber">🌫️ 黄金晨雾 {{ LUGU_TODAY.goldenHour }}</span>
-              <span class="tag emerald mono">已体验 {{ luguDoneCount }} / {{ luguStops.length }} 站</span>
+              <span class="tag amber">🌄 {{ LUGU_TODAY.goldenHour }}</span>
+              <span class="tag emerald mono">已打卡 {{ luguDoneCount }} / {{ luguStops.length }} 段</span>
             </div>
-            <h2 style="margin:0;font-size:20px;font-weight:800">🛍️ 明日丽江（12/15）婚拍+玉龙雪山一站式采购 & 香格里拉决策</h2>
+            <h2 style="margin:0;font-size:20px;font-weight:800">🌄 梅里日照金山 & 4 天松弛捧花返程精准时刻表（12/21–25）</h2>
             <p style="margin:5px 0 0;font-size:12.5px;color:var(--ink-secondary)">
               {{ LUGU_TODAY.direction }}
             </p>
           </div>
-          <a class="amap-link live" :href="navUrl(LUGU_TODAY.startHotel.name, LUGU_TODAY.startHotel.kw, LUGU_TODAY.startHotel.city)" target="_blank" rel="noopener">
-            🏠 导航回酒店：丽江莳念·听雪留声
+          <a class="amap-link live" :href="navUrl('飞来寺观景台', '飞来寺观景台', '迪庆')" target="_blank" rel="noopener">
+            🧭 一键高德导航：梅里飞来寺观景台
           </a>
         </div>
 
-        <!-- 1. 晨雾预测双日对比（明天 12/13 vs 后天 12/14） -->
+        <!-- 1. 返程两阶段气象与路况预警卡 -->
         <div class="lugu-mode-row" style="margin-top:12px">
           <div v-for="fg in LUGU_TODAY.fogForecast" :key="fg.day"
                style="padding:11px 13px;border-radius:13px;border:1px solid var(--border-subtle);background:rgba(255,255,255,0.035)"
                :style="{ borderColor: fg.level === 'high' ? 'rgba(16,185,129,0.5)' : 'rgba(245,158,11,0.4)' }">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
-              <b style="font-size:13.5px">🌫️ {{ fg.day }}</b>
-              <span class="tag" :class="fg.level === 'high' ? 'emerald' : 'amber'">晨雾概率 {{ fg.prob }}</span>
+              <b style="font-size:13.5px">{{ fg.day }}</b>
+              <span class="tag" :class="fg.level === 'high' ? 'emerald' : 'amber'">{{ fg.prob }}</span>
             </div>
             <div style="font-size:11.5px;color:var(--cyan);font-weight:700;margin-bottom:3px">{{ fg.weather }}</div>
             <div style="font-size:11.5px;color:var(--ink-secondary);line-height:1.45">{{ fg.verdict }}</div>
@@ -2471,7 +2472,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
           </div>
         </div>
 
-        <!-- 2. 追晨雾深度版 vs 无雾松弛版 切换 -->
+        <!-- 2. 完整 4 天返程 vs 近两日梅里专项 切换 -->
         <div class="lugu-mode-row">
           <button v-for="m in LUGU_TODAY.modes" :key="m.id" class="lugu-mode-btn" :class="{ active: luguMode === m.id }" @click="luguMode = m.id">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
@@ -2483,12 +2484,12 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         </div>
       </div>
 
-      <!-- 3. 猪槽船三大码头性价比精准对比 -->
+      <!-- 3. 返程 3 大核心枢纽一键高德导航 -->
       <div class="panel" style="margin-bottom:14px;border-color:rgba(0,212,255,0.32)">
         <div class="panel-hd" style="margin-bottom:10px">
           <div>
-            <h3 class="panel-title">📍 丽江 3 大高性价比采购点（明天一站买齐 · 点右侧直接导航）</h3>
-            <p class="panel-sub">鲜花选忠义市场（斗南直发）、镜框袜子暖宝宝选七星街、氧气瓶选市区正规药店（¥15–20/瓶比景区省 70%！）</p>
+            <h3 class="panel-title">📍 返程 3 大核心枢纽（高德实测里程/过路费 · 手机点一下直跳高德）</h3>
+            <p class="panel-sub">全程走 G56 杭瑞 → G60 沪昆成熟大高速，避开川滇黔北线大雾暗冰，日均仅 ~540 km 全程不赶夜车！</p>
           </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">
@@ -2499,7 +2500,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
                 <span class="tag cyan">{{ dk.dist }}</span>
               </div>
               <div style="font-size:12px;color:var(--amber);font-weight:700;margin:5px 0 3px">💰 {{ dk.price }}</div>
-              <div style="font-size:12px;color:var(--ink-primary);margin-bottom:4px">航线：{{ dk.route }}</div>
+              <div style="font-size:12px;color:var(--ink-primary);margin-bottom:4px">节奏：{{ dk.route }}</div>
               <div style="font-size:11.5px;color:var(--ink-secondary);line-height:1.45">{{ dk.pros }}</div>
             </div>
             <div>
@@ -2509,12 +2510,12 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         </div>
       </div>
 
-      <!-- 3.5 💝 明天除坐船看晨雾外 · 6 大情侣深度体验自选菜单 -->
+      <!-- 3.5 返程 6 项安全与体验核对打勾清单 -->
       <div class="panel" style="margin-bottom:14px;border-color:rgba(251,113,133,0.38)" v-if="LUGU_TODAY.coupleMenu">
         <div class="panel-hd" style="margin-bottom:10px">
           <div>
-            <h3 class="panel-title">✅ 婚纱照 & 玉龙雪山完整采购打勾清单（你的清单 + 必补防坑好物！）</h3>
-            <p class="panel-sub">买完一件点一下卡片直接打勾标记 ✅，确保 12/16 拍婚纱和 12/17 爬雪山万无一失！</p>
+            <h3 class="panel-title">✅ 梅里 & 4 天返程 6 项实操打勾清单（做完点卡片打勾 ✅）</h3>
+            <p class="panel-sub">涵盖后驱过白马雪山、日照金山防冻延时、丽江补电、滇池错峰+斗南鲜花保鲜及贵州小雨护航！</p>
           </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px">
@@ -2525,7 +2526,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
                 <b style="font-size:13.5px">{{ cm.icon }} {{ cm.title }}</b>
-                <span class="tag" :class="state.luguDone?.[cm.id] ? 'rose' : 'cyan'">{{ state.luguDone?.[cm.id] ? '❤️ 已选定' : '点选心愿' }}</span>
+                <span class="tag" :class="state.luguDone?.[cm.id] ? 'rose' : 'cyan'">{{ state.luguDone?.[cm.id] ? '✅ 已完成' : '点击打勾' }}</span>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:6px;margin:5px 0;font-size:11px">
                 <span class="tag amber">{{ cm.cost }}</span>
@@ -2543,7 +2544,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       </div>
 
       <div class="lugu-layout">
-        <!-- 左侧：明日深度体验时间轴 -->
+        <!-- 左侧：12/21–25 逐日精确时间轴 -->
         <div>
           <div v-for="(s, idx) in luguStops" :key="s.id" class="lugu-stop-card" :class="{ done: state.luguDone?.[s.id] }">
             <div class="lugu-num-badge" @click="toggleLuguStop(s.id, s.name)" :title="state.luguDone?.[s.id] ? '点击取消打卡' : '点击标记已完成'">
@@ -2570,17 +2571,17 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
               <p style="margin:8px 0 0;font-size:13px;color:var(--ink-primary);line-height:1.6">{{ s.highlight }}</p>
 
               <div class="lugu-tip-grid">
-                <div class="lugu-tip-pill">🚗 <b>行车与实操</b>：{{ s.carTip }}</div>
+                <div class="lugu-tip-pill">🚗 <b>行车与时间校核</b>：{{ s.carTip }}</div>
                 <div class="lugu-tip-pill" style="border-color:rgba(167,139,250,0.3)">{{ s.shotTip }}</div>
-                <div class="lugu-tip-pill" style="border-color:rgba(251,113,133,0.3)">🌸 <b>经期与保暖</b>：{{ s.careTip }}</div>
+                <div class="lugu-tip-pill" style="border-color:rgba(251,113,133,0.3)">✨ <b>舒适与保鲜</b>：{{ s.careTip }}</div>
               </div>
             </div>
           </div>
 
-          <!-- 顺路深度彩蛋 -->
+          <!-- 顺路亮点与切换提示 -->
           <div class="panel">
             <div class="panel-hd" style="margin-bottom:8px">
-              <div><h3 class="panel-title">✨ 明日深度小彩蛋（随性选玩）</h3></div>
+              <div><h3 class="panel-title">✨ 沿途顺路亮点 & 机动备选</h3></div>
             </div>
             <div style="display:grid;gap:8px">
               <div v-for="b in LUGU_TODAY.bonuses" :key="b.name" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle)">
@@ -2594,13 +2595,13 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
           </div>
         </div>
 
-        <!-- 右侧：专属带编号泸沽湖点位图 + 4 条护航铁律 -->
+        <!-- 右侧：专属返程编号路线图 + 4 条高德与冬季安全铁律 -->
         <div style="display:grid;gap:14px">
           <div class="panel" style="padding:12px">
             <div class="panel-hd" style="margin-bottom:8px">
               <div>
-                <h3 class="panel-title">🗺️ 明日 12/15 丽江采购动线图（点圆点一键导航）</h3>
-                <p class="panel-sub">红标「宿」= 丽江莳念 · 蓝标 ①–④ = 药店/忠义市场/七星街采购动线 · 绿标 ✓ = 已完成</p>
+                <h3 class="panel-title">🗺️ 12/21–25 梅里 → 长沙返程动线图（点圆点一键导航）</h3>
+                <p class="panel-sub">红标「起」= 香格里拉 · 蓝标 ①–⑤ = 飞来寺/丽江/斗南/凯里/长沙 · 绿标 ✓ = 已完成</p>
               </div>
             </div>
             <div id="lugu-map"></div>
@@ -2608,7 +2609,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 
           <div class="panel" style="border-color:rgba(251,113,133,0.35)">
             <div class="panel-hd" style="margin-bottom:8px">
-              <h3 class="panel-title">🚨 婚拍、雪山与香格里拉 4 条核心决策铁律</h3>
+              <h3 class="panel-title">🚨 高德校准说明 & 4 条返程安全铁律</h3>
             </div>
             <div style="display:grid;gap:8px">
               <div v-for="(tip, ti) in LUGU_TODAY.careChecklist" :key="ti" class="lugu-tip-pill" style="font-size:12.5px;color:var(--ink-primary)">
@@ -3664,120 +3665,148 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       ],
       notes: '✅【强烈推荐多住的这 1 晚太值了！】① 彻底不赶路，睡饱后纯电漫游雪后纳帕海和松赞林寺，把 3,280m 海拔稳稳适应好；② 多给 12/17 降雪的 G214 白马雪山留一天融冰清雪时间，顺便在香格里拉打听路况决定要不要备后轮防滑链，明天赴梅里安全系数拉满！'
     },
+    shangri3: {
+      region: 'shangrila',
+      title: '✅ 12/20 · 香格里拉/迪庆休整养精蓄锐（明日赴梅里飞来寺！）',
+      route: ['shangrila', 'napahai', 'shangrila'],
+      km: 30, hwKm: 0, drive: 0.8, depart: '10:30', extra: 4.5, elec: 1.0,
+      sleepAlt: 3280, peakAlt: 3300,
+      stops: [st('shangrila', '独克宗古城慢逛 · 满油满电备战白马雪山')],
+      stay: stay('shangrila', '香格里拉 / 迪庆休整住宿（地暖供氧）', 'B', 200, '独克宗古城 供氧 酒店', '迪庆', true),
+      tickets: [], tags: ['rest'],
+      weather: '休整日 · 明日梅里晴转多云 -5~8°C，无降雪！',
+      shots: [],
+      notes: '✅【12/20 晚更新】今晚提前确认明晚（12/21）飞来寺正面雪山观景供氧房，给问界 M7 加满 95# 油并保持电量 50%+，明早 09:30 从容出发走 G214 赴飞来寺！'
+    },
     toMeili: {
       region: 'shangrila',
-      title: '12/20 · 香格里拉 → ⛩️ 东竹林寺 → 白马雪山 → 梅里飞来寺（迪庆第 3 晚！）',
+      title: '🏔️ 12/21 · 香格里拉 → ⛩️ 东竹林寺 → 白马雪山 → 梅里飞来寺',
       route: ['shangrila', 'dongzhulin', 'baima', 'feilaisi'],
-      km: 175, hwKm: 0, drive: 3.3, depart: '09:30', extra: 3.0, elec: 0.3,
+      km: 175, hwKm: 0, drive: 3.3, depart: '09:30', extra: 2.8, elec: 0.3,
       sleepAlt: 3450, peakAlt: 4292,
       stops: [
         st('dongzhulin', '⛩️ 东竹林寺（G214 零绕路深山修行大寺）'),
         st('baima', '白马雪山隧道/垭口（正午化冰时段通过）'),
-        st('feilaisi', '梅里雪山·飞来寺观景')
+        st('feilaisi', '梅里雪山·飞来寺观景台')
       ],
       stay: stay('feilaisi', '飞来寺 · 正对梅里十三峰观景房（地暖+供氧，待订）', 'A', 400, '飞来寺 观景 酒店', '迪庆', false),
       tickets: [], tags: [],
-      weather: '-9°C ~ 5°C · 雪后初晴日照金山超高概率！',
+      weather: '☀️ 晴转多云 -5°C ~ 8°C · 无雨雪，路况友好！',
       shots: [
         sh('s_ml_2', 'Act IV', '12:00 东竹林寺', '雪域深山红墙经幡光影空镜（轻声恭敬，勿拍殿内及修行僧正面）', '4K 30fps · 稳定慢推')
       ],
-      notes: '高德实测仅 174.6km / 3.32h / 过路费 ¥0！满油 + 保电 50% 走 G214，奔子栏零绕路探访【东竹林寺】，正午暖阳化冰时段稳稳过白马雪山（后驱调低动能回收、人工驾驶），傍晚入住飞来寺正面观景房免 ¥120 门票！'
+      notes: '高德 API 实测 174.6 km / 净驾 3.32 h / 过路费 ¥0！09:30 满油 + 保电 50% 走 G214，奔子栏零绕路探访【东竹林寺】，正午 12:00–14:30 暖阳化冰时段稳过白马雪山（后驱调低动能回收、人工驾驶），约 15:30–16:00 抵飞来寺入住观景房！'
     },
     meiliBack: {
       region: 'shangrila',
-      title: '🌄 12/21 · 梅里雪山日照金山 → 返回丽江 / 鹤庆休整',
+      title: '🌄 12/22 · 返程 D1：梅里日照金山 → 10:30–11:00 出发 → 丽江/鹤庆休整',
       route: ['feilaisi', 'p_shangrila', 'shuhe'],
-      km: 340, hwKm: 170, drive: 4.9, depart: '10:00', extra: 1.5, elec: 0.3,
+      km: 340, hwKm: 147, drive: 5.3, depart: '10:30', extra: 1.5, elec: 0.3,
       sleepAlt: 2450, peakAlt: 4292,
-      stops: [],
-      stay: stay('shuhe', '丽江 / 鹤庆顺路带快充中转酒店（待订）', 'B', 160, '丽江 酒店', '丽江', false),
-      tickets: [], tags: [],
-      weather: '清晨 -9°C（日出约 07:55）',
+      stops: [st('feilaisi', '🌄 07:55 梅里日照金山（10:30–11:00 观景台启程）')],
+      stay: stay('shuhe', '丽江 / 鹤庆高速口顺路快充酒店（待订）', 'B', 160, '丽江 酒店', '丽江', false),
+      tickets: [], tags: ['drive'],
+      weather: '梅里多云 -3~10°C → 丽江多云 0~17°C（天黑前稳妥抵达！）',
       shots: [
         sh('s_ml_3', 'Act IV', '07:35 飞来寺', '【全场封神高潮！】架三脚架拍 30 分钟梅里日照金山 4K 延时（电池贴暖宝宝！），卡点陈楚生《趋光号》“趋近于光” + 两人相拥剪影！', '4K 静态延时 2s 间隔 · 必贴暖宝宝防冻关机')
       ],
-      notes: '07:35 在温暖房间阳台拍震撼的【梅里日照金山】！10:00 化冰出发，高德实测仅 339.9km / 4.94h / 过路 ¥124，约 16:00 轻松回丽江/鹤庆休整补电！'
+      notes: '07:55 拍完【梅里日照金山】吃早饭收拾退房，10:30–11:00 刚好白马雪山化冰窗口出发！高德 API 实测 339.9 km / 过路 ¥124（平峰纯车程 4.94 h，已按冬季 G214 山路实驾 5.3 h + 午饭补电 1.5 h 精准校准）：10:30 出发约 17:18 抵丽江，11:00 出发约 17:48 抵丽江，天黑前轻松入住并充满电！'
     },
-    backFast1: {
+    meiliToDali: {
       region: 'transit',
-      title: '🛣️ 12/21 · 返程 D2：丽江 → 昆明绕城 → 贵州安顺 / 贵阳',
-      route: ['shuhe', 'p_dali', 'p_chuxiong', 'p_kunming', 'p_qujing', 'guiyang'],
-      km: 830, hwKm: 820, drive: 9.2, depart: '08:00', extra: 1.4, elec: 0.15,
-      sleepAlt: 1100, peakAlt: 2450,
-      stops: [], stay: stay('guiyang', '贵阳 / 安顺高速口经济连锁（待订）', 'B', 160, '贵阳 酒店', '贵阳', false),
-      tickets: [], tags: ['drive'], weather: '5°C ~ 15°C · 下坡省油，两人每2小时轮开', shots: [],
-      notes: '下高原一路顺坡，华为 ADS 智驾 + 两人轮换约 18:30 抵贵阳（或提前在安顺西休整）；晚上打卡丝娃娃/酸汤鱼！若想更轻松不连开 800km，直接切「方案 B · 舒缓返程版」拆成昆明+凯里两晚。'
+      title: '🛣️ 12/22（备选3天直返）· 梅里日照金山 → 过丽江不进城 → 大理/祥云',
+      route: ['feilaisi', 'p_shangrila', 'p_lijiang', 'dali_hotel'],
+      km: 525, hwKm: 330, drive: 7.2, depart: '10:30', extra: 1.4, elec: 0.2,
+      sleepAlt: 1995, peakAlt: 4292,
+      stops: [st('feilaisi', '🌄 07:55 梅里日照金山 → 10:30 启程直推大理')],
+      stay: stay('dali_hotel', '大理南 / 祥云高速口经济酒店（备选直返）', 'B', 160, '祥云县 酒店', '大理', false),
+      tickets: [], tags: ['drive'],
+      weather: '梅里多云 -3~10°C → 大理 2~17°C',
+      shots: [
+        sh('s_ml_3', 'Act IV', '07:35 飞来寺', '梅里日照金山 4K 延时（电池贴暖宝宝！）', '4K 静态延时 2s 间隔')
+      ],
+      notes: '备选 3 天直返 D1：10:30 出发过丽江不下高速直推大理南/祥云，约 19:05 抵酒店，为后两天直返长沙减负。'
+    },
+    daliToGuiyang: {
+      region: 'transit',
+      title: '🛣️ 12/23（备选3天直返）· 大理/祥云 → 昆明绕城直过 → 贵阳/安顺',
+      route: ['dali_hotel', 'p_chuxiong', 'p_kunming', 'p_qujing', 'guiyang'],
+      km: 790, hwKm: 775, drive: 8.8, depart: '08:30', extra: 1.3, elec: 0.15,
+      sleepAlt: 1100, peakAlt: 2100,
+      stops: [], stay: stay('guiyang', '贵阳东 / 安顺西高速口连锁（备选直返）', 'B', 160, '贵阳 酒店', '贵阳', false),
+      tickets: [], tags: ['drive'], weather: '下坡省油，两人每2小时轮开', shots: [],
+      notes: '备选 3 天直返 D2：绕城过昆明不进市区，约 18:35 抵贵阳/安顺西休整。'
     },
     backFast2: {
       region: 'transit',
-      title: '🏠 12/22 · 返程 D3：贵阳 → 长沙梅溪左岸（平安凯旋！）',
+      title: '🎄 12/24（备选3天直返）· 贵阳 → 长沙梅溪左岸（平安夜凯旋！）',
       route: ['guiyang', 'p_kaili', 'p_huaihua', 'home'],
-      km: 790, hwKm: 780, drive: 8.5, depart: '08:00', extra: 1.2, elec: 0.15,
+      km: 782, hwKm: 761, drive: 8.6, depart: '08:30', extra: 1.2, elec: 0.15,
       sleepAlt: 50, peakAlt: 1100,
       stops: [st('home')],
       stay: { name: '回到温馨的家 · 长沙梅溪左岸 🏠', kw: '梅溪左岸', city: '长沙', tier: 'home', price: 0, poi: 'home', booked: true },
-      tickets: [], tags: ['drive'], weather: '平安到家',
-      shots: [sh('s_home_2', 'Act V', '17:30 到家', '夕阳下车内中控扶手箱牵手特写 → 回到梅溪左岸家门口挥手落幕', '4K 30fps · 完美首尾呼应')],
-      notes: '08:00 出发，17:45 天黑前平安回到长沙梅溪左岸！全程 16 天 15 晚完美收官！'
+      tickets: [], tags: ['drive'], weather: '贵州小雨 3~7°C → 长沙小雨 5~9°C',
+      shots: [sh('s_home_2', 'Act V', '18:20 到家', '回到梅溪左岸家门口挥手落幕', '4K 30fps')],
+      notes: '高德实测 781.7 km / 8.61 h / 过路 ¥445。08:30 出发，约 18:20 平安夜回到长沙梅溪左岸！'
     },
-    // 备选舒缓返程拆段（方案 B：17 天 16 晚）
+    // 主锁定方案 A：4 天松弛捧花返程（12/22 丽江 → 12/23 昆明滇池+斗南 → 12/24 凯里 → 12/25 长沙）
     back1: {
       region: 'transit',
-      title: '🌸 12/22 · 返程 D1：丽江 → 滇池海埂大坝（轻逛）→ 斗南花市 → 昆明东/呈贡',
+      title: '💐 12/23 · 返程 D2：丽江 → 滇池海埂大坝（喂鸥）→ 斗南花市买花 → 昆明东',
       route: ['shuhe', 'p_dali', 'p_chuxiong', 'dianchi', 'dounan', 'kunming_e'],
-      km: 493, hwKm: 455, drive: 5.9, depart: '08:30', extra: 3.0, elec: 0.2,
+      km: 493, hwKm: 455, drive: 5.9, depart: '08:30', extra: 3.3, elec: 0.2,
       sleepAlt: 1890, peakAlt: 2450,
       stops: [
-        st('dianchi', '🌊 滇池海埂大坝（14:30 轻逛45分钟看湖喂红嘴鸥）'),
-        st('dounan', '💐 斗南花卉市场（16:00 逛亚洲最大花市买鲜花！）')
+        st('dianchi', '🌊 滇池海埂大坝（14:40 轻逛50分钟看湖喂红嘴鸥）'),
+        st('dounan', '💐 斗南花卉市场（16:15 逛亚洲最大花市买鲜花！）')
       ],
-      stay: stay('kunming_e', '昆明东 · 呈贡/斗南地铁站附近高速口酒店（待订）', 'B', 160, '斗南花卉市场', '昆明', false),
-      tickets: [], tags: ['drive'], weather: '6°C ~ 18°C · 春城暖阳，花海超浪漫',
+      stay: stay('kunming_e', '昆明东 · 呈贡/斗南高速口酒店（次日零堵车上高速 · 待订）', 'B', 160, '斗南花卉市场', '昆明', false),
+      tickets: [], tags: ['drive'], weather: '丽江晴 2~18°C → 昆明多云 6~17°C · 春城暖阳超舒服',
       shots: [sh('s_km_1', 'Act V', '16:30 斗南花市', '老婆捧着一大束刚买的云南玫瑰/郁金香在车前笑颜特写！', '4K 60fps · 甜蜜收尾彩蛋')],
-      notes: '✅【高德实测神顺路！】08:30 丽江出发，5.4h 约 14:20 抵【滇池海埂大坝】轻松逛 45 分钟喂红嘴鸥；再沿环湖东路开 19km（34分钟、¥0过路费）直达亚洲最大【斗南花市】！10~20块买超大把鲜花抱上车，晚上住斗南/呈贡高速口酒店！'
+      notes: '✅【高德 API 实测 492.8 km / 净驾 5.88 h / 过路 ¥284 · 精准节点校核！】08:30 丽江满电出发，经大理/楚雄（约 5.3 h 车程 + 服务区午休补能 0.9 h）→ 约 14:40 抵【滇池海埂大坝】轻逛 50 分钟喂红嘴鸥 → 15:40 错峰走环湖东路（19 km / 34 分钟 / ¥0 过路费）→ 16:15 抵【斗南花市】抱大束平价鲜花上车（放桶 3 cm 浅水保鲜）→ 18:00 前入住呈贡/斗南高速口酒店！'
     },
     back2: {
       region: 'transit',
-      title: '🛣️ 12/23 · 返程 D2：昆明东（斗南）→ 贵州凯里（酸汤鱼！）',
+      title: '🌧️ 12/24 · 返程 D3（平安夜）：昆明东（斗南）→ 贵州凯里（吃正宗酸汤鱼！）',
       route: ['kunming_e', 'p_qujing', 'p_guiyang', 'kaili'],
-      km: 689, hwKm: 675, drive: 8.2, depart: '08:30', extra: 1.3, elec: 0.15,
+      km: 689, hwKm: 675, drive: 8.4, depart: '08:30', extra: 1.3, elec: 0.15,
       sleepAlt: 750, peakAlt: 2000,
-      stops: [], stay: stay('kaili', '凯里高速口经济连锁（待订）', 'B', 150, '凯里 酒店', '黔东南', false),
-      tickets: [], tags: ['drive'], weather: '5°C ~ 12°C · 全程高速下坡省油', shots: [],
-      notes: '高德实测 689 km / 净驾 8.17h / 过路费 ¥476。08:30 从呈贡/斗南直接上高速不进市区，两人每 2 小时轮换 18:00 前抵凯里吃正宗酸汤鱼！'
+      stops: [], stay: stay('kaili', '凯里高速口新区经济连锁（好停车+暖气足 · 待订）', 'B', 150, '凯里 酒店', '黔东南', false),
+      tickets: [], tags: ['drive'], weather: '昆明转晴 6~19°C → ⚠️ 凯里小雨 3~7°C（无冰冻但桥隧湿滑！）', shots: [],
+      notes: '高德 API 实测 689.0 km / 晴天净驾 8.17 h / 过路 ¥476。⚠️ 气象校验 12/24 贵州凯里有小雨（3~7°C，高于零度无凝冻，但山区桥隧湿滑），已加雨天缓冲按 8.4 h 核算：08:30 呈贡直上高速不穿昆明市区，两人每 2 小时轮换（雨段关闭智驾切人工驾驶），约 18:15 抵凯里，平安夜吃热乎凯里酸汤鱼！'
     },
     back3: {
       region: 'transit',
-      title: '🎄 12/24 · 平安夜凯旋！贵州凯里 → 长沙梅溪左岸 🏠',
+      title: '🎄 12/25 · 圣诞节捧花凯旋！贵州凯里 → 长沙梅溪左岸 🏠',
       route: ['kaili', 'p_huaihua', 'home'],
-      km: 645, hwKm: 630, drive: 7.2, depart: '09:00', extra: 1.0, elec: 0.15,
+      km: 645, hwKm: 627, drive: 7.3, depart: '09:00', extra: 1.2, elec: 0.15,
       sleepAlt: 50, peakAlt: 800,
       stops: [st('home')],
       stay: { name: '回到温馨的家 · 长沙梅溪左岸 🏠', kw: '梅溪左岸', city: '长沙', tier: 'home', price: 0, poi: 'home', booked: true },
-      tickets: [], tags: ['drive'], weather: '平安夜到家 · 后备箱满载云南鲜花！',
-      shots: [sh('s_home_1', 'Act V', '17:15 到家', '夕阳牵手 → 平安夜抱着斗南鲜花推开梅溪左岸家门挥手落幕！', '4K 30fps')],
-      notes: '高德实测 644.7 km / 净驾 7.17h / 过路费 ¥313。09:00 睡饱出发，17:15 平安夜天黑前抱着云南斗南鲜花回到长沙梅溪左岸！'
+      tickets: [], tags: ['drive'], weather: '凯里小雨转多云 1~7°C → 长沙多云 0~9°C · 干爽迎圣诞凯旋！',
+      shots: [sh('s_home_1', 'Act V', '17:30 到家', '夕阳牵手 → 圣诞节抱着斗南鲜花推开梅溪左岸家门挥手落幕！', '4K 30fps')],
+      notes: '高德 API 实测 644.7 km / 晴天净驾 7.17 h / 过路 ¥313（早间雨湿缓行按 7.3 h + 午饭休整 1.2 h 校准）。09:00 睡饱出发，约 17:30 天黑前抱着云南斗南鲜花平安回到长沙梅溪左岸！19 天 18 晚圆满收官！'
     }
   };
 
   W.COCKPIT.TEMPLATES = {
     A: {
       id: 'A',
-      badge: '✅ 最强推荐主方案 · 18天17晚（香格里拉2晚+梅里1晚 · 平安夜回家！）',
-      name: '方案 A · 深度舒适版（12/16晴天婚拍 · 12/17雪山选片 · 迪庆3晚不赶路 · 12/24平安夜捧花凯旋！）',
-      fitLabel: '避开 12/17 晚香格里拉降雪夜车坑！香格里拉连住 2 晚（虎跳峡+纳帕海+松赞林寺）+ 梅里 1 晚看日照金山！',
-      shootHint: '12/15 采购休整 · 12/16 晴天拍婚纱 · 12/17 晴天玉龙雪山+选片！',
-      desc: '高德气象局实测 12/16 & 12/17 丽江双日大晴天，而 12/17 香格里拉/梅里降雪！12/18 上午出发看雪国香格里拉并连住 2 晚等白马雪山化冰，12/20 赴梅里、12/22 滇池斗南买鲜花、12/24 平安夜回到长沙！',
-      seq: ['go1','go2','dali1','dali2','daliToLugu','lugu2','lugu3','luguToWed1','lijiangPrep','wed2','lijiangFree','toShangri','shangri2','toMeili','meiliBack','back1','back2','back3']
+      badge: '✅ 已锁定主方案 · 4天松弛捧花返程（12/25 圣诞节到家！）',
+      name: '方案 A · 4 天松弛捧花版（12/21 赴梅里 · 12/22 看金山回丽江 · 12/23 滇池+斗南 · 12/24 凯里 · 12/25 到长沙！）',
+      fitLabel: '日均仅 ~540 km 全程不赶夜路！12/22 10:30–11:00 出发稳到丽江，12/23 零绕路逛滇池+斗南抱花回家！',
+      shootHint: '12/21 赴飞来寺 · 12/22 07:55 日照金山 · 12/25 17:30 捧花到长沙！',
+      desc: '已按高德 API 实测里程/过路费 + 冬季白马雪山及 12/24 贵州小雨缓冲校准时刻！全程天黑前/18:15 前安全入店，体力最轻松、顺逛春城花海！',
+      seq: ['go1','go2','dali1','dali2','daliToLugu','lugu2','lugu3','luguToWed1','lijiangPrep','wed2','lijiangFree','toShangri','shangri2','shangri3','toMeili','meiliBack','back1','back2','back3']
     },
     B: {
       id: 'B',
-      badge: '紧凑版备选 · 17天16晚（香格里拉1晚+梅里1晚 · 12/23到家）',
-      name: '方案 B · 迪庆 2 晚紧凑版（省去香格里拉第2晚，12/23回到长沙）',
-      fitLabel: '12/18 住香格里拉 1 晚 → 12/19 逛完纳帕海直接赴梅里住 1 晚 → 12/23 到家',
-      shootHint: '12/15 采购休整 · 12/16 晴天婚拍 · 12/17 晴天雪山+选片（完全不变）',
-      desc: '若不打算逛松赞林寺/普达措且 12/19 白马雪山路况干爽，可切换此紧凑版提前 1 天于 12/23 回到长沙。',
-      seq: ['go1','go2','dali1','dali2','daliToLugu','lugu2','lugu3','luguToWed1','lijiangPrep','wed2','lijiangFree','toShangri','toMeili','meiliBack','back1','back2','back3']
+      badge: '高效备选 · 3天直返不进昆明（12/24 平安夜到家）',
+      name: '方案 B · 3 天高效直返版（12/22 大理/祥云 → 12/23 贵阳/安顺 → 12/24 平安夜到长沙）',
+      fitLabel: '若 12/22 精力充沛想早一天到家：跳过昆明市区，12/24 傍晚回到长沙梅溪左岸',
+      shootHint: '12/21 赴飞来寺 · 12/22 10:30 启程直推大理/祥云 · 12/24 到家',
+      desc: '少住 1 晚、省约 ¥300 吃住，但后两天日均约 780 km；适合临时赶时间提前 1 天回家时一键切换参考。',
+      seq: ['go1','go2','dali1','dali2','daliToLugu','lugu2','lugu3','luguToWed1','lijiangPrep','wed2','lijiangFree','toShangri','shangri2','shangri3','toMeili','meiliToDali','daliToGuiyang','backFast2']
     }
   };
 })(window);
@@ -3788,9 +3817,9 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 
   // 截至 2026-12-14 22:54 丽江选纱晚间实况 · 支付宝 4 个小荷包精准核销账本（分毫不差）
   W.COCKPIT.LIVE_LEDGER = {
-    asOf: '2026-12-14 22:54',
-    location: '云南 · 丽江（已选完婚纱！）',
-    todayDate: '2026-12-15',
+    asOf: '2026-12-14 22:54（行程已更新至 12/20）',
+    location: '云南 · 迪庆（12/21 赴梅里 · 12/22 启程 4 天松弛返程）',
+    todayDate: '2026-12-20',
     weddingBudget: 7000,
     totalCap: 20000,
     pocketsCap: 13000,
@@ -3887,13 +3916,13 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 
     // 旅途核心里程碑
     milestones: [
-      { id: 'ms_anshun',  label: '安顺中转',   date: '12/07',    icon: '✅', status: 'done',    view: 'anshun',  sub: '885km · ¥86住' },
-      { id: 'ms_dali',    label: '大理洱海',   date: '12/08–10', icon: '✅', status: 'done',    view: 'dali',    sub: '实住3晚 · 退第4晚' },
-      { id: 'ms_lugu',    label: '泸沽湖3晚',  date: '12/11–13', icon: '✅', status: 'done',    view: 'lugu',    sub: '环湖+骑马+石锅鱼' },
-      { id: 'ms_wed',     label: '丽江婚纱照', date: '12/14–16', icon: '📍', status: 'active',  view: 'lijiang', sub: '15采购 · 16大晴天拍！' },
-      { id: 'ms_yulong',  label: '玉龙雪山选片', date: '12/17',  icon: '🏔️', status: 'upcoming',view: 'lijiang', sub: '大晴天4680m+选片' },
-      { id: 'ms_meili',   label: '香格里拉·梅里', date: '12/18–21', icon: '🌄', status: 'upcoming',view: 'meili', sub: '香2晚+梅里1晚不赶路' },
-      { id: 'ms_home',    label: '斗南花市·回家', date: '12/22–24', icon: '🎄', status: 'upcoming',view: 'all',   sub: '平安夜捧花凯旋长沙！' }
+      { id: 'ms_anshun',  label: '安顺中转',       date: '12/07',    icon: '✅', status: 'done',     view: 'anshun',  sub: '885km · ¥86住' },
+      { id: 'ms_dali',    label: '大理洱海',       date: '12/08–10', icon: '✅', status: 'done',     view: 'dali',    sub: '实住3晚 · 退第4晚' },
+      { id: 'ms_lugu',    label: '泸沽湖3晚',      date: '12/11–13', icon: '✅', status: 'done',     view: 'lugu',    sub: '环湖+骑马+石锅鱼' },
+      { id: 'ms_wed',     label: '丽江婚纱照',     date: '12/14–16', icon: '✅', status: 'done',     view: 'lijiang', sub: '16大晴天拍完大片' },
+      { id: 'ms_yulong',  label: '玉龙雪山选片',   date: '12/17',    icon: '✅', status: 'done',     view: 'lijiang', sub: '4680m+选片完成' },
+      { id: 'ms_meili',   label: '香格里拉·梅里',  date: '12/18–22', icon: '📍', status: 'active',   view: 'meili',   sub: '21赴飞来寺 · 22看金山！' },
+      { id: 'ms_home',    label: '昆明斗南·凯里回家', date: '12/23–25', icon: '🎄', status: 'upcoming', view: 'all',     sub: '4天松弛 · 圣诞捧花到家！' }
     ],
 
     // 全部去重冲平后的逐笔核销明细（共 56 笔，最新在最前）
@@ -3973,240 +4002,259 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   'use strict';
   W.COCKPIT = W.COCKPIT || {};
 
-  // 2026-12-15（明天）丽江一站式采购筹备 + 12/16大晴天婚拍 + 12/17玉龙雪山 & 香格里拉规划专属面板
+  // 2026-12-21 赴梅里飞来寺 + 12/22–25 四天松弛捧花返程专属手机指挥面板
   W.COCKPIT.LUGU_TODAY = {
-    dateLabel: '2026-12-15 周二 · 旅途 D9（丽江采购养颜日）',
-    sunsetTime: '18:20',
-    sunriseTime: '07:50',
-    goldenHour: '12/16 婚拍 & 12/17 雪山双日高德全晴天！',
-    totalKm: 25,
-    direction: '12/14 已选完婚纱+美甲美睫 ✅ → 明天 12/15 专心在丽江买齐婚纱照+玉龙雪山物资、养精蓄锐，12/16 大晴天封神出片！',
+    dateLabel: '2026-12-21 至 12-25 · 梅里日照金山 & 4 天松弛返程总指挥',
+    sunsetTime: '18:25',
+    sunriseTime: '07:55',
+    goldenHour: '12/22 07:55 日照金山 → 10:30–11:00 启程返湘',
+    totalKm: 2341,
+    direction: '12/21 赴飞来寺 → 12/22 看完日照金山 10:30–11:00 出发回丽江 → 12/23 顺逛滇池+斗南买鲜花 → 12/24 凯里酸汤鱼 → 12/25 圣诞节捧花回到长沙！',
     startHotel: {
-      name: '丽江莳念·听雪留声云顶观雪（古城大水车店）',
-      kw: '丽江莳念听雪留声云顶观雪',
-      city: '丽江',
-      lat: 26.884818,
-      lng: 100.230413
+      name: '香格里拉·独克宗古城（12/21 启程赴梅里）',
+      shortLabel: '🏔️ 起点：香格里拉',
+      kw: '独克宗古城',
+      city: '迪庆',
+      lat: 27.810532,
+      lng: 99.708514
     },
     fogForecast: [
       {
-        day: '12/16 婚纱照 & 12/17 玉龙雪山（丽江）',
-        prob: '☀️ 双日全晴天！',
+        day: '☀️ 12/21 赴飞来寺 & 12/22 梅里日照金山',
+        prob: '无雨雪 · 路况佳',
         level: 'high',
-        weather: '高德官方实况：12/16 晴转晴 (-1~14°C) · 12/17 晴转晴 (-1~13°C) · 微风 1–3 级',
-        verdict: '你们把婚拍改到 12/16 简直神预判！明天阵雨一过雪山挂新雪，16 号与 17 号全天蓝天大太阳，出片和爬 4,680m 能见度 100% 拉满！',
-        action: '🛍️ 明天 12/15 从容买齐物资，22:00 前早睡敷面膜防脸肿！'
+        weather: '中央气象台 12/21 晴转多云 (-5~8°C) · 12/22 多云 (-3~10°C) · 微风',
+        verdict: '这两天德钦梅里无降雪！白马雪山正午路面干爽友好，12/22 清晨 07:55 看日照金山机率不错；10:30–11:00 出发刚好踩中化冰黄金窗口，17:15–17:50 天黑前稳到丽江！',
+        action: '🌄 12/21 09:30 出发走 G214，12/22 07:35 守阳台延时拍金山！'
       },
       {
-        day: '⚠️ 12/17 晚香格里拉 & 梅里降雪预警！',
-        prob: '❄️ 小雪/中雪 -9°C',
+        day: '🌧️ 12/23 昆明暖阳 & 12/24 贵州凯里小雨提醒',
+        prob: '昆明17°C · 凯里小雨',
         level: 'low',
-        weather: '高德官方实况：12/17 香格里拉雨夹雪转小雪 (-9°C) · 梅里小雪转中雪 (-7°C)',
-        verdict: '切忌 12/17 选完片（17:30+）摸黑开雪路去香格里拉！既超夜车红线又易高反还错过虎跳峡；改 12/18 上午出发，香格里拉连住 2 晚 + 梅里 1 晚最安全不赶路！',
-        action: '🏔️ 推荐：12/17 住丽江 → 12/18–19 香格里拉连住 2 晚 → 12/20 梅里 1 晚 → 12/24 平安夜回长沙！'
+        weather: '12/23 昆明多云 (6~17°C) · 12/24 凯里小雨 (3~7°C) · 12/25 长沙多云 (0~9°C)',
+        verdict: '12/23 逛滇池喂红嘴鸥+斗南买鲜花气候最舒服！12/24 进贵州凯里有小雨（高于零度无凝冻，但高速桥隧湿滑），已多留 0.3h 缓冲并务必雨段切人工驾驶稳开！',
+        action: '🍲 12/24 平安夜 18:15 抵凯里吃酸汤鱼，12/25 17:30 干爽回长沙！'
       }
     ],
     docks: [
       {
-        name: '💐 丽江忠义市场鲜花区（手捧花/散花/胸花首选！）',
-        dist: '距大水车仅 5 分钟',
-        price: '白绿手捧 ¥40–80 ｜ 偏蓝手捧 ¥50–100 ｜ 散花+胸花 ¥25',
-        route: '昆明斗南直发鲜花，丽江最便宜新鲜！',
-        pros: '建议明天下午 14:00–16:00 去挑！买完让花店湿棉纸包根，放室内阴凉处（勿放零下室外防冻），16号一早花瓣最挺拔！',
-        kw: '忠义市场',
-        city: '丽江'
+        name: '🌄 梅里雪山 · 飞来寺观景台（12/21 抵 · 12/22 启程）',
+        dist: '距香格里拉 174.6 km · 高德 ¥0 过路',
+        price: '观景供氧房 ~¥400（躺阳台免 ¥120 门票）',
+        route: '12/22 10:30–11:00 从观景台出发 → 丽江（339.9 km / 过路 ¥124）',
+        pros: '高德平峰 4.94h，已按冬季山路 5.3h + 午饭补电 1.5h 精准校准：10:30 出发约 17:18 到丽江，11:00 出发约 17:48 到丽江！',
+        kw: '飞来寺观景台',
+        city: '迪庆'
       },
       {
-        name: '🛍️ 丽江七星街商圈（镜框 / 男生黑白袜 / 暖宝宝）',
-        dist: '距忠义市场 5 分钟',
-        price: '无镜片复古镜框 + 男生黑白中筒袜 + 暖宝宝',
-        route: '名创优品 / 服饰杂货店 / 超市一站买齐',
-        pros: '镜框挑「无镜片/拆掉镜片」款拍照绝不反光；男生袜子备纯黑+纯白中筒长袜（坐姿露脚踝绝不穿帮）！',
-        kw: '七星街',
-        city: '丽江'
+        name: '🌊 滇池海埂大坝 + 💐 斗南花卉市场（12/23 零绕路！）',
+        dist: '丽江出发 492.8 km · 高德 ¥284 过路',
+        price: '海埂大坝免费 · 斗南鲜花 ¥10–20/把',
+        route: '14:40 抵海埂喂鸥(50m) → 15:40 走环湖东路(19km/34m/¥0) → 16:15 斗南！',
+        pros: '15:40 离开海埂刚好避开昆明晚高峰！买完大束鲜花住呈贡/斗南高速口，次日 08:30 零堵车直接上 G60 沪昆高速！',
+        kw: '斗南花卉市场',
+        city: '昆明'
       },
       {
-        name: '💊 丽江市区正规药店（氧气瓶 / 葡萄糖 / 布洛芬）',
-        dist: '大水车/七星街沿路',
-        price: '1000ml 医用氧 ¥15–20/瓶（景区卖¥60！）',
-        route: '一心堂 / 健之佳药店 + 旁侧超市买可乐/巧克力/士力架',
-        pros: '2 人共买 3–4 瓶氧气（12/16 云杉坪备 1 瓶，12/17 玉龙 4,680m 带 3 瓶），顺带买 1 盒口服葡萄糖液（¥10，抗高反比巧克力快 3 倍）！',
-        kw: '一心堂',
-        city: '丽江'
+        name: '🍲 贵州凯里高速口（12/24 平安夜 · 返程黄金分割点）',
+        dist: '斗南出发 689.0 km · 过路 ¥476 → 距长沙 644.7 km',
+        price: '高速口经济连锁 ~¥150 + 凯里酸汤鱼晚餐',
+        route: '12/24 08:30→18:15 抵凯里 ｜ 12/25 09:00→17:30 抵长沙梅溪左岸！',
+        pros: '把昆明回长沙 1,334 km 精准一分为二，绝不连开 900+ km 疲劳驾驶；两天均在天黑前/18:15 前稳妥收工！',
+        kw: '凯里高速收费站',
+        city: '黔东南'
       }
     ],
     modes: [
       {
         id: 'full',
-        label: '💍 婚纱照采购 & 必备防坑清单（12/15买齐）',
-        badge: '已整合你的清单 + 救命补充',
-        summary: '含你列的鲜花手捧花/散花/胸花/镜框/黑白袜（美甲美睫今晚已完成 ✅），并补齐 12 月 -1°C 外景救命级保暖与防花妆好物！'
+        label: '🌄 完整 4 天松弛返程（12/21 赴梅里 → 12/25 抵长沙）',
+        badge: '高德里程 + 冬季实驾精准校验',
+        summary: '覆盖 12/21–25 全部 5 个驾驶日，含精准出发/到达时刻、服务区节奏与一键高德导航，点击每站即可打卡打勾！'
       },
       {
         id: 'easy',
-        label: '🏔️ 玉龙雪山 4,680m 冲顶补给清单（12/17用）',
-        badge: '高德实测大晴天冲顶',
-        summary: '含你列的氧气瓶/可乐/巧克力/士力架，重点补齐口服葡萄糖、墨镜（防大晴天雪盲！）和防风帽手套！'
+        label: '🏔️ 近两日重点（12/21 赴飞来寺 & 12/22 看金山回丽江）',
+        badge: '今明后最紧要两段',
+        summary: '聚焦明后两天高海拔 G214 白马雪山驾驶与梅里日照金山拍摄、10:30–11:00 启程回丽江补电！'
       }
     ],
     coupleMenu: [
       {
-        id: 'cm_wp_flowers',
+        id: 'ret_baima_rwd',
+        icon: '🚗',
+        title: '【12/21 & 22 铁律】过白马雪山：满油保电 50% + 调低动能回收',
+        cost: '后驱 21 寸胎核心护航',
+        dur: '正午 11:00–15:00 过垭口',
+        vibe: '🛡️ 绝不切智驾 · 人工稳开',
+        desc: '12/21 上飞来寺与 12/22 10:30–11:00 下山都精准踩在化冰黄金窗口！问界 M7 后驱遇阴坡弯道务必把能量回收调至「舒适/最低」、关闭智驾人工控速，油箱保持半箱以上 + 保电 40–50%。',
+        pitfall: '⚠️ 德钦加油站距离较远，香格里拉出发前一定把 95# 油加满！',
+        kw: '白马雪山垭口',
+        city: '迪庆'
+      },
+      {
+        id: 'ret_sunrise_shot',
+        icon: '🌄',
+        title: '【12/22 07:35】梅里日照金山 4K 延时（电池贴暖宝宝！）',
+        cost: '阳台机位 ¥0',
+        dur: '07:35 – 08:15 黄金 40 分钟',
+        vibe: '🎬 婚礼成片封神高潮',
+        desc: '12/22 日出约 07:55，提前 20 分钟架好 Pocket 3（4K 2s 静态延时）拍金光从卡瓦格博峰顶倾泻而下，最后 1 分钟两人入镜相拥剪影，完美卡点陈楚生《趋光号》！',
+        pitfall: '❄️ 飞来寺清晨 -3°C 极易冻关机，务必给 Pocket 3 与手机背面贴上暖宝宝！',
+        kw: '飞来寺观景台',
+        city: '迪庆'
+      },
+      {
+        id: 'ret_lijiang_chg',
+        icon: '⚡',
+        title: '【12/22 晚丽江】选带快充桩酒店，当晚满电备战昆明！',
+        cost: '住宿 ~¥160 + 补电 ~¥35',
+        dur: '17:15–17:50 抵达休整',
+        vibe: '🔋 满电满油 08:30 准点发',
+        desc: '12/22 下午天黑前抵达丽江/鹤庆外围（避开古城窄巷），直接住高速口附近大停车场酒店并顺手把电充满，美美吃顿热饭早睡恢复精力！',
+        pitfall: '💡 12/23 08:30 准点从丽江出发很关键，这样 14:40 就能从容到达滇池海埂大坝！',
+        kw: '束河古镇',
+        city: '丽江'
+      },
+      {
+        id: 'ret_dianchi_dounan',
         icon: '💐',
-        title: '【已规划】手捧花×2（白绿相间 + 偏蓝色）+ 散花造型 + 男生胸花',
-        cost: '忠义市场约 ¥120–200',
-        dur: '12/15 下午 14:00–16:00 买',
-        vibe: '🌸 鲜花核心 · 绝美出片',
-        desc: '白绿捧推荐：白玫瑰/白洋桔梗 + 尤加利叶；偏蓝捧推荐：蓝绣球 + 碎冰蓝玫瑰/飞燕草（在云杉坪森林与雪山下巨惊艳！）；散花选轻盈小雏菊/满天星；胸花直接用主花顺手扎 2 朵配别针！',
-        pitfall: '💡 千万别今天或明早太早买怕蔫；买回用湿纸巾包花茎放室内阴凉处（别放室外零下冻坏）！',
-        kw: '忠义市场',
-        city: '丽江'
+        title: '【12/23 昆明】14:40 滇池喂鸥 → 15:40 错峰赴斗南买花保鲜！',
+        cost: '花束 ¥30–80 · 过路 ¥0',
+        dur: '海埂 50m + 斗南 1.5h',
+        vibe: '🕊️ 17°C 暖阳浪漫收尾',
+        desc: '海埂大坝轻逛 50 分钟看红嘴鸥，15:40 准时走环湖东路（19 km / 34 分钟）避开晚高峰直达斗南花市！买耐放品种（玫瑰、康乃馨、百合、洋桔梗、尤加利叶）性价比爆棚！',
+        pitfall: '💧 鲜花保鲜秘籍：车后备箱备个塑料小桶/大奶茶杯装 3 cm 浅水插根，或让商家包保湿棉，车内空调别直吹，带回长沙能鲜 7–10 天！',
+        kw: '斗南花卉市场',
+        city: '昆明'
       },
       {
-        id: 'cm_wp_props',
-        icon: '🕶️',
-        title: '【已规划】拍照镜框 + 男生黑白中筒袜（+ 卸睫毛今晚已搞定✅）',
-        cost: '七星街约 ¥40–60',
-        dur: '12/15 下午顺路买',
-        vibe: '👔 细节防穿帮',
-        desc: '镜框务必选无镜片（或拆掉镜片）的复古/细边框，大晴天室外拍照绝不反光挡眼睛！男生纯黑+纯白中筒袜各 1–2 双，搭配黑/白西装坐下不露小腿毛。',
-        pitfall: '✅ 卸睫毛/美甲美睫今晚 12/14 已在七星街梵莎完成（¥79），可直接在下方点亮已完成！',
-        kw: '七星街',
-        city: '丽江'
+        id: 'ret_kaili_rain',
+        icon: '🌧️',
+        title: '【12/24 平安夜】贵州凯里小雨防滑 + 打卡正宗酸汤鱼！',
+        cost: '住宿 ~¥150 + 晚餐 ~¥130',
+        dur: '08:30 → 18:15 抵凯里',
+        vibe: '🍲 平安夜热乎酸汤鱼',
+        desc: '中央气象台预报 12/24 凯里小雨（3–7°C，高于零度无结冰但桥隧路面湿滑）。两人每 2 小时轮换驾驶，雨势明显或长隧道群时关闭智驾切换人工，稳稳 18:15 进凯里吃顿热乎酸汤鱼过平安夜！',
+        pitfall: '⚠️ 呈贡/斗南出发直接走东绕城上 G60 沪昆高速，千万别穿昆明主城区防早高峰堵车！',
+        kw: '凯里高速收费站',
+        city: '黔东南'
       },
       {
-        id: 'cm_wp_warm',
-        icon: '🔥',
-        title: '【强烈补充！】暖宝宝 20 片 + 加绒光腿神器 + 隐形乳贴/安全裤',
-        cost: '约 ¥60–100',
-        dur: '12/16 拍摄救命刚需',
-        vibe: '❄️ 零下 1°C 绝不冻抖',
-        desc: '12/16 清晨零下 1°C！全身暖宝宝贴腰腹/后背/裙撑内衬 + 足底贴；长裙婚纱里穿加绒肤色光腿神器+平底运动鞋完全看不见，脸部表情自然十倍！自备隐形乳贴/Nubra 和肉色无痕安全裤最贴合卫生。',
-        pitfall: '⚠️ 暖宝宝切勿直接贴皮肤防低温烫伤；男女 12/16 早上务必穿「前拉链/开衫」去化妆，绝不穿套头衫防蹭花妆发！',
-        kw: '七星街',
-        city: '丽江'
-      },
-      {
-        id: 'cm_wp_straw',
-        icon: '🥤',
-        title: '【强烈补充！】保温杯热姜茶 + 吸管 + 润唇膏 + 透明伞',
-        cost: '约 ¥20',
-        dur: '拍摄全程随身带',
-        vibe: '💄 防花妆 + 防低血糖',
-        desc: '化完口红必须用【吸管】喝保温杯热水/热姜茶，绝不花妆！顺带塞几块士力架/小面包（外景拍到下午午饭常延误，防饿晕），备把透明长柄伞挡风兼文艺道具。',
-        pitfall: '💡 明晚（12/15）洗头千万别用护发素（太滑不好做卷发盘发）、剃净腋毛、男生修胡须鼻毛、22:00 前敷补水面膜早睡少喝水防脸肿！',
-        kw: '青慕白影像艺术中心',
-        city: '丽江'
-      },
-      {
-        id: 'cm_yl_oxy',
-        icon: '🫧',
-        title: '【玉龙雪山】医用氧气瓶 3–4 瓶 + 口服葡萄糖液 + 布洛芬',
-        cost: '市区药店约 ¥75–95',
-        dur: '12/15 市区药店提前买',
-        vibe: '🏔️ 4,680m 防高反铁三角',
-        desc: '市区药店买 1,000ml 医用氧 ¥15–20/瓶（景区卖 ¥60！），2 人买 3–4 瓶（16号云杉坪备 1 瓶，17号玉龙冰川带 3 瓶）；顺带 10 块钱买盒【口服葡萄糖液】+ 布洛芬，爬栈道胸闷头晕喝 1 支 5 分钟满血！',
-        pitfall: '💡 爬雪山前 15 分钟先轻吸两口预防，不要等头痛难受了才狂吸。',
-        kw: '一心堂',
-        city: '丽江'
-      },
-      {
-        id: 'cm_yl_snack',
-        icon: '🍫',
-        title: '【玉龙雪山】可乐 + 巧克力 + 士力架 + 墨镜 + 防风帽手套',
-        cost: '超市约 ¥50',
-        dur: '12/17 冲顶随身背包',
-        vibe: '🕶️ 大晴天必带墨镜防雪盲！',
-        desc: '可乐+巧克力+士力架是绝佳高糖高能组合！因为高德实测 12/17 全天大晴天，4,680m 积雪阳光反射极其刺眼，【墨镜 + 防风帽（护头防风吹头痛）+ 手套 + 保温杯热水】一定配齐！',
-        pitfall: '⚠️ 山上零下冷风，可乐容易冻太冰伤胃，喝两口可乐配两口保温杯热水最舒服！',
-        kw: '玉龙雪山游客中心',
-        city: '丽江'
+        id: 'ret_home_xmas',
+        icon: '🎄',
+        title: '【12/25 圣诞节】09:00 凯里出发 → 17:30 捧花回到长沙梅溪左岸！',
+        cost: '高速 ¥313 · 平安到家 ¥0',
+        dur: '644.7 km / 净驾 ~7.3h',
+        vibe: '🏠 19 天 18 晚圆满凯旋',
+        desc: '凯里早间小雨转多云、长沙多云干爽（0–9°C）！睡饱 09:00 出发，怀化服务区吃个轻松午饭，约 17:30 天黑前抱着云南斗南鲜花推开梅溪左岸家门，拍完最后 10 秒落幕镜头！',
+        pitfall: '🎬 进梅溪左岸前记得用 Pocket 3 拍「夕阳扶手箱牵手 → 捧花进家门」，与 D1 关尾门完美首尾呼应！',
+        kw: '梅溪左岸',
+        city: '长沙'
       }
     ],
     stops: [
       {
-        id: 'lj15_1',
+        id: 'ret_d15',
         no: 1,
         mode: ['full', 'easy'],
-        time: '10:30 – 12:00',
-        driveFromPrev: '大水车附近步行/开车 5 分钟',
-        name: '💊 市区药店 + 超市（买齐氧气瓶/暖宝宝/可乐/士力架/葡萄糖）',
-        short: '① 药店&超市',
-        tag: '💰 市区买立省 ¥150+',
-        kw: '一心堂',
-        city: '丽江',
-        lat: 26.8768,
-        lng: 100.2285,
-        highlight: '先把耐放物资一次买齐：1,000ml 医用氧气瓶 3–4 瓶（¥15–20/瓶）、口服葡萄糖液 1 盒、布洛芬、暖宝宝全身+足底贴 20 片、可乐、巧克力、士力架、吸管！',
-        carTip: '七星街/民主路沿线一心堂、健之佳和大型超市紧挨着，一站式买完扔问界 M7 后备箱！',
-        shotTip: '🎬 可在后备箱拍个 5 秒「婚拍+冲顶雪山物资大集合」小花絮。',
-        careTip: '顺手确认车里墨镜、防风帽、加绒光腿神器、隐形乳贴是否齐全，缺啥立刻补齐！'
+        time: '12/21 · 09:30 → 15:45',
+        driveFromPrev: '高德实测 174.6 km · 净驾 3.32 h · 过路 ¥0',
+        name: '🏔️ D15：香格里拉 → ⛩️ 东竹林寺 → 白马雪山 → 梅里飞来寺',
+        short: '① 12/21 飞来寺',
+        tag: '☀️ 晴转多云 -5~8°C',
+        kw: '飞来寺观景台',
+        city: '迪庆',
+        lat: 28.444183,
+        lng: 98.881797,
+        highlight: '09:30 香格里拉满油出发走 G214，顺路零绕路探访清净古刹【东竹林寺】，12:00–14:30 正午暖阳时段平稳穿过白马雪山隧道，傍晚前入住飞来寺正面雪山观景供氧房！',
+        carTip: 'G214 山路弯多，后驱调低动能回收 + 人工驾驶 + 保电 50%；傍晚气温骤降注意防风保暖。',
+        shotTip: '🎬 东竹林寺红墙经幡慢推空镜 + 傍晚飞来寺暮色梅里十三峰！',
+        careTip: '海拔 3,450m 当晚不喝酒、少剧烈活动、开地暖和弥散供氧睡好觉！'
       },
       {
-        id: 'lj15_2',
+        id: 'ret_d16',
         no: 2,
-        mode: ['full'],
-        time: '14:00 – 15:30',
-        driveFromPrev: '距大水车仅 5 分钟',
-        name: '💐 丽江忠义市场鲜花区（挑白绿+偏蓝手捧花 / 散花 / 胸花）',
-        short: '② 忠义买鲜花',
-        tag: '💐 斗南直发 · 下午买最鲜',
-        kw: '忠义市场',
+        mode: ['full', 'easy'],
+        time: '12/22 · 10:30–11:00 → 17:15–17:50',
+        driveFromPrev: '高德实测 339.9 km · 过路 ¥124（冬季实驾按 5.3 h + 休整 1.5 h）',
+        name: '🌄 D16（返程 D1）：07:55 梅里日照金山 → 10:30–11:00 启程 → 丽江/鹤庆',
+        short: '② 12/22 丽江休整',
+        tag: '🌄 日照金山 · 天黑前到丽江',
+        kw: '束河古镇',
         city: '丽江',
-        lat: 26.866718,
-        lng: 100.235617,
-        highlight: '下午 14:00–16:00 买花刚刚好！白绿捧（白玫瑰/洋桔梗+尤加利叶）+ 偏蓝捧（蓝绣球+碎冰蓝玫瑰/飞燕草）+ 造型散花（小雏菊/满天星）+ 男生同色系胸花，让花店用湿棉纸包根保鲜！',
-        carTip: '忠义市场外围有收费停车场，买完直接放进平稳后座或酒店室内阴凉处（千万别放室外或零下车内过夜会冻蔫！）。',
-        shotTip: '🎬 忠义市场满街鲜花色彩极美，顺手抓拍老婆挑花的自然笑颜！',
-        careTip: '鲜花带回酒店插一点浅水或保持湿棉纸包裹，放房间阴凉角落（远离暖气出风口）。'
+        lat: 26.9196,
+        lng: 100.205679,
+        highlight: '07:55 躺温暖阳台拍震撼日照金山！吃完早饭退房，10:30–11:00 化冰窗口从飞来寺观景台启程，香格里拉/沿途吃午饭补电，17:15–17:50 天黑前轻松回到丽江/鹤庆外围酒店！',
+        carTip: '高德平峰理论 4.94 h，冬季 G214 实驾约 5.3 h，留足 1.5 h 午饭补电也完全不赶夜车！当晚务必给 M7 充满电！',
+        shotTip: '🎬 07:35 电池贴暖宝宝架三脚架拍 30 分钟 4K 日照金山延时！',
+        careTip: '从 3,450m 降回 2,450m 睡超香，早起看金山后下午早点入店回血！'
       },
       {
-        id: 'lj15_3',
+        id: 'ret_d17',
         no: 3,
         mode: ['full'],
-        time: '15:40 – 17:00',
-        driveFromPrev: '距忠义市场 5 分钟',
-        name: '🛍️ 七星街商圈（买无镜片镜框 + 男生黑白袜 + 缺漏小物）',
-        short: '③ 七星街补齐',
-        tag: '👓 防反光镜框 + 黑白袜',
-        kw: '七星街',
-        city: '丽江',
-        lat: 26.874108,
-        lng: 100.222665,
-        highlight: '买拍照用的无镜片复古镜框（不反光！）+ 男生纯黑/纯白中筒长袜 + 如有需要的隐形乳贴/光腿神器/吸管！顺路喝杯热饮放松逛街。',
-        carTip: '七星街周边商场地下停车场宽敞好停问界 M7。',
-        shotTip: '🎬 逛完可顺路回丽江古城或去清静的【文峰寺】散散心。',
-        careTip: '今天微信跟青慕白再核对一遍明早化妆精确时间、是否含云杉坪/蓝月谷全部门票索道与外景用车！'
+        time: '12/23 · 08:30 → 14:40 滇池 → 16:15 斗南 → 18:00 入住',
+        driveFromPrev: '高德实测 492.8 km · 净驾 5.88 h · 过路 ¥284',
+        name: '💐 D17（返程 D2）：丽江 → 滇池海埂大坝 → 斗南花卉市场 → 昆明东',
+        short: '③ 12/23 滇池+斗南',
+        tag: '💐 17°C 暖阳 · 零绕路买鲜花',
+        kw: '斗南花卉市场',
+        city: '昆明',
+        lat: 24.902676,
+        lng: 102.788064,
+        highlight: '08:30 丽江满电走大丽+杭瑞高速，14:40 抵【滇池海埂大坝】轻逛 50 分钟喂红嘴鸥；15:40 错峰沿环湖东路（19 km / 34 m / ¥0）赴【斗南花市】买大束平价鲜花抱上车，晚上住呈贡/斗南高速口！',
+        carTip: '全程优质大高速适合 ADS 辅助 + 轮换；海埂务必 15:45 前离开避开昆明晚高峰！',
+        shotTip: '🎬 16:30 斗南花市老婆捧花在车前笑颜特写（4K 60fps 甜蜜彩蛋！）',
+        careTip: '鲜花根部插浅水桶放后备箱避开空调直吹，带回长沙依然娇艳！'
       },
       {
-        id: 'lj15_4',
+        id: 'ret_d18',
         no: 4,
-        mode: ['full', 'easy'],
-        time: '20:30 – 22:00',
-        driveFromPrev: '回酒店：丽江莳念·听雪留声',
-        name: '✨ 婚拍前一晚黄金仪式（洗头不护发素 + 敷面膜 + 早睡！）',
-        short: '④ 养颜早睡',
-        tag: '💍 备战 12/16 大晴天婚拍',
-        kw: '丽江莳念听雪留声云顶观雪',
-        city: '丽江',
-        lat: 26.884818,
-        lng: 100.230413,
-        highlight: '① 女生洗头千万别用护发素（防打滑不好盘发）、剃净腋毛、敷补水面膜；② 男生修胡须鼻毛剪指甲；③ 把前开衫、光腿神器、暖宝宝、鲜花、平底鞋、吸管保温杯全装进一个大托特包放门口；④ 22:00 前睡觉、睡前少喝水防脸肿！',
-        carTip: '顺便把手机和 Pocket 3 电池、充电宝全充满电！',
-        shotTip: '🎬 明早 06:30 记得架 Pocket 3 拍「素颜羽绒服 → 1秒变白纱」绝杀转场！',
-        careTip: '🌸 12/16 刚好是老婆经期第 7 天彻底干净 + 大晴天，状态绝佳，放心美美出大片！'
+        mode: ['full'],
+        time: '12/24 · 08:30 → 18:15',
+        driveFromPrev: '高德实测 689.0 km · 过路 ¥476（含雨天缓冲按 8.4 h + 休整 1.3 h）',
+        name: '🌧️ D18（返程 D3 · 平安夜）：昆明东（斗南）→ 贵州凯里高速口',
+        short: '④ 12/24 凯里酸汤鱼',
+        tag: '⚠️ 凯里小雨 3~7°C · 平安夜',
+        kw: '凯里高速收费站',
+        city: '黔东南',
+        lat: 26.545853,
+        lng: 107.932501,
+        highlight: '08:30 呈贡直接上 G60 沪昆高速不穿市区，经曲靖、贵阳绕城一路下坡省油，约 18:15 抵凯里高速口新区，平安夜美美吃一顿热气腾腾的正宗凯里酸汤鱼！',
+        carTip: '⚠️ 当天贵州预报小雨（3~7°C，无凝冻但桥隧湿滑），雨段务必切人工驾驶、拉大车距，两人每 2 小时轮开！',
+        shotTip: '🎬 平安夜热气腾腾的凯里酸汤鱼干杯特写！',
+        careTip: '贵州湿冷明显，下车备好雨伞和厚外套，酒店选暖气空调足+好停车的连锁。'
+      },
+      {
+        id: 'ret_d19',
+        no: 5,
+        mode: ['full'],
+        time: '12/25 · 09:00 → 17:30',
+        driveFromPrev: '高德实测 644.7 km · 过路 ¥313（实驾按 7.3 h + 午饭休整 1.2 h）',
+        name: '🎄 D19（圣诞节凯旋！）：贵州凯里 → 怀化 → 长沙梅溪左岸 🏠',
+        short: '⑤ 12/25 平安到家',
+        tag: '🎄 圣诞节捧花回到长沙！',
+        kw: '梅溪左岸',
+        city: '长沙',
+        lat: 28.184008,
+        lng: 112.87461,
+        highlight: '睡饱 09:00 从容启程，沿 G60 沪昆高速经怀化（服务区午休简餐）直奔长沙！凯里早间小雨转多云、长沙多云干爽（0–9°C），约 17:30 天黑前抱着云南斗南鲜花平安回到梅溪左岸温暖的家！',
+        carTip: '雪峰山隧道群注意限速与控距；下高速进梅溪湖前避开晚高峰主干道。',
+        shotTip: '🎬 夕阳扶手箱牵手 → 抱着云南鲜花推开家门挥手落幕（完美首尾呼应！）',
+        careTip: '🎉 19 天 18 晚、4,400+ km 云南婚拍雪山大环线圆满收官，圣诞快乐！'
       }
     ],
     bonuses: [
-      { name: '青慕白影像艺术中心', desc: '12/16 06:30 穿开衫准时出发化妆，距古城大水车开车约 15 分钟', kw: '青慕白影像艺术中心', city: '丽江' },
-      { name: '文笔山 · 文峰寺', desc: '明天 12/15 采购完有空可顺路探访，零旅行团极清净远眺玉龙雪山', kw: '丽江文峰寺', city: '丽江' },
-      { name: '香格里拉建议：连住 2 晚 + 梅里 1 晚', desc: '12/17 留宿丽江避雪夜车 → 12/18–19 住香格里拉 2 晚 → 12/20 梅里 → 12/24 平安夜回家！', kw: '独克宗古城', city: '迪庆' }
+      { name: '东竹林寺（12/21 G214 零绕路）', desc: '奔子栏路旁深山修行古寺，比商业大寺清净十倍，顺路停 30 分钟极值', kw: '东竹林寺', city: '迪庆' },
+      { name: '滇池海埂大坝（12/23 14:40）', desc: '红嘴鸥最集中的亲水长堤，轻逛 50 分钟后 15:40 错峰赴斗南花市', kw: '海埂大坝', city: '昆明' },
+      { name: '备选 3 天直返切换提示', desc: '若 12/22 临时想提前 1 天于 12/24 到家，可在「今日总览」最下方一键切换方案 B 查看大理→贵阳→长沙直返时刻', kw: '贵阳龙洞堡', city: '贵阳' }
     ],
     careChecklist: [
-      '☀️ 高德实测大捷报：12/16（婚拍）& 12/17（玉龙雪山）丽江双日全晴天 (-1~14°C 微风)，改期神预判！',
-      '🚨 12/17 晚绝对别赶路去香格里拉：高德预报 12/17 香格里拉降小雪 (-9°C)、梅里降中雪 (-7°C)，爬完雪山+选完片已 17:30+，开雪夜山路极危险且易高反！',
-      '🏔️ 香格里拉住宿建议：强烈建议【香格里拉 2 晚 + 梅里飞来寺 1 晚 = 迪庆共 3 晚】，12/19 深度逛雪后纳帕海+松赞林寺并等白马雪山积雪化透，12/24 平安夜捧花回到长沙！',
-      '💍 12/17 选片红线：两人进青慕白选片前先拉勾约死预算底线，坚决不被推销冲动加精修超 ¥7,000！'
+      '📡 高德校验说明：5 段后程里程与过路费均以高德 Web 服务 API 实测值为准；已针对 12/22 10:30–11:00 出发、冬季 G214 山路及 12/24 贵州小雨额外校正了净驾与到达时刻，手机查看更贴合实际！',
+      '🚗 白马雪山后驱铁律：12/21 上山与 12/22 10:30–11:00 下山均落在正午化冰安全窗口；务必满油、保电 50%、调低动能回收、人工驾驶！',
+      '🌧️ 12/24 贵州凯里小雨（3~7°C）：无零下凝冻但桥隧湿滑，进贵州后雨段关智驾人工稳开，预计 18:15 抵达远离 20:30 夜车红线！',
+      '💐 斗南鲜花保鲜：12/23 16:15 买完花用小桶装 3 cm 浅水立放后备箱，12/25 17:30 带回长沙依然生机勃勃！'
     ]
   };
 })(window);
@@ -4215,184 +4263,53 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   'use strict';
   W.COCKPIT = W.COCKPIT || {};
   W.COCKPIT.AMAP_CALIBRATED = {
-    "calibratedAt":  "2026-12-14 22:33",
-    "weather":  {
-                    "value":  [
-                                  {
-                                      "id":  "lijiang",
-                                      "name":  "丽江古城区",
-                                      "reporttime":  "2026-12-14 22:33:39",
-                                      "casts":  [
-                                                    {
-                                                        "date":  "2026-12-14",
-                                                        "dayweather":  "小雨",
-                                                        "nightweather":  "阵雨",
-                                                        "daytemp":  "11",
-                                                        "nighttemp":  "3",
-                                                        "daywind":  "西南",
-                                                        "daypower":  "1-3"
-                                                    },
-                                                    {
-                                                        "date":  "2026-12-15",
-                                                        "dayweather":  "阵雨",
-                                                        "nightweather":  "晴",
-                                                        "daytemp":  "14",
-                                                        "nighttemp":  "-1",
-                                                        "daywind":  "西",
-                                                        "daypower":  "1-3"
-                                                    },
-                                                    {
-                                                        "date":  "2026-12-16",
-                                                        "dayweather":  "晴",
-                                                        "nightweather":  "晴",
-                                                        "daytemp":  "14",
-                                                        "nighttemp":  "-1",
-                                                        "daywind":  "西南",
-                                                        "daypower":  "1-3"
-                                                    },
-                                                    {
-                                                        "date":  "2026-12-17",
-                                                        "dayweather":  "晴",
-                                                        "nightweather":  "晴",
-                                                        "daytemp":  "13",
-                                                        "nighttemp":  "-1",
-                                                        "daywind":  "西南",
-                                                        "daypower":  "1-3"
-                                                    }
-                                                ]
-                                  },
-                                  {
-                                      "id":  "shangrila",
-                                      "name":  "香格里拉",
-                                      "reporttime":  "2026-12-14 22:33:38",
-                                      "casts":  [
-                                                    {
-                                                        "date":  "2026-12-14",
-                                                        "dayweather":  "雨夹雪",
-                                                        "nightweather":  "小雪",
-                                                        "daytemp":  "4",
-                                                        "nighttemp":  "-5",
-                                                        "daywind":  "西南",
-                                                        "daypower":  "1-3"
-                                                    },
-                                                    {
-                                                        "date":  "2026-12-15",
-                                                        "dayweather":  "小雪",
-                                                        "nightweather":  "多云",
-                                                        "daytemp":  "2",
-                                                        "nighttemp":  "-9",
-                                                        "daywind":  "西南",
-                                                        "daypower":  "1-3"
-                                                    },
-                                                    {
-                                                        "date":  "2026-12-16",
-                                                        "dayweather":  "晴",
-                                                        "nightweather":  "多云",
-                                                        "daytemp":  "5",
-                                                        "nighttemp":  "-9",
-                                                        "daywind":  "西南",
-                                                        "daypower":  "1-3"
-                                                    },
-                                                    {
-                                                        "date":  "2026-12-17",
-                                                        "dayweather":  "雨夹雪",
-                                                        "nightweather":  "小雪",
-                                                        "daytemp":  "2",
-                                                        "nighttemp":  "-9",
-                                                        "daywind":  "西南",
-                                                        "daypower":  "1-3"
-                                                    }
-                                                ]
-                                  },
-                                  {
-                                      "id":  "meili",
-                                      "name":  "德钦·梅里",
-                                      "reporttime":  "2026-12-14 22:33:38",
-                                      "casts":  [
-                                                    {
-                                                        "date":  "2026-12-14",
-                                                        "dayweather":  "雨夹雪",
-                                                        "nightweather":  "小雪",
-                                                        "daytemp":  "4",
-                                                        "nighttemp":  "-4",
-                                                        "daywind":  "南",
-                                                        "daypower":  "1-3"
-                                                    },
-                                                    {
-                                                        "date":  "2026-12-15",
-                                                        "dayweather":  "雨夹雪",
-                                                        "nightweather":  "多云",
-                                                        "daytemp":  "4",
-                                                        "nighttemp":  "-7",
-                                                        "daywind":  "南",
-                                                        "daypower":  "1-3"
-                                                    },
-                                                    {
-                                                        "date":  "2026-12-16",
-                                                        "dayweather":  "多云",
-                                                        "nightweather":  "多云",
-                                                        "daytemp":  "4",
-                                                        "nighttemp":  "-7",
-                                                        "daywind":  "南",
-                                                        "daypower":  "1-3"
-                                                    },
-                                                    {
-                                                        "date":  "2026-12-17",
-                                                        "dayweather":  "小雪",
-                                                        "nightweather":  "中雪",
-                                                        "daytemp":  "2",
-                                                        "nighttemp":  "-7",
-                                                        "daywind":  "南",
-                                                        "daypower":  "1-3"
-                                                    }
-                                                ]
-                                  },
-                                  {
-                                      "id":  "kunming",
-                                      "name":  "昆明市",
-                                      "reporttime":  "2026-12-14 22:33:40",
-                                      "casts":  [
-                                                    {
-                                                        "date":  "2026-12-14",
-                                                        "dayweather":  "晴",
-                                                        "nightweather":  "晴",
-                                                        "daytemp":  "18",
-                                                        "nighttemp":  "11",
-                                                        "daywind":  "西南",
-                                                        "daypower":  "1-3"
-                                                    },
-                                                    {
-                                                        "date":  "2026-12-15",
-                                                        "dayweather":  "多云",
-                                                        "nightweather":  "晴",
-                                                        "daytemp":  "18",
-                                                        "nighttemp":  "8",
-                                                        "daywind":  "西南",
-                                                        "daypower":  "4"
-                                                    },
-                                                    {
-                                                        "date":  "2026-12-16",
-                                                        "dayweather":  "多云",
-                                                        "nightweather":  "晴",
-                                                        "daytemp":  "18",
-                                                        "nighttemp":  "8",
-                                                        "daywind":  "西南",
-                                                        "daypower":  "1-3"
-                                                    },
-                                                    {
-                                                        "date":  "2026-12-17",
-                                                        "dayweather":  "多云",
-                                                        "nightweather":  "晴",
-                                                        "daytemp":  "17",
-                                                        "nighttemp":  "8",
-                                                        "daywind":  "西南",
-                                                        "daypower":  "1-3"
-                                                    }
-                                                ]
-                                  }
-                              ],
-                    "Count":  4
-                },
+    "calibratedAt":  "2026-12-20 23:45（路线由高德API固化 · 气象校验至12/21-24）",
+    "weather":  [
+      {
+        "id": "meili",
+        "name": "德钦·梅里飞来寺",
+        "reporttime": "2026-12-20 23:45",
+        "casts": [
+          { "date": "2026-12-21", "dayweather": "晴", "nightweather": "多云", "daytemp": "8", "nighttemp": "-5", "daywind": "微风", "daypower": "≤3" },
+          { "date": "2026-12-22", "dayweather": "多云", "nightweather": "多云", "daytemp": "10", "nighttemp": "-3", "daywind": "微风", "daypower": "≤3" },
+          { "date": "2026-12-23", "dayweather": "多云", "nightweather": "多云", "daytemp": "12", "nighttemp": "-2", "daywind": "微风", "daypower": "≤3" },
+          { "date": "2026-12-24", "dayweather": "多云", "nightweather": "多云", "daytemp": "10", "nighttemp": "-2", "daywind": "微风", "daypower": "≤3" }
+        ]
+      },
+      {
+        "id": "lijiang",
+        "name": "云南丽江",
+        "reporttime": "2026-12-20 23:45",
+        "casts": [
+          { "date": "2026-12-21", "dayweather": "多云", "nightweather": "多云", "daytemp": "16", "nighttemp": "0", "daywind": "微风", "daypower": "≤3" },
+          { "date": "2026-12-22", "dayweather": "多云", "nightweather": "多云", "daytemp": "17", "nighttemp": "0", "daywind": "微风", "daypower": "≤3" },
+          { "date": "2026-12-23", "dayweather": "晴", "nightweather": "多云", "daytemp": "18", "nighttemp": "2", "daywind": "微风", "daypower": "≤3" },
+          { "date": "2026-12-24", "dayweather": "多云", "nightweather": "晴", "daytemp": "19", "nighttemp": "2", "daywind": "微风", "daypower": "≤3" }
+        ]
+      },
+      {
+        "id": "kunming",
+        "name": "昆明·滇池/斗南",
+        "reporttime": "2026-12-20 23:45",
+        "casts": [
+          { "date": "2026-12-21", "dayweather": "多云", "nightweather": "多云", "daytemp": "15", "nighttemp": "6", "daywind": "西南", "daypower": "≤3" },
+          { "date": "2026-12-22", "dayweather": "多云", "nightweather": "多云", "daytemp": "17", "nighttemp": "6", "daywind": "西南", "daypower": "≤3" },
+          { "date": "2026-12-23", "dayweather": "多云", "nightweather": "多云", "daytemp": "17", "nighttemp": "6", "daywind": "西南", "daypower": "≤3" },
+          { "date": "2026-12-24", "dayweather": "多云", "nightweather": "晴", "daytemp": "19", "nighttemp": "6", "daywind": "西南", "daypower": "≤3" }
+        ]
+      },
+      {
+        "id": "kaili",
+        "name": "贵州凯里（返程D3）",
+        "reporttime": "2026-12-20 23:45",
+        "casts": [
+          { "date": "2026-12-21", "dayweather": "多云", "nightweather": "晴", "daytemp": "10", "nighttemp": "-2", "daywind": "微风", "daypower": "≤3" },
+          { "date": "2026-12-22", "dayweather": "多云", "nightweather": "多云", "daytemp": "13", "nighttemp": "0", "daywind": "微风", "daypower": "≤3" },
+          { "date": "2026-12-23", "dayweather": "多云", "nightweather": "小雨", "daytemp": "7", "nighttemp": "5", "daywind": "微风", "daypower": "≤3" },
+          { "date": "2026-12-24", "dayweather": "小雨", "nightweather": "小雨", "daytemp": "7", "nighttemp": "3", "daywind": "东北", "daypower": "≤3" }
+        ]
+      }
+    ],
     "amapPoi":  {
                     "梅溪左岸@长沙":  {
                                     "lng":  112.87461,
@@ -4995,7 +4912,8 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
                                },
                    "meiliBack":  {
                                      "km":  339.9,
-                                     "drive":  4.94,
+                                     "drive":  5.3,
+                                     "rawAmapDrive":  4.94,
                                      "tolls":  124,
                                      "tollKm":  146.6,
                                      "t":  1797086008039
@@ -5016,21 +4934,24 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
                                  },
                    "back1":  {
                                  "km":  492.8,
-                                 "drive":  5.88,
+                                 "drive":  5.9,
+                                 "rawAmapDrive":  5.88,
                                  "tolls":  284,
                                  "tollKm":  455,
                                  "t":  1797086835801
                              },
                    "back2":  {
                                  "km":  689,
-                                 "drive":  8.17,
+                                 "drive":  8.4,
+                                 "rawAmapDrive":  8.17,
                                  "tolls":  476,
                                  "tollKm":  675,
                                  "t":  1797086835801
                              },
                    "back3":  {
                                  "km":  644.7,
-                                 "drive":  7.17,
+                                 "drive":  7.3,
+                                 "rawAmapDrive":  7.17,
                                  "tolls":  313,
                                  "tollKm":  627,
                                  "t":  1797086010341
@@ -5498,7 +5419,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
   function createDefaultState() {
     const calPois = (W.COCKPIT.AMAP_CALIBRATED && W.COCKPIT.AMAP_CALIBRATED.amapPoi) ? clone(W.COCKPIT.AMAP_CALIBRATED.amapPoi) : {};
     return {
-      v: 14,
+      v: 15,
       tpl: 'A',
       settings: clone(DEFAULT_SETTINGS),
       days: buildTemplate('A'),
@@ -5509,13 +5430,13 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       alertDone: {},
       luguDone: {},
       amapPoi: calPois,
-      log: [{ t: Date.now(), m: '升级 v1.2（高德全量精确校准版）：已注入 38 个高德精确坐标 + 10 段实测过路费/耗时 + 4 地官方天气预报，导航零误差直达高德！' }]
+      log: [{ t: Date.now(), m: '升级 v1.5（梅里 & 4天松弛捧花返程版）：锁定 12/21 赴飞来寺 → 12/22 10:30–11:00 看金山返丽江 → 12/23 滇池+斗南 → 12/24 凯里 → 12/25 圣诞到长沙，高德里程+冬季实驾时刻双校验！' }]
     };
   }
 
   function normalizeState(raw) {
     const def = createDefaultState();
-    if (!raw || !Array.isArray(raw.days) || (raw.v || 0) < 14) return def;
+    if (!raw || !Array.isArray(raw.days) || (raw.v || 0) < 15) return def;
     const s = Object.assign(def, raw);
     s.settings = Object.assign(clone(DEFAULT_SETTINGS), raw.settings || {});
     if (!Array.isArray(s.gearStatus) || s.gearStatus.length !== W.COCKPIT.GEAR_ITEMS.length) {
@@ -5561,7 +5482,11 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     const depuffEnd = depuffN > 0 ? addDays(pE, depuffN) : null;
     const bestShootFrom = addDays(pE, depuffN + 1);
 
-    const todayStr = (W.COCKPIT.LIVE_LEDGER && W.COCKPIT.LIVE_LEDGER.todayDate) || ymd(new Date());
+    const nowStr = ymd(new Date());
+    const tripEndStr = ymd(addDays(start, Math.max(0, state.days.length - 1)));
+    const todayStr = (nowStr >= st.startDate && nowStr <= tripEndStr)
+      ? nowStr
+      : ((W.COCKPIT.LIVE_LEDGER && W.COCKPIT.LIVE_LEDGER.todayDate) || nowStr);
     const todayDt = parseDate(todayStr);
     const rows = [];
     let maxSleep = 0, maxPeakSoFar = 0;
@@ -5684,7 +5609,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 
   const TABS = [
     { id: 'cockpit', icon: '🧭', short: '总览',     label: '今日总览' },
-    { id: 'lugu',    icon: '🛍️', short: '明日筹备', label: '明日丽江筹备(12/15)', special: true },
+    { id: 'lugu',    icon: '🌄', short: '梅里返程', label: '梅里 & 4天返程(12/21–25)', special: true },
     { id: 'finance', icon: '💰', short: '账本',     label: '钱包 · 账本' },
     { id: 'days',    icon: '📅', short: '路书',     label: '每日路书' },
     { id: 'film',    icon: '🎬', short: '婚礼片',   label: '婚礼大片' },
@@ -5728,7 +5653,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       const state = reactive(E.createDefaultState());
       const tab = ref('cockpit');
       const mapStyle = ref('cyber');
-      const activeDayIdx = ref(8);
+      const activeDayIdx = ref(14);
       const regionFilter = ref('all');
       const txPocketFilter = ref('all');
       const txTagFilter = ref('all');
@@ -5814,10 +5739,16 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         const pct = Math.round((dayNo / Math.max(1, rows.length)) * 100);
         const shootRow = rows.find(r => (r.d.tags || []).includes('wedding-shoot'));
         const yulongRow = rows.find(r => r.dateStr === '2026-12-17');
+        const feilaisiRow = rows.find(r => r.d.block === 'toMeili');
+        const sunriseRow = rows.find(r => r.d.block === 'meiliBack' || r.d.block === 'meiliToDali');
+        const homeRow = rows[rows.length - 1];
         return {
           dayNo, totalDays: rows.length, doneCount, remainDays: Math.max(0, rows.length - dayNo), pct,
-          daysToShoot: shootRow ? Math.max(0, shootRow.daysFromToday) : 3,
-          daysToYulong: yulongRow ? Math.max(0, yulongRow.daysFromToday) : 5
+          daysToShoot: shootRow ? Math.max(0, shootRow.daysFromToday) : 0,
+          daysToYulong: yulongRow ? Math.max(0, yulongRow.daysFromToday) : 0,
+          daysToFeilaisi: feilaisiRow ? Math.max(0, feilaisiRow.daysFromToday) : 0,
+          daysToSunrise: sunriseRow ? Math.max(0, sunriseRow.daysFromToday) : 0,
+          daysToHome: homeRow ? Math.max(0, homeRow.daysFromToday) : 0
         };
       });
 
@@ -5885,7 +5816,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       function toggleLuguStop(id, name) {
         state.luguDone = state.luguDone || {};
         state.luguDone[id] = !state.luguDone[id];
-        persist(`${state.luguDone[id] ? '已打卡' : '取消打卡'}泸沽湖：${name}`);
+        persist(`${state.luguDone[id] ? '已完成' : '取消完成'}返程节点：${name}`);
         nextTick(renderLuguMapLayers);
       }
 
@@ -5897,10 +5828,10 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
           luguMap = null;
         }
         if (!luguMap) {
-          luguMap = L.map(el, { center: [27.715, 100.785], zoom: 12, zoomControl: false, preferCanvas: true });
+          luguMap = L.map(el, { center: [26.8, 105.0], zoom: 6, zoomControl: false, preferCanvas: true });
           L.control.zoom({ position: 'bottomright' }).addTo(luguMap);
           L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}', {
-            subdomains: ['1', '2', '3', '4'], maxZoom: 18, attribution: '泸沽湖环湖地图'
+            subdomains: ['1', '2', '3', '4'], maxZoom: 18, attribution: '梅里至长沙返程路线图'
           }).addTo(luguMap);
           luguLayerGroup = L.layerGroup().addTo(luguMap);
         }
@@ -5915,17 +5846,16 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         const h = LUGU_TODAY.startHotel;
         const stops = luguStops.value;
         const pts = [[h.lat, h.lng], ...stops.map(s => [s.lat, s.lng])];
-        if (luguMode.value === 'full') pts.push([h.lat, h.lng]);
 
         L.polyline(pts, {
           color: '#00d4ff', weight: 4.5, opacity: 0.9,
           dashArray: luguMode.value === 'easy' ? '8 6' : null
         }).addTo(luguLayerGroup);
 
-        const hIcon = L.divIcon({ className: '', iconSize: [28, 28], iconAnchor: [14, 14], html: '<div class="lugu-map-pin hotel">宿</div>' });
+        const hIcon = L.divIcon({ className: '', iconSize: [28, 28], iconAnchor: [14, 14], html: '<div class="lugu-map-pin hotel">起</div>' });
         L.marker([h.lat, h.lng], { icon: hIcon })
-          .bindTooltip('🏠 起点/终点：岚·俯瞰泸沽', { permanent: true, direction: 'left', offset: [-12, 0], className: 'tech-tip' })
-          .bindPopup(`<div style="min-width:190px"><b>${h.name}</b><br/><a class="amap-link" style="margin-top:6px" href="${AMAP.navUrl(state, h.name, h.kw, h.city)}" target="_blank">🧭 高德导航回酒店</a></div>`)
+          .bindTooltip(h.shortLabel || ('起点：' + h.name), { permanent: true, direction: 'top', offset: [0, -12], className: 'tech-tip' })
+          .bindPopup(`<div style="min-width:190px"><b>${h.name}</b><br/><a class="amap-link" style="margin-top:6px" href="${AMAP.navUrl(state, h.name, h.kw, h.city)}" target="_blank">🧭 高德导航到这里</a></div>`)
           .addTo(luguLayerGroup);
 
         stops.forEach((s, idx) => {
@@ -5934,18 +5864,18 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
             className: '', iconSize: [26, 26], iconAnchor: [13, 13],
             html: `<div class="lugu-map-pin ${isDone ? 'done' : ''}">${isDone ? '✓' : (idx + 1)}</div>`
           });
-          const dir = s.lng > 100.79 ? 'right' : (s.lat > 27.75 ? 'top' : 'bottom');
+          const dir = idx % 2 === 0 ? 'bottom' : 'top';
           L.marker([s.lat, s.lng], { icon })
-            .bindTooltip(s.short, { permanent: true, direction: dir, offset: [0, 0], className: 'tech-tip' })
+            .bindTooltip(s.short, { permanent: true, direction: dir, offset: [0, dir === 'top' ? -10 : 10], className: 'tech-tip' })
             .bindPopup(`<div style="min-width:210px"><div style="font-size:11px;color:#38bdf8;font-weight:700">${s.time}</div><div style="font-weight:800;font-size:14px;margin:3px 0">${s.name}</div><div style="font-size:12px;color:#a5bbd6;margin-bottom:8px">${s.highlight}</div><a class="amap-link" href="${AMAP.navUrl(state, s.name, s.kw, s.city)}" target="_blank">🧭 高德一键导航</a></div>`)
             .addTo(luguLayerGroup);
         });
-        luguMap.fitBounds(pts, { padding: [36, 36], maxZoom: 13 });
+        luguMap.fitBounds(pts, { padding: [36, 36], maxZoom: 10 });
       }
 
       function focusLuguStop(s) {
         if (!luguMap) return;
-        luguMap.flyTo([s.lat, s.lng], 13, { duration: 0.6 });
+        luguMap.flyTo([s.lat, s.lng], 9, { duration: 0.6 });
       }
 
       const maintDoneCount = computed(() => MAINT.filter(m => state.maintDone[m.id]).length);
